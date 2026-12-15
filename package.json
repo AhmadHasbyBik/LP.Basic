@@ -1,26 +1,38 @@
 {
-  "name": "basic",
+  "name": "landing-page-laundry",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/optimize-images.mjs && node scripts/brand-assets.mjs",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "images": "node scripts/optimize-images.mjs",
+    "brand": "node scripts/brand-assets.mjs",
+    "preview": "php -S localhost:8080 -t out",
+    "lint": "eslint",
+    "zip": "cd out && rm -f ../upload-public_html.zip && zip -r -X -q ../upload-public_html.zip . -x \"*.DS_Store\" \"api/storage/rl_*\" \"api/storage/mail.log\" && echo \"→ upload-public_html.zip siap di-upload ke public_html\""
   },
   "dependencies": {
+    "framer-motion": "^15.0.2",
+    "lucide-react": "^1.92.0",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@fontsource/fraunces": "^5.3.2",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=20.9"
   }
 }

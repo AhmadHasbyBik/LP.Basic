@@ -1,0 +1,139 @@
+# =============================================================================
+#  .htaccess — landing page statis (hasil `npm run build` → folder out/)
+#  Untuk hosting cPanel (Apache). Taruh di public_html/ bersama isi out/.
+# =============================================================================
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html index.php
+AddDefaultCharset UTF-8
+
+# -----------------------------------------------------------------------------
+#  Halaman 404 kustom
+# -----------------------------------------------------------------------------
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # --- Paksa HTTPS (juga aman di balik proxy/Cloudflare) ----------------------
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1) [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # --- (Opsional) paksa tanpa www. Hapus tanda # untuk mengaktifkan ----------
+  # RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  # RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+  # --- Blokir file tersembunyi (.git, .env, dll) kecuali .well-known ---------
+  RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
+  # --- URL bersih: /index.html → /  dan  /halaman.html → /halaman ------------
+  RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+  RewriteRule ^(.*/)?index\.html$ /%1 [L,R=301,NC]
+
+  RewriteCond %{THE_REQUEST} \s/+([^?\s]+)\.html[\s?] [NC]
+  RewriteCond %{REQUEST_URI} !^/404\.html$ [NC]
+  RewriteRule ^ /%1 [L,R=301]
+
+  # --- /halaman → halaman.html (jika file-nya ada) ---------------------------
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+</IfModule>
+
+# -----------------------------------------------------------------------------
+#  Tipe MIME
+# -----------------------------------------------------------------------------
+<IfModule mod_mime.c>
+  AddType image/webp                     .webp
+  AddType image/avif                     .avif
+  AddType image/svg+xml                  .svg
+  AddType image/x-icon                   .ico
+  AddType font/woff2                     .woff2
+  AddType font/woff                      .woff
+  AddType application/manifest+json      .webmanifest
+  AddType text/plain                     .txt
+</IfModule>
+# Gambar Open Graph dari Next.js tidak berekstensi
+<Files "opengraph-image">
+  ForceType image/png
+</Files>
+
+# -----------------------------------------------------------------------------
+#  Kompresi: Brotli (jika tersedia) lalu Gzip
+# -----------------------------------------------------------------------------
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/xml application/javascript text/javascript application/json application/ld+json application/xml application/rss+xml image/svg+xml application/manifest+json font/ttf
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/javascript text/javascript application/json application/ld+json application/xml application/rss+xml image/svg+xml application/manifest+json font/ttf
+  <IfModule mod_headers.c>
+    Header append Vary Accept-Encoding
+  </IfModule>
+</IfModule>
+
+# -----------------------------------------------------------------------------
+#  Cache browser
+#  - JS/CSS/font/gambar       : nama file ber-hash → 1 tahun, immutable
+#  - HTML                     : selalu cek versi terbaru
+# -----------------------------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault                         "access plus 1 week"
+  ExpiresByType text/html                "access plus 0 seconds"
+  ExpiresByType text/plain               "access plus 0 seconds"
+  ExpiresByType application/json         "access plus 0 seconds"
+  ExpiresByType application/xml          "access plus 1 day"
+  ExpiresByType text/css                 "access plus 1 year"
+  ExpiresByType application/javascript   "access plus 1 year"
+  ExpiresByType text/javascript          "access plus 1 year"
+  ExpiresByType image/webp               "access plus 1 year"
+  ExpiresByType image/avif               "access plus 1 year"
+  ExpiresByType image/jpeg               "access plus 1 year"
+  ExpiresByType image/png                "access plus 1 month"
+  ExpiresByType image/svg+xml            "access plus 1 month"
+  ExpiresByType image/x-icon             "access plus 1 month"
+  ExpiresByType font/woff2               "access plus 1 year"
+  ExpiresByType font/woff                "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|txt)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  # Semua JS/CSS/font/gambar WebP-JPG di situs ini bernama ber-hash
+  # (/_next/static/* dan /images/*) → aman di-cache 1 tahun.
+  <FilesMatch "\.(js|css|woff2?|webp|avif|jpe?g)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # ---------------------------------------------------------------------------
+  #  Header keamanan dasar
+  # ---------------------------------------------------------------------------
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+  # HSTS: aktif hanya saat diakses via HTTPS. Setelah yakin SSL stabil,
+  # boleh tambahkan "; includeSubDomains; preload".
+  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+
+  Header unset X-Powered-By
+  Header unset Server
+</IfModule>
+
+# -----------------------------------------------------------------------------
+#  Lindungi file sensitif
+# -----------------------------------------------------------------------------
+<FilesMatch "(^\.|\.(env|ini|log|sh|sql|bak|config|lock|md)$|^(composer|package)(-lock)?\.json$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Deny from all
+  </IfModule>
+</FilesMatch>

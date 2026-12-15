@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# konfigurasi rahasia formulir & data runtime PHP
+contact-config.php
+public/api/config.php
+public/api/storage/*
+!public/api/storage/.htaccess
+upload-public_html.zip

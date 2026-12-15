@@ -1,26 +1,359 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ==========================================================================
+   DESIGN TOKENS — palet terkurasi (bukan warna default Tailwind)
+   Primer  : Pine      #143A36
+   Aksen   : Marigold  #E9A23B
+   Netral  : Linen     #FBF8F3 → #1C1A16
+   GANTI warna brand cukup di blok ini.
+   ========================================================================== */
+@theme {
+  /* Matikan palet bawaan agar tidak ada warna "default Tailwind" yang lolos */
+  --color-*: initial;
+
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-pine-950: #0a211e;
+  --color-pine-900: #0f2d29;
+  --color-pine-800: #143a36;
+  --color-pine-700: #1d4c46;
+  --color-pine-600: #2b6a61;
+  --color-pine-400: #6fa395;
+  --color-pine-300: #9cc2b6;
+  --color-pine-200: #c3dcd3;
+  --color-pine-100: #dde9e4;
+  --color-pine-50: #eef5f2;
+
+  --color-marigold-700: #8f560b;
+  --color-marigold-600: #c27f1c;
+  --color-marigold-500: #e9a23b;
+  --color-marigold-400: #f0b65e;
+  --color-marigold-300: #f6cf8a;
+  --color-marigold-200: #f9e1b4;
+  --color-marigold-100: #fcefd6;
+  --color-marigold-50: #fdf6e9;
+
+  --color-linen-50: #fbf8f3;
+  --color-linen-100: #f5efe5;
+  --color-linen-200: #ebe2d3;
+  --color-linen-300: #d8cbb6;
+  --color-linen-400: #b3a58e;
+  --color-linen-500: #8a7e6b;
+  --color-linen-600: #665d4f;
+  --color-linen-700: #4b4439;
+  --color-linen-800: #2f2b25;
+  --color-linen-900: #1c1a16;
+
+  --color-danger: #a8321f;
+  --color-danger-soft: #fbe9e4;
+
+  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --font-display-italic: var(--font-fraunces-italic), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  /* Skala tipografi: display → h2 → h3 → body */
+  --text-display: clamp(2.75rem, 1.55rem + 5.4vw, 6.5rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.035em;
+  --text-h2: clamp(2.125rem, 1.45rem + 2.9vw, 4rem);
+  --text-h2--line-height: 1.04;
+  --text-h2--letter-spacing: -0.03em;
+  --text-h3: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  --text-h3--line-height: 1.15;
+  --text-h3--letter-spacing: -0.02em;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.7;
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --text-lead--line-height: 1.65;
+
+  --radius-card: 1.75rem;
+  --radius-tag: 0.875rem;
+
+  /* Bayangan lembut berlapis */
+  --shadow-soft:
+    0 1px 1px rgb(20 58 54 / 0.04), 0 4px 8px -2px rgb(20 58 54 / 0.06),
+    0 16px 32px -12px rgb(20 58 54 / 0.12);
+  --shadow-lift:
+    0 1px 1px rgb(20 58 54 / 0.05), 0 8px 16px -4px rgb(20 58 54 / 0.08),
+    0 28px 48px -16px rgb(20 58 54 / 0.2);
+  --shadow-tag:
+    0 1px 0 rgb(255 255 255 / 0.6) inset, 0 2px 4px rgb(20 58 54 / 0.08),
+    0 12px 24px -10px rgb(20 58 54 / 0.25);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-stamp: spin 28s linear infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    @apply bg-linen-50 font-sans text-body text-linen-800 antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-pine-900;
+    font-variation-settings: "SOFT" 60, "opsz" 96;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    @apply bg-marigold-300 text-pine-900;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--color-marigold-600);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-marigold-400);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+/* ==========================================================================
+   SIGNATURE: tekstur grain halus di seluruh halaman
+   ========================================================================== */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* SIGNATURE: garis lipatan tipis (crease) */
+.crease {
+  background-image:
+    linear-gradient(to right, rgb(20 58 54 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(20 58 54 / 0.07) 1px, transparent 1px);
+  background-size: calc(100% / 6) 100%, 100% 33.333%;
+  background-position: -1px 0, 0 -1px;
+}
+.crease-dark {
+  background-image:
+    linear-gradient(to right, rgb(251 248 243 / 0.07) 1px, transparent 1px);
+  background-size: calc(100% / 6) 100%;
+  background-position: -1px 0;
+}
+
+/* SIGNATURE: label cucian (hang tag) dengan lubang tembus */
+.hang-tag {
+  position: relative;
+  border-radius: var(--radius-tag);
+  -webkit-mask: radial-gradient(circle at 1.125rem 50%, transparent 0.3125rem, #000 0.35rem);
+  mask: radial-gradient(circle at 1.125rem 50%, transparent 0.3125rem, #000 0.35rem);
+  padding-left: 2.125rem;
+}
+.hang-tag::before {
+  /* cincin di sekitar lubang */
+  content: "";
+  position: absolute;
+  left: calc(1.125rem - 0.5rem);
+  top: 50%;
+  width: 1rem;
+  height: 1rem;
+  translate: 0 -50%;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  opacity: 0.35;
+}
+
+/* SIGNATURE: tepi perforasi seperti nota/sobekan tiket laundry */
+.perforated {
+  position: relative;
+}
+.perforated::before,
+.perforated::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background-repeat: repeat-x;
+  background-size: 20px 10px;
+  z-index: 1;
+}
+.perforated::before {
+  top: -1px;
+  background-image: radial-gradient(circle at 10px 0, var(--notch-top, var(--color-linen-50)) 6px, transparent 6.5px);
+}
+.perforated::after {
+  bottom: -1px;
+  background-image: radial-gradient(circle at 10px 10px, var(--notch-bottom, var(--color-linen-100)) 6px, transparent 6.5px);
+}
+
+/* SIGNATURE: sudut kartu terlipat (dog-ear) */
+.dog-ear {
+  position: relative;
+  clip-path: polygon(0 0, calc(100% - 2.25rem) 0, 100% 2.25rem, 100% 100%, 0 100%);
+}
+.dog-ear::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-bottom-left-radius: 0.625rem;
+  background: linear-gradient(225deg, transparent 50%, var(--color-linen-200) 50%);
+  box-shadow: -3px 3px 6px -2px rgb(20 58 54 / 0.18);
+}
+
+/* Kontainer & ritme 8px */
+.container-x {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .container-x {
+    padding-inline: 2.5rem;
+  }
+}
+@media (min-width: 1280px) {
+  .container-x {
+    padding-inline: 4rem;
+  }
+}
+
+.section-y {
+  padding-block: 5rem;
+}
+@media (min-width: 768px) {
+  .section-y {
+    padding-block: 7rem;
+  }
+}
+@media (min-width: 1280px) {
+  .section-y {
+    padding-block: 9rem;
+  }
+}
+
+.measure {
+  max-width: 62ch;
+}
+
+/* Teks outline untuk angka/wordmark dekoratif */
+.text-outline {
+  /* warna garis = warna teks (text-*), isi transparan */
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.25px currentColor;
+}
+
+/* Scrollbar tersembunyi untuk carousel testimoni */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+}
+
+/* ==========================================================================
+   ANIMASI HERO (CSS murni → tampil tanpa menunggu JavaScript, baik untuk LCP)
+   ========================================================================== */
+@keyframes rise {
+  from {
+    /* 0.01, bukan 0: tetap tak terlihat mata, tapi dihitung browser sebagai
+       "sudah tampil" sejak paint pertama → skor LCP lebih baik */
+    opacity: 0.01;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -28px, 0) rotate(var(--r, 0deg));
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(var(--r, 0deg));
+  }
+}
+@keyframes swing {
+  0% {
+    opacity: 0;
+    transform: rotate(-14deg) translateY(-12px);
+  }
+  55% {
+    opacity: 1;
+    transform: rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-3deg);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.anim-rise {
+  animation: rise 0.7s var(--ease-out-soft) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+.anim-drop {
+  animation: drop 0.9s var(--ease-out-soft) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 250ms);
+}
+.anim-swing {
+  transform-origin: 1.125rem 50%;
+  animation: swing 1.2s var(--ease-out-soft) both;
+  animation-delay: 0.9s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-rise,
+  .anim-drop,
+  .anim-swing {
+    animation: none !important;
+  }
+  .animate-stamp {
+    animation: none !important;
+  }
 }
