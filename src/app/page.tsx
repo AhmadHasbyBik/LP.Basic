@@ -10,12 +10,12 @@ import { Testimonials } from "@/components/Testimonials";
 import { Why } from "@/components/Why";
 import { site } from "@/content/site";
 
-/** JSON-LD LocalBusiness (subtipe laundry) untuk Google. */
+/** JSON-LD LocalBusiness (tipe diatur di site.brand.schemaType) untuk Google. */
 function JsonLd() {
   const k = site.contact;
   const data = {
     "@context": "https://schema.org",
-    "@type": "DryCleaningOrLaundry",
+    "@type": site.brand.schemaType,
     "@id": `${site.seo.url}/#bisnis`,
     name: site.brand.name,
     description: site.seo.description,
@@ -24,6 +24,8 @@ function JsonLd() {
     logo: `${site.seo.url}/icon-512.png`,
     telephone: `+${k.whatsapp}`,
     email: k.email,
+    servesCuisine: ["Kopi", "Pastry"], // GANTI / hapus jika bukan usaha makanan-minuman
+    acceptsReservations: true,
     priceRange: `${site.services.items[0].price} – ${site.services.items[site.services.items.length - 1].price}`,
     foundingDate: String(site.brand.foundedYear),
     address: {
@@ -39,7 +41,7 @@ function JsonLd() {
     sameAs: site.social.filter((s) => s.icon !== "maps").map((s) => s.url),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Layanan",
+      name: "Menu",
       itemListElement: site.services.items.map((s) => ({
         "@type": "Offer",
         itemOffered: { "@type": "Service", name: s.name, description: s.description },

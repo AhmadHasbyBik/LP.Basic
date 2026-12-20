@@ -30,10 +30,10 @@ export function FloatingWhatsApp() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 24, scale: 0.85 }}
           transition={{ type: "spring", stiffness: 320, damping: 24 }}
-          className="group fixed right-4 bottom-4 z-40 flex items-center gap-3 rounded-full bg-pine-800 p-2 text-linen-50 shadow-lift ring-1 ring-linen-50/10 transition-colors hover:bg-pine-700 sm:right-6 sm:bottom-6 sm:pr-5"
+          className="group fixed right-4 bottom-4 z-40 flex items-center gap-3 rounded-full bg-roast-800 p-2 text-oat-50 shadow-lift ring-1 ring-oat-50/10 transition-colors hover:bg-roast-700 sm:right-6 sm:bottom-6 sm:pr-5"
         >
-          <span className="relative grid size-12 place-items-center rounded-full bg-marigold-500 text-pine-900">
-            <span className="absolute inset-0 animate-ping rounded-full bg-marigold-500/50 [animation-duration:2.4s] [animation-iteration-count:3] motion-reduce:hidden" />
+          <span className="relative grid size-12 place-items-center rounded-full bg-clay-500 text-roast-900">
+            <span className="absolute inset-0 animate-ping rounded-full bg-clay-500/50 [animation-duration:2.4s] [animation-iteration-count:3] motion-reduce:hidden" />
             <WhatsAppIcon className="relative size-6" />
           </span>
           <span className="hidden text-sm font-semibold sm:inline">{site.floatingWhatsApp.label}</span>

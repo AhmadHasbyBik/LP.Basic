@@ -66,7 +66,7 @@ $cfg = array_merge([
     'to_email'        => '',
     'to_name'         => '',
     'subject_prefix'  => '[Website]',
-    'allowed_origins' => [],              // mis. ['https://rumahbilas.id']; kosong = cek host otomatis
+    'allowed_origins' => [],              // mis. ['https://kopilereng.id']; kosong = cek host otomatis
     'rate_limit'      => ['max' => 5, 'window' => 3600, 'min_interval' => 20],
     'storage_dir'     => __DIR__ . '/storage',
     'min_fill_ms'     => 3000,

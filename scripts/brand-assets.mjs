@@ -13,7 +13,7 @@ import sharp from "sharp";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const svg = await readFile(path.join(root, "src/app/icon.svg"));
-const BG = "#fbf8f3";
+const BG = "#faf6ef";
 
 const square = (size, pad = 0.14) => {
   const inner = Math.round(size * (1 - pad * 2));

@@ -25,16 +25,16 @@ return [
 
     // Pengirim harus sama dengan smtp_user agar tidak masuk spam
     'from_email'  => 'website@domainanda.com',// GANTI
-    'from_name'   => 'Website Rumah Bilas',   // GANTI
+    'from_name'   => 'Website Kopi Lereng',   // GANTI
 
     // Penerima pesan formulir
     'to_email'    => 'halo@domainanda.com',   // GANTI: EMAIL PENERIMA
-    'to_name'     => 'Admin Rumah Bilas',     // GANTI
+    'to_name'     => 'Admin Kopi Lereng',     // GANTI
 
     'subject_prefix' => '[Website]',
 
     // Kosongkan untuk otomatis (hanya menerima dari domain yang sama)
-    'allowed_origins' => [],                  // mis. ['https://rumahbilas.id']
+    'allowed_origins' => [],                  // mis. ['https://kopilereng.id']
 
     // Maks. 5 pesan per IP per jam, jeda minimal 20 detik antar kiriman
     'rate_limit' => ['max' => 5, 'window' => 3600, 'min_interval' => 20],

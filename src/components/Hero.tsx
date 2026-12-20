@@ -1,7 +1,7 @@
 import { ArrowDownRight } from "lucide-react";
 import { site } from "@/content/site";
 import { waLink } from "@/lib/whatsapp";
-import { CareLabel } from "./CareLabel";
+import { BrewBadge } from "./BrewBadge";
 import { HeroArt } from "./HeroArt";
 import { WhatsAppIcon } from "./icons";
 
@@ -10,49 +10,33 @@ type CSSVars = React.CSSProperties & Record<`--${string}`, string | number>;
 export function Hero() {
   const h = site.hero;
   return (
-    <section id="beranda" aria-labelledby="hero-title" className="crease relative overflow-hidden pt-28 pb-20 md:pt-36 md:pb-28 lg:pt-40">
-      {/* cahaya hangat lembut di belakang */}
+    <section id="beranda" aria-labelledby="hero-title" className="relative overflow-hidden pt-28 pb-20 md:pt-36 md:pb-28 lg:pt-40">
+      {/* kontur lereng + cahaya hangat di belakang */}
+      <div aria-hidden="true" className="contours pointer-events-none absolute inset-0 text-roast-800 opacity-[0.07]" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-72 -left-72 size-[60rem] bg-[radial-gradient(closest-side,rgb(249_225_180/0.6),transparent)]"
+        className="pointer-events-none absolute -top-80 -right-40 size-[64rem] bg-[radial-gradient(closest-side,rgb(243_203_187/0.55),transparent)]"
       />
       <div className="container-x relative grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
           <p
-            className="anim-rise inline-flex items-center gap-2.5 rounded-full border border-pine-800/12 bg-linen-50/80 py-1.5 pr-4 pl-2 text-sm font-medium text-pine-800"
+            className="anim-rise inline-flex items-center gap-2.5 rounded-full bg-roast-800 py-1.5 pr-4 pl-2 text-sm font-medium text-oat-50"
             style={{ "--i": 0 } as CSSVars}
           >
             <span className="relative grid size-5 place-items-center">
-              <span className="absolute size-5 animate-ping rounded-full bg-pine-400/40 motion-reduce:hidden" />
-              <span className="size-2 rounded-full bg-pine-600" />
+              <span className="absolute size-5 animate-ping rounded-full bg-clay-400/50 motion-reduce:hidden" />
+              <span className="size-2 rounded-full bg-clay-400" />
             </span>
             {h.eyebrow}
           </p>
 
-          <h1
-            id="hero-title"
-            className="anim-rise mt-6 text-display font-medium"
-            style={{ "--i": 1, fontVariationSettings: '"SOFT" 100, "opsz" 144' } as CSSVars}
-          >
+          <h1 id="hero-title" className="anim-rise mt-7 text-display" style={{ "--i": 1 } as CSSVars}>
             {h.headlineLead}{" "}
-            <em
-              className="relative inline-block font-display-italic font-normal whitespace-nowrap text-pine-600 italic"
-              style={{ fontVariationSettings: '"SOFT" 100, "opsz" 144' }}
-            >
-              {h.headlineAccent}
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 300 16"
-                preserveAspectRatio="none"
-                className="absolute -bottom-[0.06em] left-0 h-[0.16em] w-[92%] text-marigold-500"
-              >
-                <path d="M2 11 C 60 3, 120 3, 180 8 S 270 13, 298 5" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-              </svg>
-            </em>{" "}
+            <em className="font-serif font-normal tracking-[-0.02em] whitespace-nowrap text-clay-600 italic">{h.headlineAccent}</em>{" "}
             {h.headlineTail}
           </h1>
 
-          <p className="anim-rise measure mt-7 text-lead text-linen-700" style={{ "--i": 2 } as CSSVars}>
+          <p className="anim-rise measure mt-7 text-lead text-oat-700" style={{ "--i": 2 } as CSSVars}>
             {h.subheadline}
           </p>
 
@@ -61,14 +45,14 @@ export function Hero() {
               href={waLink(h.primaryCtaMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-pine-800 py-4 pr-6 pl-5 text-[0.9375rem] font-semibold sm:gap-3 sm:pr-7 sm:pl-6 sm:text-base text-linen-50 shadow-soft transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-pine-700 hover:shadow-lift focus-visible:-translate-y-0.5 active:translate-y-0 active:shadow-soft"
+              className="group inline-flex items-center justify-center gap-3 rounded-full bg-clay-600 py-4 pr-7 pl-6 text-base font-semibold text-oat-50 shadow-soft transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-clay-700 hover:shadow-lift focus-visible:-translate-y-0.5 active:translate-y-0 active:shadow-soft"
             >
-              <WhatsAppIcon className="size-5 text-marigold-400 transition-transform duration-300 group-hover:scale-110" />
+              <WhatsAppIcon className="size-5 transition-transform duration-300 group-hover:scale-110" />
               {h.primaryCta}
             </a>
             <a
-              href="#layanan"
-              className="group inline-flex items-center justify-center gap-2 rounded-full border border-pine-800/20 px-6 py-4 text-base font-semibold text-pine-900 transition-all duration-300 ease-out hover:border-pine-800/40 hover:bg-linen-100 active:bg-linen-200"
+              href="#menu"
+              className="group inline-flex items-center justify-center gap-2 rounded-full border border-roast-800/20 px-6 py-4 text-base font-semibold text-roast-900 transition-all duration-300 ease-out hover:border-roast-800/40 hover:bg-oat-100 active:bg-oat-200"
             >
               {h.secondaryCta}
               <ArrowDownRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" aria-hidden="true" />
@@ -76,7 +60,7 @@ export function Hero() {
           </div>
 
           <div className="anim-rise mt-10" style={{ "--i": 4 } as CSSVars}>
-            <CareLabel />
+            <BrewBadge />
           </div>
         </div>
 

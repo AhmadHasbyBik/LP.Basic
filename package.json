@@ -1,5 +1,5 @@
 {
-  "name": "landing-page-laundry",
+  "name": "landing-page-kopi",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -20,8 +20,8 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@fontsource/fraunces": "^5.3.2",
-    "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "@fontsource/bricolage-grotesque": "^5.3.2",
+    "@fontsource/instrument-serif": "^5.3.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",

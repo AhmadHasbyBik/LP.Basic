@@ -9,44 +9,47 @@
  */
 
 export type IconName =
-  | "shirt"
-  | "sparkles"
-  | "wind"
-  | "bed"
-  | "baby"
-  | "footprints"
+  | "coffee"
+  | "cup"
+  | "bean"
+  | "milk"
+  | "croissant"
   | "truck"
-  | "washing"
-  | "leaf"
-  | "shield"
-  | "timer";
+  | "sprout"
+  | "flame"
+  | "award"
+  | "armchair"
+  | "wifi"
+  | "package";
 
 export const site = {
   /* -------------------------------------------------------------- IDENTITAS */
   brand: {
-    name: "Rumah Bilas", // GANTI: nama usaha
-    shortName: "Bilas", // GANTI: dipakai untuk wordmark raksasa di footer
-    legalName: "Rumah Bilas Laundry", // GANTI
-    category: "Laundry & Perawatan Pakaian", // GANTI: bidang usaha
-    tagline: "Cucian beres, waktu Anda kembali.", // GANTI: tagline
+    name: "Kopi Lereng", // GANTI: nama usaha
+    shortName: "Lereng", // GANTI: dipakai untuk wordmark raksasa di footer
+    legalName: "Kopi Lereng Roastery", // GANTI
+    category: "Kedai Kopi & Roastery", // GANTI: bidang usaha
+    tagline: "Kopi jujur dari lereng gunung.", // GANTI: tagline
     summary:
-      "Laundry antar-jemput untuk keluarga di Bekasi. Satu mesin untuk satu pelanggan, deterjen aman bayi, dan pakaian kembali terlipat rapi di depan pintu.", // GANTI
-    city: "Bekasi", // GANTI: kota/area layanan
-    foundedYear: 2019, // GANTI
+      "Kedai kopi dan roastery kecil di Cigadung, Bandung. Biji dibeli langsung dari petani, disangrai sendiri setiap minggu, dan diseduh pelan oleh barista yang hafal pesanan Anda.", // GANTI
+    city: "Bandung", // GANTI: kota/area layanan
+    foundedYear: 2018, // GANTI
+    /** Tipe usaha untuk Google (schema.org), mis. CafeOrCoffeeShop, Bakery, Restaurant. */
+    schemaType: "CafeOrCoffeeShop", // GANTI jika bidang usaha berbeda
   },
 
   /* -------------------------------------------------------------- SEO */
   seo: {
-    url: "https://rumahbilas.id", // GANTI: domain final (tanpa garis miring di akhir)
-    title: "Rumah Bilas — Laundry Antar-Jemput Premium di Bekasi", // GANTI
+    url: "https://kopilereng.id", // GANTI: domain final (tanpa garis miring di akhir)
+    title: "Kopi Lereng — Kedai Kopi & Roastery di Cigadung, Bandung", // GANTI
     description:
-      "Laundry kiloan, setrika, dry cleaning, dan perawatan pakaian bayi dengan antar-jemput gratis di Bekasi. Satu mesin satu pelanggan, selesai 48 jam. Pesan lewat WhatsApp.", // GANTI
+      "Kopi susu gula aren, manual brew single origin, dan biji kopi sangrai segar dari petani Gayo, Kintamani, hingga Flores. Ngopi di Cigadung atau pesan antar lewat WhatsApp.", // GANTI
     keywords: [
-      "laundry Bekasi",
-      "laundry antar jemput Bekasi",
-      "laundry kiloan Bekasi",
-      "dry cleaning Bekasi",
-      "laundry pakaian bayi",
+      "kedai kopi Bandung",
+      "coffee shop Cigadung",
+      "roastery Bandung",
+      "biji kopi sangrai Bandung",
+      "kopi susu literan Bandung",
     ], // GANTI
   },
 
@@ -54,134 +57,146 @@ export const site = {
   contact: {
     whatsapp: "6281234567890", // GANTI: nomor WA format 62xxx tanpa + dan spasi
     whatsappDisplay: "0812-3456-7890", // GANTI: nomor WA untuk ditampilkan
-    email: "halo@rumahbilas.id", // GANTI: email penerima (tampilan saja; penerima formulir diatur di config.php)
+    email: "halo@kopilereng.id", // GANTI: email penerima (tampilan saja; penerima formulir diatur di config.php)
     address: {
-      street: "Jl. Kemang Pratama Raya No. 18, Bojong Rawalumbu", // GANTI
-      locality: "Bekasi", // GANTI
+      street: "Jl. Cigadung Raya Barat No. 24, Cigadung", // GANTI
+      locality: "Bandung", // GANTI
       region: "Jawa Barat", // GANTI
-      postalCode: "17116", // GANTI
-      mapsUrl: "https://maps.google.com/?q=Kemang+Pratama+Bekasi", // GANTI: link Google Maps usaha
+      postalCode: "40191", // GANTI
+      mapsUrl: "https://maps.google.com/?q=Cigadung+Raya+Barat+Bandung", // GANTI: link Google Maps usaha
     },
     hours: [
-      { days: "Senin – Sabtu", time: "07.00 – 20.00" }, // GANTI
-      { days: "Minggu & libur", time: "08.00 – 17.00" }, // GANTI
+      { days: "Senin – Jumat", time: "07.00 – 22.00" }, // GANTI
+      { days: "Sabtu & Minggu", time: "08.00 – 23.00" }, // GANTI
     ],
     /** Format schema.org untuk JSON-LD. Samakan dengan jam di atas. */
-    openingHoursSchema: ["Mo-Sa 07:00-20:00", "Su 08:00-17:00"], // GANTI
-    serviceArea: [
-      "Rawalumbu",
-      "Bekasi Selatan",
-      "Bekasi Timur",
-      "Jatiasih",
-      "Summarecon",
-      "Galaxy",
-    ], // GANTI: area antar-jemput
+    openingHoursSchema: ["Mo-Fr 07:00-22:00", "Sa-Su 08:00-23:00"], // GANTI
+    serviceArea: ["Cigadung", "Dago", "Sukaluyu", "Cikutra", "Sadang Serang", "Dipatiukur"], // GANTI: area antar
   },
 
   social: [
-    { label: "Instagram", handle: "@rumahbilas", url: "https://instagram.com/rumahbilas", icon: "instagram" }, // GANTI
-    { label: "TikTok", handle: "@rumahbilas", url: "https://tiktok.com/@rumahbilas", icon: "tiktok" }, // GANTI
-    { label: "Google Maps", handle: "Ulasan kami", url: "https://maps.google.com/?q=Kemang+Pratama+Bekasi", icon: "maps" }, // GANTI
+    { label: "Instagram", handle: "@kopilereng", url: "https://instagram.com/kopilereng", icon: "instagram" }, // GANTI
+    { label: "TikTok", handle: "@kopilereng", url: "https://tiktok.com/@kopilereng", icon: "tiktok" }, // GANTI
+    { label: "Google Maps", handle: "Ulasan kami", url: "https://maps.google.com/?q=Cigadung+Raya+Barat+Bandung", icon: "maps" }, // GANTI
   ] as const,
 
   /* -------------------------------------------------------------- NAVBAR */
   nav: [
-    { label: "Layanan", href: "#layanan" },
-    { label: "Kenapa Kami", href: "#keunggulan" },
-    { label: "Testimoni", href: "#testimoni" },
+    { label: "Menu", href: "#menu" },
+    { label: "Cerita Kami", href: "#cerita" },
+    { label: "Ulasan", href: "#ulasan" },
     { label: "FAQ", href: "#faq" },
-    { label: "Kontak", href: "#kontak" },
+    { label: "Kunjungi", href: "#kontak" },
   ],
-  navCta: "Jadwalkan Jemput",
+  navCta: "Pesan Sekarang",
 
   /* -------------------------------------------------------------- HERO */
   hero: {
-    eyebrow: "Laundry antar-jemput · Bekasi", // GANTI
-    // Headline maks. 10 kata. Kata di `headlineAccent` ditampilkan miring berwarna.
-    headlineLead: "Akhir pekan untuk", // GANTI
-    headlineAccent: "keluarga,", // GANTI
-    headlineTail: "cucian biar kami.", // GANTI
+    eyebrow: "Kedai kopi & roastery · Cigadung, Bandung", // GANTI
+    // Headline maks. 10 kata. Kata di `headlineAccent` ditampilkan miring (serif) berwarna.
+    headlineLead: "Kopi jujur dari", // GANTI
+    headlineAccent: "lereng gunung,", // GANTI
+    headlineTail: "diseduh pelan di Bandung.", // GANTI
     subheadline:
-      "Kami jemput cucian di depan pintu, mencucinya terpisah dari pelanggan lain dengan deterjen yang aman untuk kulit bayi, lalu mengantarnya kembali dalam keadaan wangi dan terlipat rapi.", // GANTI
-    primaryCta: "Jadwalkan Jemput via WhatsApp",
-    primaryCtaMessage:
-      "Halo Rumah Bilas, saya mau jadwalkan jemput cucian. Alamat saya di: ", // GANTI
-    secondaryCta: "Lihat Layanan",
-    trustBadge: { rating: "4.9", label: "dari 860+ ulasan Google" }, // GANTI
+      "Kami membeli biji langsung dari petani, menyangrainya sendiri setiap Senin, lalu menyeduhnya untuk Anda. Ngopi santai di kedai, atau pesan antar ke rumah dan kantor.", // GANTI
+    primaryCta: "Pesan via WhatsApp",
+    primaryCtaMessage: "Halo Kopi Lereng, saya mau pesan: ", // GANTI
+    secondaryCta: "Lihat Menu",
+    trustBadge: { rating: "4,8", label: "dari 1.200+ ulasan Google" }, // GANTI
+    /** Resep seduh yang tampil di badge hero (dekoratif). */
+    brewSpec: [
+      { value: "1:15", label: "rasio" },
+      { value: "92°", label: "suhu" },
+      { value: "3'00\"", label: "waktu" },
+    ], // GANTI (opsional)
     // Nama file foto di folder assets/ (tanpa ekstensi), mis. "hero".
     // Kosongkan ("") untuk memakai komposisi ilustrasi bawaan.
     photo: "", // GANTI: isi "hero" jika menaruh assets/hero.jpg
-    photoAlt: "Tumpukan pakaian bersih terlipat rapi", // GANTI
-    tag: {
-      code: "No. 2481", // contoh label pesanan di ilustrasi
-      title: "Siap diantar",
-      note: "Hari ini · 16.00",
+    photoAlt: "Secangkir kopi susu dengan latte art di meja kayu", // GANTI
+    /** Kartu profil biji di ilustrasi hero. */
+    roastCard: {
+      code: "Lot 07 · Minggu ini", // GANTI
+      origin: "Gayo Wine", // GANTI
+      rows: [
+        { k: "Ketinggian", v: "1.450 mdpl" },
+        { k: "Proses", v: "Natural" },
+        { k: "Catatan", v: "Stroberi · Kakao" },
+      ], // GANTI
+      roastLevel: 2, // 1 (terang) – 5 (gelap)
     },
-    stamp: "Dicuci terpisah · Wangi tahan lama · ", // teks stempel bulat berputar
+    seal: "Disangrai tiap Senin · Biji selalu segar · ", // teks segel bergerigi yang berputar
   },
+
+  /* -------------------------------------------------------------- PITA ASAL BIJI */
+  marquee: ["Gayo", "Kintamani", "Toraja Sapan", "Java Preanger", "Flores Bajawa", "Kerinci", "Malabar"], // GANTI
 
   /* -------------------------------------------------------------- ANGKA */
   stats: [
-    { value: 7, suffix: " tahun", label: "melayani keluarga Bekasi sejak 2019" }, // GANTI
-    { value: 2300, suffix: "+", label: "keluarga langganan aktif" }, // GANTI
-    { value: 48, suffix: " ton", label: "cucian selesai tahun ini" }, // GANTI
-    { value: 4.9, suffix: "/5", label: "rating rata-rata di Google", decimals: 1 }, // GANTI
+    { value: 8, suffix: " tahun", label: "menyeduh di Cigadung sejak 2018" }, // GANTI
+    { value: 14, suffix: " petani", label: "mitra langsung di 6 daerah" }, // GANTI
+    { value: 350, suffix: "+", label: "cangkir disajikan setiap hari" }, // GANTI
+    { value: 4.8, suffix: "/5", label: "rating rata-rata di Google", decimals: 1 }, // GANTI
   ],
 
-  /* -------------------------------------------------------------- LAYANAN */
+  /* -------------------------------------------------------------- MENU (LAYANAN) */
   services: {
-    eyebrow: "Layanan",
-    title: "Satu tempat untuk semua cucian rumah.",
+    eyebrow: "Menu",
+    title: "Sedikit menu, semuanya kami seriusi.",
     intro:
-      "Harga jujur, tanpa biaya tersembunyi. Semua layanan termasuk antar-jemput gratis untuk pesanan minimal 5 kg di area kami.", // GANTI
+      "Harga sudah termasuk pajak. Semua menu bisa dinikmati di kedai, dibawa pulang, atau diantar ke area sekitar Cigadung.", // GANTI
     items: [
       {
-        name: "Cuci Lipat Kiloan", // GANTI
-        icon: "washing",
-        price: "Rp9.000", // GANTI
-        unit: "/kg",
+        name: "Kopi Susu Lereng", // GANTI
+        icon: "cup",
+        price: "Rp24.000", // GANTI
+        unit: "/gelas",
         description:
-          "Cucian harian keluarga dicuci di mesin khusus Anda, dikeringkan, lalu dilipat per jenis supaya gampang langsung masuk lemari.", // GANTI
-        points: ["Satu mesin satu pelanggan", "Pewangi bisa pilih", "Selesai 48 jam"], // GANTI
+          "Double shot espresso house blend, susu segar dari peternakan Lembang, dan gula aren cair yang kami masak sendiri setiap pagi.", // GANTI
+        points: ["Gula aren asli, tanpa perisa", "Bisa less sugar atau oat milk", "Tersedia panas & dingin"], // GANTI
         featured: true,
-        badge: "Paling laris", // GANTI
+        badge: "Paling dicari", // GANTI
       },
       {
-        name: "Cuci Setrika Premium", // GANTI
-        icon: "shirt",
-        price: "Rp13.000", // GANTI
-        unit: "/kg",
-        description:
-          "Kemeja kerja dan seragam sekolah disetrika uap, digantung, dan dikemas agar tidak kusut lagi di jalan.", // GANTI
+        name: "Espresso & Americano", // GANTI
+        icon: "coffee",
+        price: "Rp20.000", // GANTI
+        unit: "/gelas",
+        description: "Pakai house blend Gayo–Preanger dengan rasa cokelat dan karamel. Pahitnya bersih, ujungnya manis.", // GANTI
       },
       {
-        name: "Perawatan Pakaian Bayi", // GANTI
-        icon: "baby",
-        price: "Rp15.000", // GANTI
-        unit: "/kg",
-        description:
-          "Deterjen hipoalergenik tanpa pewarna, dibilas dua kali, dan dicuci di mesin yang terpisah dari pakaian dewasa.", // GANTI
+        name: "Manual Brew Single Origin", // GANTI
+        icon: "bean",
+        price: "Rp28.000", // GANTI
+        unit: "/gelas",
+        description: "V60 atau Kalita dengan biji pilihan minggu ini. Barista kami akan menjelaskan rasa tiap biji kalau Anda mau tahu.", // GANTI
       },
       {
-        name: "Dry Cleaning", // GANTI
-        icon: "sparkles",
-        price: "Rp25.000", // GANTI
+        name: "Kopi Susu Literan", // GANTI
+        icon: "milk",
+        price: "Rp85.000", // GANTI
+        unit: "/liter",
+        description: "Untuk stok di kulkas rumah atau rapat kantor. Tahan 3 hari di kulkas, tinggal tuang ke gelas berisi es.", // GANTI
+      },
+      {
+        name: "Biji Kopi Sangrai", // GANTI
+        icon: "package",
+        price: "Rp95.000", // GANTI
+        unit: "/200 g",
+        description: "Disangrai setiap Senin dan bisa digiling sesuai alat seduh Anda. Tanggal sangrai tertera di setiap kemasan.", // GANTI
+      },
+      {
+        name: "Pastry & Roti Harian", // GANTI
+        icon: "croissant",
+        price: "Rp18.000", // GANTI
         unit: "/pcs",
-        description: "Jas, kebaya, gaun, dan bahan halus lainnya dirawat tanpa air supaya warna dan bentuknya tetap terjaga.", // GANTI
+        description: "Croissant mentega, banana bread, dan cinnamon roll dari dapur kami sendiri. Dipanggang setiap pagi.", // GANTI
       },
       {
-        name: "Bed Cover & Sprei", // GANTI
-        icon: "bed",
-        price: "Rp35.000", // GANTI
-        unit: "/set",
-        description: "Dicuci dengan air panas untuk membasmi tungau. Kembali lembut, kering sempurna, dan siap dipakai malam itu juga.", // GANTI
-      },
-      {
-        name: "Cuci Sepatu & Tas", // GANTI
-        icon: "footprints",
-        price: "Rp45.000", // GANTI
-        unit: "/pasang",
-        description: "Dibersihkan manual, dihilangkan baunya, dan dikeringkan perlahan. Sneakers, kanvas, sampai kulit.", // GANTI
+        name: "Coffee Cart untuk Acara", // GANTI
+        icon: "truck",
+        price: "Rp2.500.000", // GANTI
+        unit: "/acara",
+        description: "Bar kopi keliling dengan dua barista untuk 100 cangkir. Cocok untuk acara kantor, pernikahan, dan arisan.", // GANTI
       },
     ] as {
       name: string;
@@ -193,81 +208,81 @@ export const site = {
       featured?: boolean;
       badge?: string;
     }[],
-    askLabel: "Tanya layanan ini",
-    askMessage: (service: string) =>
-      `Halo Rumah Bilas, saya mau tanya soal layanan *${service}*. Apakah bisa dijemput hari ini?`, // GANTI
+    askLabel: "Pesan",
+    askMessage: (item: string) => `Halo Kopi Lereng, saya mau pesan *${item}*. Bisa diambil atau diantar jam berapa?`, // GANTI
+    areaLabel: "Antar ke area:",
   },
 
-  /* -------------------------------------------------------------- KEUNGGULAN */
+  /* -------------------------------------------------------------- CERITA / KEUNGGULAN */
   why: {
-    eyebrow: "Kenapa Rumah Bilas",
-    title: "Kami merawat cucian Anda seperti cucian di rumah sendiri.",
+    eyebrow: "Cerita kami",
+    title: "Dari kebun ke cangkir, tanpa jalan pintas.",
     intro:
-      "Kami tidak mengejar kiloan sebanyak-banyaknya. Kami mengejar momen saat Anda membuka plastik cucian dan langsung tersenyum.", // GANTI
+      "Setiap cangkir melewati empat tangan yang sama-sama peduli. Kami kenal petaninya, kami sangrai bijinya, dan kami seduh untuk Anda.", // GANTI
     items: [
       {
-        icon: "washing",
-        title: "Satu mesin, satu keluarga",
-        text: "Cucian Anda tidak pernah dicampur dengan milik orang lain. Setiap pesanan punya label dan mesin sendiri dari awal sampai akhir.", // GANTI
+        icon: "sprout",
+        title: "Dibeli langsung dari petani",
+        text: "Kami datang ke kebun setiap musim panen dan membayar di atas harga pasar, supaya petani mau terus merawat kualitas.", // GANTI
       },
       {
-        icon: "truck",
-        title: "Antar-jemput gratis",
-        text: "Untuk pesanan minimal 5 kg dalam radius 7 km. Pilih jam jemput lewat WhatsApp, kurir kami yang datang.", // GANTI
+        icon: "flame",
+        title: "Disangrai sendiri tiap Senin",
+        text: "Kami menyangrai dalam jumlah kecil, jadi biji yang Anda minum tidak pernah lebih tua dari tiga minggu.", // GANTI
       },
       {
-        icon: "leaf",
-        title: "Aman untuk kulit bayi",
-        text: "Deterjen hipoalergenik dan pewangi lembut yang sudah lolos uji dermatologi. Aman untuk kulit sensitif.", // GANTI
+        icon: "award",
+        title: "Diseduh barista bersertifikat",
+        text: "Resep setiap biji kami kalibrasi setiap pagi. Rasa kopi Anda hari Senin dan hari Sabtu tetap sama.", // GANTI
       },
       {
-        icon: "shield",
-        title: "Garansi cuci ulang",
-        text: "Masih ada noda yang tertinggal? Kami cuci ulang gratis dalam 3 hari. Pakaian yang rusak di tangan kami, kami ganti.", // GANTI
+        icon: "armchair",
+        title: "Ruang yang betah ditinggali",
+        text: "Wi-Fi kencang, colokan di setiap meja, dan teras berpohon untuk Anda yang mau kerja atau sekadar mengobrol lama.", // GANTI
       },
     ] as { icon: IconName; title: string; text: string }[],
     quote: {
-      text: "Rumah tangga sudah cukup sibuk. Biar urusan cucian jadi satu hal yang tidak perlu Anda pikirkan.", // GANTI
-      author: "Dewi Anggraini, pendiri Rumah Bilas", // GANTI
+      text: "Kopi yang enak itu sederhana: biji yang dirawat, petani yang dihargai, dan barista yang mau mendengarkan.", // GANTI
+      author: "Raka Aditya, pendiri & head roaster", // GANTI
     },
   },
 
   /* -------------------------------------------------------------- TESTIMONI */
   testimonials: {
     eyebrow: "Kata pelanggan",
-    title: "Dipercaya ribuan keluarga di Bekasi.",
+    title: "Catatan kecil dari meja-meja kami.",
     items: [
       {
         quote:
-          "Sejak punya bayi, cucian rasanya tidak ada habisnya. Sekarang tinggal chat, dijemput, dan dua hari kemudian datang wangi dan terlipat per baju. Popok kain anak saya juga aman, tidak ada ruam.", // GANTI
-        name: "Nadia Pratiwi", // GANTI
-        city: "Summarecon Bekasi", // GANTI
+          "Kopi susunya tidak kemanisan dan gula arennya benar-benar terasa. Sudah tiga tahun saya mampir setiap pagi sebelum ke kantor, dan baristanya langsung tahu pesanan saya.", // GANTI
+        name: "Dimas Prakoso", // GANTI
+        city: "Dago, Bandung", // GANTI
         rating: 5,
-        service: "Perawatan Pakaian Bayi",
+        service: "Kopi Susu Lereng",
       },
       {
         quote:
-          "Kemeja kerja suami rapi seperti baru dari toko. Yang paling saya suka, cucian kami tidak dicampur dengan punya orang lain. Jadi tenang.", // GANTI
-        name: "Rina & Adit", // GANTI
-        city: "Jatiasih", // GANTI
+          "Tempat kerja favorit saya. Wi-Fi-nya stabil, colokan ada di mana-mana, dan V60 Gayo-nya bikin fokus sampai sore.", // GANTI
+        name: "Anisa Rahma", // GANTI
+        city: "Sukaluyu", // GANTI
         rating: 5,
-        service: "Cuci Setrika Premium",
+        service: "Manual Brew",
       },
       {
         quote:
-          "Kurirnya selalu tepat waktu dan ramah. Bed cover tebal pun kering sempurna, tidak bau apek. Sudah langganan hampir tiga tahun.", // GANTI
-        name: "Ibu Sari Wulandari", // GANTI
-        city: "Galaxy, Bekasi Selatan", // GANTI
+          "Kami pesan coffee cart untuk resepsi pernikahan. Antrean tamu panjang tapi baristanya tetap ramah dan cepat. Banyak tamu yang menanyakan kopinya dari mana.", // GANTI
+        name: "Gilang & Sekar", // GANTI
+        city: "Cikutra", // GANTI
         rating: 5,
-        service: "Bed Cover & Sprei",
+        service: "Coffee Cart",
       },
       {
         quote:
-          "Kebaya wisuda saya sempat kena noda kopi. Saya kira sudah tidak tertolong, ternyata bersih tanpa bekas. Terima kasih Rumah Bilas!", // GANTI
-        name: "Ayu Lestari", // GANTI
-        city: "Rawalumbu", // GANTI
+          "Biji sangrainya selalu segar, tanggal sangrainya jelas. Saya langganan 200 gram tiap dua minggu untuk seduh di rumah.", // GANTI
+        name: "Bapak Hendra Wijaya", // GANTI
+        city: "Sadang Serang", // GANTI
         rating: 5,
-        service: "Dry Cleaning",
+        service: "Biji Kopi Sangrai",
       },
     ],
   },
@@ -276,43 +291,47 @@ export const site = {
   faq: {
     eyebrow: "Pertanyaan umum",
     title: "Yang sering ditanyakan.",
-    intro: "Belum menemukan jawabannya? Chat kami saja, biasanya kami balas dalam 5 menit.", // GANTI
+    intro: "Belum menemukan jawabannya? Chat kami saja, biasanya kami balas dalam 10 menit.", // GANTI
     items: [
       {
-        q: "Berapa minimal order untuk antar-jemput gratis?", // GANTI
-        a: "Minimal 5 kg atau Rp50.000 untuk alamat dalam radius 7 km dari outlet kami di Rawalumbu. Di luar radius tersebut, ongkos kirimnya mulai Rp10.000.", // GANTI
+        q: "Apakah bisa reservasi tempat untuk rombongan?", // GANTI
+        a: "Bisa, untuk 8 sampai 30 orang di area teras atau ruang belakang. Reservasi lewat WhatsApp minimal sehari sebelumnya, tanpa biaya sewa tempat.", // GANTI
       },
       {
-        q: "Berapa lama cucian selesai?", // GANTI
-        a: "Layanan reguler selesai dalam 48 jam. Kalau butuh lebih cepat, tersedia layanan ekspres 6 jam dengan tambahan Rp5.000/kg untuk pesanan yang masuk sebelum pukul 12.00.", // GANTI
+        q: "Apakah bisa pesan antar?", // GANTI
+        a: "Bisa. Kurir kami mengantar ke area Cigadung, Dago, dan sekitarnya dengan ongkir mulai Rp8.000. Kami juga tersedia di GoFood dan GrabFood.", // GANTI
       },
       {
-        q: "Bagaimana jika ada pakaian yang rusak atau hilang?", // GANTI
-        a: "Setiap pesanan kami catat per helai saat dijemput. Jika ada yang rusak atau hilang karena kelalaian kami, kami ganti hingga 10× biaya cuci item tersebut, maksimal Rp1.000.000 per item.", // GANTI
+        q: "Berapa lama kopi susu literan bisa disimpan?", // GANTI
+        a: "Hingga 3 hari di kulkas (suhu 2–5°C) dalam botol tertutup. Kocok sebentar sebelum dituang, karena gula aren bisa mengendap.", // GANTI
+      },
+      {
+        q: "Bisa minta biji kopi digiling?", // GANTI
+        a: "Bisa, gratis. Beri tahu alat seduh Anda (V60, French press, moka pot, atau mesin espresso) dan kami giling sesuai kehalusan yang pas.", // GANTI
       },
       {
         q: "Pembayarannya bisa lewat apa saja?", // GANTI
-        a: "Bisa tunai saat cucian diantar, transfer bank, QRIS, atau dompet digital. Pelanggan langganan juga bisa memakai sistem deposit dengan bonus saldo.", // GANTI
+        a: "Tunai, kartu debit dan kredit, QRIS, atau transfer bank. Untuk coffee cart dan pesanan besar, kami minta uang muka 50%.", // GANTI
       },
     ],
   },
 
   /* -------------------------------------------------------------- CTA & KONTAK */
   contactSection: {
-    eyebrow: "Mulai sekarang",
-    title: "Taruh keranjangnya. Sisanya urusan kami.",
+    eyebrow: "Kunjungi kami",
+    title: "Mampir ke kedai, atau kami yang antar.",
     intro:
-      "Isi formulir singkat ini dan tim kami akan menghubungi Anda lewat WhatsApp dalam jam kerja untuk menjadwalkan penjemputan.", // GANTI
-    formBadge: "Dibalas < 1 jam kerja", // GANTI
+      "Mau pesan literan untuk kantor, reservasi meja, atau tanya soal coffee cart? Tulis pesan singkat dan kami balas lewat WhatsApp.", // GANTI
+    formBadge: "Dibalas < 30 menit", // GANTI
     formTitle: "Kirim pesan singkat",
     formNote: "Semua kolom wajib diisi.",
     form: {
       nameLabel: "Nama lengkap",
-      namePlaceholder: "mis. Nadia Pratiwi",
+      namePlaceholder: "mis. Anisa Rahma",
       phoneLabel: "Nomor WhatsApp",
       phonePlaceholder: "0812 3456 7890",
       messageLabel: "Pesan",
-      messagePlaceholder: "Mau jemput cucian ± 7 kg besok pagi di Perumahan…",
+      messagePlaceholder: "Mau pesan 3 liter kopi susu untuk rapat kantor hari Jumat pukul 09.00…",
       submit: "Kirim pesan",
       sending: "Mengirim…",
       successTitle: "Pesan terkirim. Terima kasih!",
@@ -327,12 +346,18 @@ export const site = {
 
   /* -------------------------------------------------------------- FOOTER */
   footer: {
-    note: "Dibuat dengan rapi, seperti lipatan cucian kami.", // GANTI (opsional)
+    note: "Diseduh pelan, dibuat dengan sepenuh hati.", // GANTI (opsional)
+  },
+
+  /* -------------------------------------------------------------- 404 */
+  notFound: {
+    title: "Halaman ini sepertinya tumpah.",
+    text: "Tautan yang Anda buka tidak tersedia atau sudah dipindahkan. Silakan kembali ke beranda, atau chat kami jika butuh bantuan.",
   },
 
   floatingWhatsApp: {
     label: "Chat WhatsApp",
-    message: "Halo Rumah Bilas, saya mau tanya-tanya dulu soal layanan laundry.", // GANTI
+    message: "Halo Kopi Lereng, saya mau tanya-tanya dulu soal menu dan pesanan.", // GANTI
   },
 };
 

@@ -1,33 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Serif } from "next/font/google";
 import { MotionProvider } from "@/components/motion";
 import { site } from "@/content/site";
 import "./globals.css";
 
 // next/font mengunduh font saat build & menyajikannya dari domain sendiri
 // (tidak ada request ke Google Fonts saat situs dibuka).
-const fraunces = Fraunces({
+// Bricolage Grotesque punya sumbu "opsz" → satu file untuk judul & teks.
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-bricolage",
   axes: ["opsz"],
   display: "swap",
 });
 
-// Italic hanya dipakai untuk kata aksen di headline → tidak di-preload
+// Serif italic hanya dipakai untuk kata aksen → tidak di-preload
 // agar tidak menunda tampilan pertama.
-const frauncesItalic = Fraunces({
+const instrument = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-fraunces-italic",
-  weight: "300",
+  variable: "--font-instrument",
+  weight: "400",
   style: "italic",
   display: "swap",
   preload: false,
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
-  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -55,14 +50,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fbf8f3",
+  themeColor: "#faf6ef",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${fraunces.variable} ${frauncesItalic.variable} ${jakarta.variable}`}>
+    <html lang="id" className={`${bricolage.variable} ${instrument.variable}`}>
       <body className="grain">
         <noscript>
           {/* Tanpa JavaScript: tampilkan semua konten yang biasanya muncul dengan animasi */}

@@ -10,9 +10,9 @@ export function Contact() {
   const c = site.contactSection;
   const k = site.contact;
   return (
-    <section id="kontak" aria-labelledby="kontak-title" className="on-dark section-y relative overflow-hidden bg-pine-800 text-linen-100">
-      <div aria-hidden="true" className="crease-dark absolute inset-0" />
-      <div aria-hidden="true" className="pointer-events-none absolute -right-64 -bottom-64 size-[48rem] bg-[radial-gradient(closest-side,rgb(29_76_70/0.8),transparent)]" />
+    <section id="kontak" aria-labelledby="kontak-title" className="on-dark section-y relative overflow-hidden bg-roast-800 text-oat-100">
+      <div aria-hidden="true" className="contours pointer-events-none absolute inset-0 text-roast-600 opacity-45" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-64 -bottom-64 size-[48rem] bg-[radial-gradient(closest-side,rgb(184_74_48/0.35),transparent)]" />
 
       <div className="container-x relative grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-6 lg:pr-8">
@@ -22,14 +22,14 @@ export function Contact() {
           <Reveal delay={0.07}>
             <h2
               id="kontak-title"
-              className="mt-6 max-w-[12ch] text-[clamp(2.5rem,1.6rem+4vw,5.25rem)] leading-[0.98] font-medium tracking-[-0.035em] text-linen-50"
-              style={{ fontVariationSettings: '"SOFT" 100, "opsz" 144' }}
+              className="mt-6 max-w-[12ch] text-[clamp(2.5rem,1.6rem+4vw,5.25rem)] leading-[0.95] tracking-[-0.045em] text-oat-50"
+             
             >
               {c.title}
             </h2>
           </Reveal>
           <Reveal delay={0.14}>
-            <p className="measure mt-6 text-lead text-pine-100">{c.intro}</p>
+            <p className="measure mt-6 text-lead text-roast-100">{c.intro}</p>
           </Reveal>
 
           <Reveal delay={0.2}>
@@ -37,7 +37,7 @@ export function Contact() {
               href={waLink(site.hero.primaryCtaMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="group mt-9 inline-flex items-center gap-3 rounded-full bg-marigold-500 py-4 pr-6 pl-5 font-semibold text-pine-900 shadow-soft transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-marigold-400 hover:shadow-lift active:translate-y-0"
+              className="group mt-9 inline-flex items-center gap-3 rounded-full bg-clay-500 py-4 pr-6 pl-5 font-semibold text-roast-900 shadow-soft transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-clay-400 hover:shadow-lift active:translate-y-0"
             >
               <WhatsAppIcon className="size-5" />
               {k.whatsappDisplay}
@@ -46,41 +46,41 @@ export function Contact() {
           </Reveal>
 
           <Reveal delay={0.26}>
-            <dl className="mt-12 grid gap-8 border-t border-linen-50/12 pt-10 sm:grid-cols-2">
+            <dl className="mt-12 grid gap-8 border-t border-oat-50/12 pt-10 sm:grid-cols-2">
               <div>
-                <dt className="flex items-center gap-2 text-sm font-semibold text-marigold-300">
+                <dt className="flex items-center gap-2 text-sm font-semibold text-clay-300">
                   <MapPin className="size-4" aria-hidden="true" /> Alamat
                 </dt>
-                <dd className="mt-2 text-linen-100">
+                <dd className="mt-2 text-oat-100">
                   <a href={k.address.mapsUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
                     {k.address.street}, {k.address.locality} {k.address.postalCode}
                   </a>
                 </dd>
               </div>
               <div>
-                <dt className="flex items-center gap-2 text-sm font-semibold text-marigold-300">
+                <dt className="flex items-center gap-2 text-sm font-semibold text-clay-300">
                   <Clock className="size-4" aria-hidden="true" /> Jam buka
                 </dt>
-                <dd className="mt-2 space-y-1 text-linen-100">
+                <dd className="mt-2 space-y-1 text-oat-100">
                   {k.hours.map((h) => (
                     <p key={h.days} className="flex justify-between gap-4 sm:block">
-                      <span>{h.days}</span> <span className="text-pine-200 tabular-nums sm:ml-1">{h.time}</span>
+                      <span>{h.days}</span> <span className="text-roast-200 tabular-nums sm:ml-1">{h.time}</span>
                     </p>
                   ))}
                 </dd>
               </div>
               <div>
-                <dt className="flex items-center gap-2 text-sm font-semibold text-marigold-300">
+                <dt className="flex items-center gap-2 text-sm font-semibold text-clay-300">
                   <Mail className="size-4" aria-hidden="true" /> Email
                 </dt>
                 <dd className="mt-2">
-                  <a href={`mailto:${k.email}`} className="text-linen-100 underline-offset-4 hover:underline">
+                  <a href={`mailto:${k.email}`} className="text-oat-100 underline-offset-4 hover:underline">
                     {k.email}
                   </a>
                 </dd>
               </div>
               <div>
-                <dt className="text-sm font-semibold text-marigold-300">Media sosial</dt>
+                <dt className="text-sm font-semibold text-clay-300">Media sosial</dt>
                 <dd className="mt-3 flex gap-2">
                   {site.social.map((s) => {
                     const Icon = socialIcon[s.icon];
@@ -91,7 +91,7 @@ export function Contact() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${s.label} ${s.handle}`}
-                        className="grid size-11 place-items-center rounded-full border border-linen-50/20 text-linen-50 transition-all duration-300 hover:-translate-y-0.5 hover:border-marigold-400 hover:bg-marigold-500 hover:text-pine-900"
+                        className="grid size-11 place-items-center rounded-full border border-oat-50/20 text-oat-50 transition-all duration-300 hover:-translate-y-0.5 hover:border-clay-400 hover:bg-clay-500 hover:text-roast-900"
                       >
                         <Icon className="size-5" />
                       </a>
@@ -104,12 +104,16 @@ export function Contact() {
         </div>
 
         <Reveal delay={0.1} className="lg:col-span-6">
-          <div className="relative rounded-[2rem] bg-linen-50 p-6 text-linen-800 shadow-lift sm:p-9 lg:p-11">
-            <div className="hang-tag absolute -top-5 right-6 inline-flex items-center gap-2 bg-marigold-500 py-2 pr-4 text-sm font-semibold text-pine-900 shadow-tag sm:right-9">
+          <div className="relative rounded-[var(--radius-card)] bg-oat-50 p-6 text-oat-800 shadow-lift sm:p-9 lg:p-11">
+            <div className="absolute -top-5 right-6 inline-flex rotate-2 items-center gap-2 rounded-full bg-clay-500 py-2 pr-4 pl-3 text-sm font-semibold text-roast-900 shadow-card sm:right-9">
+              <span className="relative grid size-3 place-items-center">
+                <span className="absolute size-3 animate-ping rounded-full bg-roast-900/30 motion-reduce:hidden" />
+                <span className="size-1.5 rounded-full bg-roast-900" />
+              </span>
               {c.formBadge}
             </div>
-            <h3 className="text-h3 font-medium">{c.formTitle}</h3>
-            <p className="mt-2 mb-8 text-[0.975rem] text-linen-600">{c.formNote}</p>
+            <h3 className="text-h3">{c.formTitle}</h3>
+            <p className="mt-2 mb-8 text-[0.975rem] text-oat-600">{c.formNote}</p>
             <ContactForm />
           </div>
         </Reveal>
