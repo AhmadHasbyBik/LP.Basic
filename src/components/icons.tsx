@@ -1,46 +1,46 @@
 import {
-  Armchair,
-  Award,
-  Coffee,
-  CupSoda,
+  CakeSlice,
+  Cookie,
   Croissant,
-  Flame,
-  Milk,
-  Package,
-  Sprout,
+  Egg,
+  Gift,
+  HeartHandshake,
+  Leaf,
+  Store,
+  Timer,
   Truck,
-  Wifi,
+  Wheat,
   type LucideIcon,
 } from "lucide-react";
 import type { IconName } from "@/content/site";
 
 type SvgProps = React.SVGProps<SVGSVGElement>;
 
-/** Biji kopi (lucide tidak punya biji kopi; "Bean" di lucide = kacang). */
-export function CoffeeBeanIcon(props: SvgProps) {
+/** Roti bulat (sourdough) dengan sayatan — lucide tidak punya ikon loaf. */
+export function LoafIcon(props: SvgProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
-      <ellipse cx="12" cy="12" rx="6.6" ry="9" transform="rotate(32 12 12)" />
-      <path d="M15.6 4.6c-3.4 2.1-1.5 5.5-3.6 7.4s-5.3 1.4-6.4 6" />
+      <path d="M3.5 15.5C3.5 10.3 7.3 6.5 12 6.5s8.5 3.8 8.5 9c0 1.4-1.1 2.5-2.5 2.5H6c-1.4 0-2.5-1.1-2.5-2.5Z" />
+      <path d="M8 10.5c1.4 1 2.6 1.4 4 1.4s2.6-.4 4-1.4" />
+      <path d="M9.5 14.5h5" />
     </svg>
   );
 }
 
 export const iconMap: Record<IconName, LucideIcon | React.ComponentType<SvgProps>> = {
-  coffee: Coffee,
-  cup: CupSoda,
-  bean: CoffeeBeanIcon,
-  milk: Milk,
+  wheat: Wheat,
   croissant: Croissant,
+  bread: LoafIcon,
+  cake: CakeSlice,
+  cookie: Cookie,
+  gift: Gift,
   truck: Truck,
-  sprout: Sprout,
-  flame: Flame,
-  award: Award,
-  armchair: Armchair,
-  wifi: Wifi,
-  package: Package,
+  leaf: Leaf,
+  timer: Timer,
+  heart: HeartHandshake,
+  egg: Egg,
+  store: Store,
 };
-
 
 /* Ikon merek (lucide tidak menyertakan logo merek) */
 export function WhatsAppIcon(props: SvgProps) {

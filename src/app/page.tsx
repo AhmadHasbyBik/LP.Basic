@@ -24,8 +24,7 @@ function JsonLd() {
     logo: `${site.seo.url}/icon-512.png`,
     telephone: `+${k.whatsapp}`,
     email: k.email,
-    servesCuisine: ["Kopi", "Pastry"], // GANTI / hapus jika bukan usaha makanan-minuman
-    acceptsReservations: true,
+    servesCuisine: ["Roti", "Pastry", "Kue"], // GANTI / hapus jika bukan usaha makanan-minuman
     priceRange: `${site.services.items[0].price} – ${site.services.items[site.services.items.length - 1].price}`,
     foundingDate: String(site.brand.foundedYear),
     address: {
@@ -41,7 +40,7 @@ function JsonLd() {
     sameAs: site.social.filter((s) => s.icon !== "maps").map((s) => s.url),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Menu",
+      name: "Etalase",
       itemListElement: site.services.items.map((s) => ({
         "@type": "Offer",
         itemOffered: { "@type": "Service", name: s.name, description: s.description },

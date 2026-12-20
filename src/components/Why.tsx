@@ -1,60 +1,69 @@
 import { site } from "@/content/site";
+import { Eyebrow } from "./Eyebrow";
 import { iconMap } from "./icons";
 import { Reveal, RevealGroup, RevealItem } from "./motion";
-import { SectionHeading } from "./SectionHeading";
+import { OvenSchedule } from "./OvenSchedule";
 
 export function Why() {
   const w = site.why;
   return (
-    <section id="cerita" aria-labelledby="cerita-title" className="on-dark section-y relative overflow-hidden bg-roast-900 text-oat-100">
-      <div aria-hidden="true" className="contours pointer-events-none absolute inset-0 text-roast-700 opacity-60" />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-72 -left-48 size-[52rem] bg-[radial-gradient(closest-side,rgb(184_74_48/0.28),transparent)]"
-      />
+    <section id="oven" aria-labelledby="oven-title" className="section-y relative overflow-hidden bg-butter-50">
+      <div aria-hidden="true" className="pointer-events-none absolute -top-64 -right-64 size-[44rem] rounded-full bg-butter-100" />
+      <div className="container-x relative grid gap-16 lg:grid-cols-12 lg:gap-10">
+        {/* Kolom kiri: judul + papan jadwal oven, menempel saat discroll */}
+        <div className="lg:col-span-5">
+          <div className="lg:sticky lg:top-28">
+            <Reveal>
+              <Eyebrow n={2} label={w.eyebrow} />
+            </Reveal>
+            <Reveal delay={0.07}>
+              <h2 id="oven-title" className="mt-6 text-h2">
+                {w.title}
+              </h2>
+            </Reveal>
+            <Reveal delay={0.14}>
+              <p className="measure mt-6 text-lead text-flour-700">{w.intro}</p>
+            </Reveal>
+            <Reveal delay={0.2} className="mt-10">
+              <OvenSchedule />
+            </Reveal>
+          </div>
+        </div>
 
-      <div className="container-x relative">
-        <SectionHeading id="cerita-title" n={2} eyebrow={w.eyebrow} title={w.title} intro={w.intro} tone="light" split />
+        {/* Kolom kanan: 4 keunggulan + kutipan */}
+        <div className="lg:col-span-7 lg:col-start-6 lg:pl-8">
+          <RevealGroup as="ol" className="grid gap-5 sm:grid-cols-2">
+            {w.items.map((item, i) => {
+              const Icon = iconMap[item.icon];
+              return (
+                <RevealItem as="li" key={item.title} className={i % 2 === 1 ? "sm:translate-y-10" : ""}>
+                  <div className="group h-full rounded-[var(--radius-card)] bg-white p-7 shadow-soft ring-1 ring-cobalt-900/6 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lift">
+                    <div className="flex items-start justify-between">
+                      <span className="grid size-14 place-items-center rounded-full bg-butter-300 text-crust-900 transition-transform duration-300 ease-out group-hover:-rotate-12">
+                        <Icon className="size-6" strokeWidth={1.7} aria-hidden="true" />
+                      </span>
+                      <span aria-hidden="true" className="font-script text-3xl leading-none font-bold text-cobalt-200">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <h3 className="mt-6 text-h3">{item.title}</h3>
+                    <p className="mt-3 text-flour-700">{item.text}</p>
+                  </div>
+                </RevealItem>
+              );
+            })}
+          </RevealGroup>
 
-        {/* Alur: kebun → sangrai → seduh → meja */}
-        <RevealGroup as="ol" className="relative mt-16 grid gap-12 md:mt-24 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-          <span
-            aria-hidden="true"
-            className="absolute top-8 right-[12%] left-8 hidden border-t-2 border-dashed border-clay-500/40 lg:block"
-          />
-          <span
-            aria-hidden="true"
-            className="absolute top-8 bottom-8 left-8 border-l-2 border-dashed border-clay-500/40 md:hidden"
-          />
-          {w.items.map((item, i) => {
-            const Icon = iconMap[item.icon];
-            return (
-              <RevealItem as="li" key={item.title} className="group relative pl-24 md:pl-0">
-                <span className="absolute top-0 left-0 grid size-16 place-items-center rounded-full bg-roast-800 text-clay-400 ring-8 ring-roast-900 transition-all duration-300 ease-out group-hover:-translate-y-1 group-hover:bg-clay-500 group-hover:text-roast-900 md:relative">
-                  <Icon className="size-7" strokeWidth={1.6} aria-hidden="true" />
-                </span>
-                <p className="text-xs font-semibold tracking-[0.16em] text-clay-300 uppercase md:mt-8">
-                  Langkah {String(i + 1).padStart(2, "0")}
-                </p>
-                <h3 className="mt-3 text-h3 text-oat-50">{item.title}</h3>
-                <p className="mt-3 max-w-[36ch] text-roast-200">{item.text}</p>
-              </RevealItem>
-            );
-          })}
-        </RevealGroup>
-
-        <Reveal as="figure" className="mx-auto mt-24 max-w-4xl text-center md:mt-32">
-          <blockquote className="font-serif text-[clamp(1.75rem,1.2rem+2.4vw,3.25rem)] leading-[1.15] tracking-[-0.01em] text-oat-50 italic">
-            <span className="text-clay-400">“</span>
-            {w.quote.text}
-            <span className="text-clay-400">”</span>
-          </blockquote>
-          <figcaption className="mt-8 inline-flex items-center gap-3 text-sm text-roast-200">
-            <span aria-hidden="true" className="h-px w-10 bg-clay-400" />
-            {w.quote.author}
-            <span aria-hidden="true" className="h-px w-10 bg-clay-400" />
-          </figcaption>
-        </Reveal>
+          <Reveal as="figure" className="relative mt-16 sm:mt-24">
+            <span aria-hidden="true" className="absolute -top-10 -left-2 font-display text-[7rem] leading-none text-butter-400">
+              “
+            </span>
+            <blockquote className="relative font-display text-[clamp(1.5rem,1.2rem+1.3vw,2.25rem)] leading-[1.25] tracking-[-0.015em] text-cobalt-950">
+              {w.quote.text}
+            </blockquote>
+            <figcaption className="mt-5 font-script text-2xl font-bold text-berry-600">— {w.quote.author}</figcaption>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

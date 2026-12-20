@@ -1,9 +1,9 @@
-# Landing Page — Kopi Lereng (contoh, tema kedai kopi)
+# Landing Page — Ragi Pagi (contoh, tema toko roti)
 
 Landing page satu halaman berbasis **Next.js 16 (App Router, TypeScript, Tailwind CSS v4)**, diekspor menjadi file statis (HTML/CSS/JS) supaya bisa di-upload ke **hosting cPanel biasa** (Apache/LiteSpeed + PHP, tanpa Node.js). Formulir kontak memakai **PHP + PHPMailer** dengan SMTP email hosting.
 
-> Semua data usaha di proyek ini adalah **konten contoh** (usaha fiktif "Kopi Lereng", kedai kopi & roastery di Bandung).
-> Tema lain ada di branch terpisah: `theme/laundry` (Rumah Bilas) dan `theme/kopi` (branch ini).
+> Semua data usaha di proyek ini adalah **konten contoh** (usaha fiktif "Ragi Pagi", toko roti & pastry di Yogyakarta).
+> Tema lain ada di branch terpisah: `theme/laundry` (Rumah Bilas), `theme/kopi` (Kopi Lereng), dan `theme/bakery` (branch ini).
 > Setiap baris yang wajib diganti ditandai komentar `// GANTI`.
 
 ---
@@ -29,13 +29,13 @@ Landing page satu halaman berbasis **Next.js 16 (App Router, TypeScript, Tailwin
 
 | | |
 |---|---|
-| **Mood** | Hangat · Membumi · Santai |
-| **Palet** | Primer *Roast* `#2F1F15` (espresso) · Aksen *Clay* `#B84A30` / `#D2603F` (terakota) · Netral *Oat* `#FAF6EF → #1D1915` |
-| **Font** | Bricolage Grotesque (judul & teks, satu file variabel dengan sumbu `opsz`) + Instrument Serif *italic* (kata aksen), di-bundle via `next/font` sehingga tidak ada request ke Google saat situs dibuka |
-| **Visual** | Tanpa foto stok: komposisi ilustratif (cangkir latte tampak atas dengan uap, biji kopi berjatuhan, panel terakota), tekstur grain seperti kertas kraft |
-| **Signature** | Motif **lereng & roastery**: garis kontur peta (`.contours`, `public/textures/contours.svg`); kartu profil biji (asal, ketinggian, proses, level sangrai); segel bergerigi berputar; badge resep seduh (rasio · suhu · waktu); pita berjalan daerah asal biji; papan menu dengan garis titik-titik; ulasan seperti catatan berselotip; wordmark serif italic raksasa di footer |
+| **Mood** | Ceria · Hangat · Rumahan |
+| **Palet** | Primer *Cobalt* `#2238A3` (biru kantong roti) · Aksen *Butter* `#F4C542` (kuning mentega) & *Berry* `#D9475B` (stiker) · Netral *Flour* `#FFFBF3 → #1C1A17` · Ilustrasi *Crust* (cokelat keemasan) |
+| **Font** | Young Serif (judul, serif retro hangat) + Figtree (teks) + Caveat (tulisan tangan untuk aksen), di-bundle via `next/font` sehingga tidak ada request ke Google saat situs dibuka |
+| **Visual** | Tanpa foto stok: komposisi ilustratif (sourdough, baguette, dan croissant beruap di atas kain gingham, di bawah kanopi toko), tekstur grain seperti taburan tepung |
+| **Signature** | Motif **toko roti**: kanopi bergaris bertepi gelombang (`.awning`); kain kotak-kotak gingham (`.gingham`); pita bertepi renda (`.scalloped`); kartu ulasan bertepi kertas cupcake (`.liner`); stiker harga bulat; papan **jadwal keluar oven** yang otomatis menandai jadwal berikutnya (jam WIB); kartu "keluar oven berikutnya" di hero; wordmark kuning raksasa di footer |
 
-Section: Navbar sticky → Hero → Pita asal biji + strip angka → Menu (kartu signature + papan menu) → Cerita kami (alur kebun → cangkir) → Ulasan (bisa di-swipe di HP) → FAQ → CTA + Kontak → Footer, ditambah tombol WhatsApp melayang.
+Section: Navbar sticky → Hero → Strip angka → Etalase (kartu andalan + kartu produk + banner pesanan khusus) → Dari dapur kami (jadwal oven + keunggulan) → Ulasan (bisa di-swipe di HP) → FAQ → CTA + Kontak → Footer berkanopi, ditambah tombol WhatsApp melayang.
 
 ---
 
@@ -68,17 +68,17 @@ Buka <http://localhost:3000>. Perubahan di kode langsung tampil.
 | `seo` | **Domain final (`url`)**, judul & deskripsi Google, kata kunci |
 | `contact` | Nomor WhatsApp (`62812…` tanpa `+`/spasi), email, alamat, link Google Maps, jam buka, area layanan |
 | `social` | Instagram, TikTok, Google Maps |
-| `hero` | Headline (maks. 10 kata, dibagi `headlineLead` / `headlineAccent` / `headlineTail`), subheadline, teks tombol, pesan WhatsApp, rating, resep seduh (`brewSpec`), kartu profil biji (`roastCard`), teks segel |
-| `marquee` | Daftar daerah asal biji untuk pita berjalan |
+| `hero` | Headline (maks. 10 kata, dibagi `headlineLead` / `headlineAccent` / `headlineTail`), subheadline, teks tombol, pesan WhatsApp, rating, janji toko (`promises`), kartu keluar oven (`ovenCard`), stiker bulat (`sticker`) |
 | `stats` | Angka kepercayaan (angka + satuan + label) |
-| `services.items` | Menu: nama, ikon, harga, satuan, deskripsi. Item `featured: true` tampil sebagai kartu signature besar, sisanya di papan menu (jumlah bebas) |
-| `services.askMessage` | Template pesan WhatsApp tombol "Pesan" (nama menu otomatis masuk) |
-| `why` | 4 langkah "dari kebun ke cangkir" + kutipan pendiri |
+| `services.items` | Etalase: nama, ikon, harga, satuan, deskripsi. Item `featured: true` tampil sebagai kartu besar; idealnya 5 item (1 besar + 4 kartu) agar grid penuh |
+| `services.banner` | Banner pesanan khusus (hampers, snack box, acara) di bawah etalase |
+| `services.askMessage` | Template pesan WhatsApp tombol "Pesan" (nama produk otomatis masuk) |
+| `why` | Jadwal keluar oven (`schedule`, jam WIB), 4 keunggulan, dan kutipan pendiri |
 | `testimonials.items` | Testimoni: kutipan, nama, kota, rating, layanan |
 | `faq.items` | Pertanyaan & jawaban |
 | `contactSection` | Judul CTA dan semua teks formulir (label, pesan sukses/gagal) |
 
-Ikon menu dan langkah bisa dipilih dari: `coffee`, `cup`, `bean`, `milk`, `croissant`, `truck`, `sprout`, `flame`, `award`, `armchair`, `wifi`, `package`.
+Ikon produk dan keunggulan bisa dipilih dari: `bread`, `croissant`, `wheat`, `cake`, `cookie`, `gift`, `truck`, `leaf`, `timer`, `heart`, `egg`, `store`.
 
 Cari semua yang wajib diganti:
 
@@ -101,9 +101,9 @@ npm run brand     # membuat apple-icon.png, icon-512.png, favicon.ico dari icon.
 Logo di navbar/footer ada di [`src/components/Logo.tsx`](src/components/Logo.tsx).
 
 **Foto.** Taruh foto asli di folder `assets/` (JPG/PNG/WebP, sebaiknya ≥ 1600 px). Saat build, `scripts/optimize-images.mjs` (sharp) otomatis membuat versi **WebP 480/800/1200/1600/2000 px** + 1 fallback JPG di `public/images/` (nama file berisi hash, aman di-cache lama), lalu ditampilkan dengan `<picture>` + `srcset`.
-Contoh untuk hero: simpan `assets/hero.jpg`, lalu di `site.ts` isi `hero.photo: "hero"`. Panel terakota hero akan memakai foto dengan treatment warna hangat. Selama `photo` kosong, situs memakai komposisi ilustrasi bawaan.
+Contoh untuk hero: simpan `assets/hero.jpg`, lalu di `site.ts` isi `hero.photo: "hero"`. Panel hero akan memakai foto dengan treatment warna hangat. Selama `photo` kosong, situs memakai komposisi ilustrasi bawaan.
 
-**Warna.** Semua warna ada di blok `@theme` di [`src/app/globals.css`](src/app/globals.css) (`roast`, `clay`, `oat`, plus `crema` & `milk` untuk ilustrasi). Ganti nilai HEX di sana. Jaga kontras teks minimal 4.5:1 (cek di <https://webaim.org/resources/contrastchecker/>).
+**Warna.** Semua warna ada di blok `@theme` di [`src/app/globals.css`](src/app/globals.css) (`cobalt`, `butter`, `berry`, `flour`, plus `crust` untuk ilustrasi). Ganti nilai HEX di sana. Jaga kontras teks minimal 4.5:1 (cek di <https://webaim.org/resources/contrastchecker/>).
 
 ---
 
@@ -134,7 +134,7 @@ return [
     'smtp_user'   => 'website@domainklien.com',
     'smtp_pass'   => 'PASSWORD_EMAIL',
     'from_email'  => 'website@domainklien.com',  // samakan dengan smtp_user
-    'from_name'   => 'Website Kopi Lereng',
+    'from_name'   => 'Website Ragi Pagi',
     'to_email'    => 'pemilik@domainklien.com',  // EMAIL PENERIMA pesan
     'to_name'     => 'Admin',
 ];
@@ -237,7 +237,6 @@ Ganti `driver` ke `smtp` + isi data SMTP jika ingin mencoba kirim email sungguha
 │   │   ├── lib/PHPMailer/     # PHPMailer 7.5 (tanpa Composer)
 │   │   └── storage/           # data rate-limit (diblokir dari browser)
 │   ├── images/                # hasil optimasi gambar (otomatis)
-│   ├── textures/              # contours.svg (garis kontur) & seal.svg (segel bergerigi)
 │   ├── favicon.ico, icon-512.png
 ├── scripts/
 │   ├── optimize-images.mjs    # sharp → WebP multi-ukuran + manifest

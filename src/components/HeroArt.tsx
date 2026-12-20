@@ -1,88 +1,109 @@
 import { site } from "@/content/site";
-import { CoffeeBeanIcon } from "./icons";
 import { ResponsiveImage, hasImage } from "./ResponsiveImage";
 
 type CSSVars = React.CSSProperties & Record<`--${string}`, string | number>;
 
-/** Rosetta latte art: bulan sabit bertumpuk + hati + garis tarik. */
-function LatteArt() {
-  const layers = Array.from({ length: 4 }).map((_, k) => {
-    const y = 130 - k * 14;
-    const w = 42 - k * 7;
-    const h = 12 - k * 1.2;
-    return `M${100 - w} ${y} Q100 ${y + h * 2.1} ${100 + w} ${y} Q100 ${y + h * 0.9} ${100 - w} ${y}Z`;
-  });
-  return (
-    <g fill="var(--color-milk)">
-      {layers.map((d) => (
-        <path key={d} d={d} />
-      ))}
-      <path d="M100 64c-5-8-17-7-17 2 0 7 9 11 17 17 8-6 17-10 17-17 0-9-12-10-17-2Z" />
-      <path d="M100 56V152" stroke="var(--color-milk)" strokeWidth="2" strokeLinecap="round" />
-    </g>
-  );
-}
+/* Segmen croissant diletakkan di busur (bulan sabit), ujungnya melengkung ke bawah */
+const croissant = [
+  { x: -60, y: 44, rx: 21, ry: 11, r: -70 },
+  { x: 60, y: 44, rx: 21, ry: 11, r: 70 },
+  { x: -39, y: 13, rx: 25, ry: 21, r: -36 },
+  { x: 39, y: 13, rx: 25, ry: 21, r: 36 },
+  { x: 0, y: 0, rx: 30, ry: 26, r: 0 },
+];
 
-/** Secangkir kopi tampak atas di atas lepek, lengkap dengan sendok. */
-function Cup() {
+/** Sourdough bulat, baguette, dan croissant (SVG, tanpa foto). */
+function Breads() {
   return (
-    <svg viewBox="0 0 240 240" className="size-full overflow-visible" role="presentation">
+    <svg viewBox="0 0 400 340" className="size-full overflow-visible" role="presentation">
       <defs>
-        <radialGradient id="crema" cx="50%" cy="46%" r="55%">
-          <stop offset="0%" stopColor="#c99566" />
-          <stop offset="55%" stopColor="#9a6238" />
-          <stop offset="100%" stopColor="#5b3219" />
+        <radialGradient id="boule" cx="42%" cy="34%" r="70%">
+          <stop offset="0%" stopColor="#f3c87f" />
+          <stop offset="45%" stopColor="#d6913f" />
+          <stop offset="85%" stopColor="#a85c1e" />
+          <stop offset="100%" stopColor="#7d3e12" />
         </radialGradient>
-        <filter id="cup-shadow" x="-30%" y="-30%" width="160%" height="160%">
-          <feDropShadow dx="6" dy="12" stdDeviation="10" floodColor="#170f0a" floodOpacity="0.35" />
+        <linearGradient id="baguette" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stopColor="#eab468" />
+          <stop offset="100%" stopColor="#b5651f" />
+        </linearGradient>
+        <radialGradient id="croissant" cx="45%" cy="30%" r="75%">
+          <stop offset="0%" stopColor="#f2c173" />
+          <stop offset="55%" stopColor="#cf8433" />
+          <stop offset="100%" stopColor="#97511a" />
+        </radialGradient>
+        <filter id="bread-shadow" x="-20%" y="-20%" width="140%" height="150%">
+          <feDropShadow dx="0" dy="10" stdDeviation="9" floodColor="#132063" floodOpacity="0.3" />
         </filter>
       </defs>
-      {/* lepek */}
-      <circle cx="120" cy="120" r="112" fill="var(--color-oat-50)" filter="url(#cup-shadow)" />
-      <circle cx="120" cy="120" r="96" fill="none" stroke="var(--color-oat-200)" strokeWidth="2" />
-      {/* sendok */}
-      <g transform="rotate(-38 120 120)">
-        <rect x="114" y="196" width="12" height="40" rx="6" fill="var(--color-roast-200)" />
-        <ellipse cx="120" cy="190" rx="11" ry="15" fill="var(--color-roast-200)" />
+
+      {/* baguette (di belakang) */}
+      <g className="anim-bake" style={{ "--i": 0 } as CSSVars}>
+        <g transform="rotate(-24 270 150)" filter="url(#bread-shadow)">
+          <rect x="150" y="125" width="250" height="52" rx="26" fill="url(#baguette)" />
+          {[195, 245, 295, 345].map((x) => (
+            <ellipse key={x} cx={x} cy="148" rx="19" ry="6.5" transform={`rotate(-18 ${x} 148)`} fill="#f6deae" opacity="0.92" />
+          ))}
+        </g>
       </g>
-      {/* gagang cangkir */}
-      <rect x="186" y="106" width="44" height="28" rx="14" fill="#fff" filter="url(#cup-shadow)" />
-      {/* cangkir */}
-      <circle cx="120" cy="120" r="80" fill="#fff" filter="url(#cup-shadow)" />
-      <circle cx="120" cy="120" r="70" fill="url(#crema)" />
-      <circle cx="120" cy="120" r="70" fill="none" stroke="#3d2010" strokeOpacity="0.35" strokeWidth="3" />
-      <g transform="translate(20 20)">
-        <LatteArt />
+
+      {/* sourdough bulat */}
+      <g className="anim-bake" style={{ "--i": 1 } as CSSVars}>
+        <g filter="url(#bread-shadow)">
+          <ellipse cx="160" cy="236" rx="112" ry="94" fill="url(#boule)" />
+        </g>
+        {/* sayatan diagonal ("ear") */}
+        <path d="M92 262C122 214 168 186 228 178" fill="none" stroke="#7d3e12" strokeOpacity="0.45" strokeWidth="5" strokeLinecap="round" transform="translate(3 7)" />
+        <path d="M92 262C122 214 168 186 228 178" fill="none" stroke="#f6deae" strokeWidth="10" strokeLinecap="round" />
+        {[
+          [120, 176, 2.4],
+          [150, 162, 1.8],
+          [196, 170, 2.6],
+          [222, 186, 1.6],
+          [108, 196, 1.5],
+          [170, 154, 1.4],
+        ].map(([x, y, r]) => (
+          <circle key={`${x}-${y}`} cx={x} cy={y} r={r} fill="#fff" opacity="0.7" />
+        ))}
       </g>
-      {/* kilau di bibir cangkir */}
-      <path d="M62 82a74 74 0 0 1 40-32" fill="none" stroke="#fff" strokeOpacity="0.9" strokeWidth="4" strokeLinecap="round" />
+
+      {/* croissant */}
+      <g className="anim-bake" style={{ "--i": 2 } as CSSVars}>
+        <g transform="translate(300 268)" filter="url(#bread-shadow)">
+          {croissant.map((c) => (
+            <g key={`${c.x}`} transform={`translate(${c.x} ${c.y}) rotate(${c.r})`}>
+              <ellipse rx={c.rx} ry={c.ry} fill="url(#croissant)" stroke="#8e4e17" strokeOpacity="0.45" strokeWidth="1.6" />
+              <ellipse cx={-c.rx * 0.2} cy={-c.ry * 0.45} rx={c.rx * 0.45} ry={c.ry * 0.18} fill="#fff" opacity="0.28" />
+            </g>
+          ))}
+        </g>
+      </g>
+
+      {/* uap hangat */}
+      <g fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round">
+        <path className="anim-steam" style={{ "--i": 0 } as CSSVars} d="M130 132c-8-10 8-16 0-26s6-16 0-26" />
+        <path className="anim-steam" style={{ "--i": 1 } as CSSVars} d="M160 124c-8-10 8-16 0-26s6-16 0-26" />
+        <path className="anim-steam" style={{ "--i": 2 } as CSSVars} d="M190 132c-8-10 8-16 0-26s6-16 0-26" />
+      </g>
     </svg>
   );
 }
 
-const beans = [
-  { top: "6%", left: "10%", size: "2.25rem", r: -24 },
-  { top: "64%", left: "4%", size: "1.75rem", r: 48 },
-  { top: "78%", left: "70%", size: "2.5rem", r: 12 },
-  { top: "14%", left: "78%", size: "1.5rem", r: 80 },
-  { top: "86%", left: "36%", size: "1.6rem", r: -60 },
-];
-
 /**
  * Komposisi visual hero tanpa foto stok:
- * panel terakota berkontur + cangkir latte tampak atas + uap + biji kopi +
- * kartu profil biji + segel bergerigi. Jika ada foto di assets/ dan
- * `site.hero.photo` diisi, panel memakai foto dengan treatment hangat.
+ * panel mentega dengan kanopi toko bergaris + kain gingham + roti-roti hangat +
+ * kartu "keluar oven berikutnya" + stiker bulat. Jika ada foto di assets/ dan
+ * `site.hero.photo` diisi, panel memakai foto.
  */
 export function HeroArt() {
-  const { roastCard, seal, photo, photoAlt } = site.hero;
+  const { ovenCard, sticker, photo, photoAlt } = site.hero;
   const usePhoto = hasImage(photo);
 
   return (
     <div className="relative mx-auto aspect-[4/5] w-full max-w-[30rem] lg:max-w-none" aria-hidden={usePhoto ? undefined : true}>
       {/* Panel */}
       <div
-        className="anim-rise absolute inset-x-[5%] top-[3%] bottom-[9%] overflow-hidden rounded-[2.75rem] bg-clay-500 shadow-lift"
+        className="anim-rise absolute inset-x-[5%] top-[3%] bottom-[9%] overflow-hidden rounded-[2.5rem] bg-butter-300 shadow-lift"
         style={{ "--i": 2 } as CSSVars}
       >
         {usePhoto ? (
@@ -92,83 +113,49 @@ export function HeroArt() {
               alt={photoAlt}
               priority
               sizes="(min-width: 1024px) 40vw, 90vw"
-              className="absolute inset-0 size-full object-cover sepia-[20%]"
+              className="absolute inset-0 size-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-roast-900/70 via-roast-800/10 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-cobalt-950/50 via-transparent to-transparent" />
           </>
         ) : (
           <>
-            <div className="contours absolute inset-0 text-clay-700 opacity-40" />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgb(255_255_255/0.22),transparent_60%)]" />
-            {beans.map((b, i) => (
-              <span
-                key={i}
-                className="anim-drop absolute text-roast-800"
-                style={{ top: b.top, left: b.left, width: b.size, height: b.size, "--i": i, "--r": `${b.r}deg` } as CSSVars}
-              >
-                <svg viewBox="0 0 24 24" className="size-full">
-                  <ellipse cx="12" cy="12" rx="7" ry="9.6" fill="currentColor" />
-                  <path d="M12 2.6c-2.6 3.2 2 5.6 0 9.4s-2.4 5.6 0 9.4" fill="none" stroke="var(--color-clay-500)" strokeWidth="1.4" strokeLinecap="round" />
-                </svg>
-              </span>
-            ))}
-            {/* cangkir */}
-            <div className="absolute top-[16%] left-1/2 aspect-square w-[72%] -translate-x-[54%]">
-              <Cup />
-              {/* uap */}
-              <svg viewBox="0 0 100 60" className="absolute -top-[14%] left-[22%] w-[46%] overflow-visible" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round">
-                <path className="anim-steam" style={{ "--i": 0 } as CSSVars} d="M30 58c-8-10 8-16 0-26s6-16 0-26" />
-                <path className="anim-steam" style={{ "--i": 1 } as CSSVars} d="M52 58c-8-10 8-16 0-26s6-16 0-26" />
-                <path className="anim-steam" style={{ "--i": 2 } as CSSVars} d="M74 58c-8-10 8-16 0-26s6-16 0-26" />
-              </svg>
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_45%_48%,rgb(255_251_243/0.85),transparent_55%)]" />
+            {/* kain gingham */}
+            <div className="gingham absolute inset-x-0 bottom-0 h-[38%] bg-flour-50 text-cobalt-600 [--check:1.625rem]" />
+            <div className="absolute inset-x-0 bottom-[38%] h-1.5 bg-cobalt-700/15" />
+            {/* roti */}
+            <div className="absolute inset-x-[4%] bottom-[11%] aspect-[400/340]">
+              <Breads />
             </div>
           </>
         )}
+        {/* kanopi toko */}
+        <div className="awning absolute inset-x-0 top-0 h-[16%] [--w:2.5rem] sm:[--w:2.75rem]" />
       </div>
 
-      {/* Kartu profil biji */}
-      <div className="absolute bottom-0 -left-1 w-[15.5rem] sm:w-[17rem] lg:-left-10">
-        <div className="anim-pop rounded-[1.25rem] bg-oat-50 p-4 text-roast-900 shadow-card ring-1 ring-roast-800/8 sm:p-5">
-          <div className="flex items-center justify-between gap-3">
-            <span className="text-[0.625rem] font-semibold tracking-[0.16em] text-oat-500 uppercase">{roastCard.code}</span>
-            <CoffeeBeanIcon className="size-4 text-clay-600" />
+      {/* Kartu keluar oven berikutnya */}
+      <div className="absolute bottom-0 -left-1 w-[14.5rem] sm:w-[16rem] lg:-left-10">
+        <div className="anim-pop rounded-[1.25rem] bg-flour-50 p-4 text-cobalt-950 shadow-card ring-1 ring-cobalt-900/8 sm:p-5">
+          <p className="text-[0.625rem] font-bold tracking-[0.16em] text-flour-500 uppercase">{ovenCard.label}</p>
+          <p className="mt-1.5 flex items-baseline gap-2">
+            <span className="font-display text-[2.25rem] leading-none tracking-[-0.02em]">{ovenCard.time}</span>
+            <span className="font-script text-xl leading-none font-bold text-berry-600">{ovenCard.item}</span>
+          </p>
+          <div className="mt-3 h-2 overflow-hidden rounded-full bg-cobalt-100">
+            <div className="anim-fill h-full w-[72%] rounded-full bg-[linear-gradient(90deg,var(--color-butter-400),var(--color-crust-500))]" />
           </div>
-          <p className="mt-1.5 font-serif text-[1.75rem] leading-none text-roast-900 italic">{roastCard.origin}</p>
-          <dl className="mt-3 space-y-1.5 border-t border-dashed border-roast-800/20 pt-3 text-xs">
-            {roastCard.rows.map((r) => (
-              <div key={r.k} className="flex justify-between gap-3">
-                <dt className="text-oat-600">{r.k}</dt>
-                <dd className="font-semibold text-roast-800">{r.v}</dd>
-              </div>
-            ))}
-            <div className="flex items-center justify-between gap-3">
-              <dt className="text-oat-600">Sangrai</dt>
-              <dd className="flex gap-1">
-                {Array.from({ length: 5 }).map((_, k) => (
-                  <span key={k} className={`size-2.5 rounded-full ${k < roastCard.roastLevel ? "bg-clay-500" : "bg-roast-800/12"}`} />
-                ))}
-              </dd>
-            </div>
-          </dl>
         </div>
       </div>
 
-      {/* Segel bergerigi berputar */}
-      <div className="anim-rise absolute top-0 right-0 size-28 sm:size-32 lg:-right-5" style={{ "--i": 6 } as CSSVars}>
-        <div className="scallop absolute inset-0 bg-roast-800" />
-        <svg viewBox="0 0 120 120" className="animate-seal absolute inset-0 size-full text-oat-50">
-          <defs>
-            <path id="seal-circle" d="M60,60 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0" />
-          </defs>
-          <text fontSize="9" fontWeight="700" fill="currentColor" letterSpacing="0.5" style={{ textTransform: "uppercase" }}>
-            <textPath href="#seal-circle" textLength="255" lengthAdjust="spacing">
-              {seal}
-            </textPath>
-          </text>
-        </svg>
-        <span className="absolute inset-0 m-auto grid size-11 place-items-center rounded-full bg-clay-500 text-roast-900">
-          <CoffeeBeanIcon className="size-6" strokeWidth={1.8} />
-        </span>
+      {/* Stiker bulat */}
+      <div className="anim-rise absolute top-[7%] right-0 size-28 sm:size-32 lg:-right-5" style={{ "--i": 6 } as CSSVars}>
+        <div className="anim-wobble grid size-full place-items-center rounded-full bg-berry-500 text-center text-flour-50 shadow-lift">
+          <span className="absolute inset-[7px] rounded-full border-2 border-dashed border-flour-50/45" />
+          <span className="leading-none">
+            <span className="block font-display text-[1.75rem] sm:text-[2rem]">{sticker.top}</span>
+            <span className="mt-1 block font-script text-lg font-bold sm:text-xl">{sticker.bottom}</span>
+          </span>
+        </div>
       </div>
     </div>
   );

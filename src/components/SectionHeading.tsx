@@ -31,14 +31,14 @@ export function SectionHeading({
           <Eyebrow n={n} label={eyebrow} tone={tone} />
         </Reveal>
         <Reveal delay={0.07}>
-          <h2 id={id} className={`mt-6 max-w-[16ch] text-h2 ${light ? "text-oat-50" : ""}`}>
+          <h2 id={id} className={`mt-6 max-w-[16ch] text-h2 ${light ? "text-flour-50" : ""}`}>
             {title}
           </h2>
         </Reveal>
       </div>
       {intro && (
         <Reveal delay={0.14} className={split ? "lg:col-span-5 lg:pb-2" : "mt-6"}>
-          <p className={`measure text-lead ${light ? "text-roast-100" : "text-oat-700"}`}>{intro}</p>
+          <p className={`measure text-lead ${light ? "text-cobalt-100" : "text-flour-700"}`}>{intro}</p>
         </Reveal>
       )}
     </div>

@@ -1,26 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Instrument_Serif } from "next/font/google";
+import { Caveat, Figtree, Young_Serif } from "next/font/google";
 import { MotionProvider } from "@/components/motion";
 import { site } from "@/content/site";
 import "./globals.css";
 
 // next/font mengunduh font saat build & menyajikannya dari domain sendiri
 // (tidak ada request ke Google Fonts saat situs dibuka).
-// Bricolage Grotesque punya sumbu "opsz" → satu file untuk judul & teks.
-const bricolage = Bricolage_Grotesque({
+const youngSerif = Young_Serif({
   subsets: ["latin"],
-  variable: "--font-bricolage",
-  axes: ["opsz"],
+  variable: "--font-young",
+  weight: "400",
   display: "swap",
 });
 
-// Serif italic hanya dipakai untuk kata aksen → tidak di-preload
-// agar tidak menunda tampilan pertama.
-const instrument = Instrument_Serif({
+const figtree = Figtree({
   subsets: ["latin"],
-  variable: "--font-instrument",
-  weight: "400",
-  style: "italic",
+  variable: "--font-figtree",
+  display: "swap",
+});
+
+// Huruf tulisan tangan hanya untuk aksen → tidak di-preload
+// agar tidak menunda tampilan pertama.
+const caveat = Caveat({
+  subsets: ["latin"],
+  variable: "--font-caveat",
+  weight: ["600", "700"],
   display: "swap",
   preload: false,
 });
@@ -50,14 +54,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#faf6ef",
+  themeColor: "#fffbf3",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${bricolage.variable} ${instrument.variable}`}>
+    <html lang="id" className={`${youngSerif.variable} ${figtree.variable} ${caveat.variable}`}>
       <body className="grain">
         <noscript>
           {/* Tanpa JavaScript: tampilkan semua konten yang biasanya muncul dengan animasi */}
