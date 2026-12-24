@@ -115,8 +115,9 @@ $errors = [];
 $nameLen = mb_strlen($name);
 if ($nameLen < 2 || $nameLen > 80) {
     $errors['name'] = 'Mohon isi nama Anda (2–80 karakter).';
-} elseif (!preg_match("/^[\p{L}\p{M}\s.'&-]+$/u", $name)) {
-    $errors['name'] = 'Nama hanya boleh berisi huruf dan tanda baca sederhana.';
+} elseif (!preg_match("/^[\p{L}\p{M}\p{N} .,'’&()\/-]+$/u", $name) || !preg_match('/\p{L}/u', $name)) {
+    // Sama persis dengan validasi di ContactForm.tsx agar tidak ada nama yang lolos di browser lalu ditolak server.
+    $errors['name'] = 'Nama hanya boleh berisi huruf, angka, dan tanda baca sederhana.';
 }
 
 $digits = preg_replace('/\D/', '', $phone) ?? '';
