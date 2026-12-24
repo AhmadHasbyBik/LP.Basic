@@ -42,7 +42,7 @@ Section: Navbar sticky → Hero → Pita asal biji + strip angka → Menu (kartu
 ## 2. Prasyarat
 
 - **Node.js 20.9+** dan npm (cek: `node -v`)
-- **PHP 7.4+** (opsional, untuk menguji formulir di komputer; cek: `php -v`)
+- **PHP 7.4+** dengan ekstensi **mbstring** (opsional di komputer, untuk menguji formulir; cek: `php -v` dan `php -m | grep mbstring`). Di hosting cPanel, mbstring biasanya sudah aktif; bila formulir error 500, aktifkan lewat *Select PHP Version → Extensions*.
 - Saat `npm run build` butuh koneksi internet, karena `next/font` mengunduh file font sekali saat build.
 
 ## 3. Menjalankan di komputer
