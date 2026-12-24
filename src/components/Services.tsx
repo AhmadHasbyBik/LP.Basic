@@ -78,11 +78,11 @@ export function Services() {
                           href={waLink(s.askMessage(item.name))}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label={`${s.askLabel} ${item.name} lewat WhatsApp`}
+                          aria-label={`${s.askLabel}: ${item.name} (WhatsApp)`}
                           className="inline-flex items-center gap-2.5 rounded-full bg-butter-400 py-3 pr-5 pl-4 font-bold text-cobalt-950 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-butter-300 active:translate-y-0"
                         >
                           <WhatsAppIcon className="size-5" />
-                          {s.askLabel} sekarang
+                          {s.askLabel}
                         </a>
                       </div>
                     </div>
@@ -108,7 +108,7 @@ export function Services() {
                       href={waLink(s.askMessage(item.name))}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`${s.askLabel} ${item.name} lewat WhatsApp`}
+                      aria-label={`${s.askLabel}: ${item.name} (WhatsApp)`}
                       className="group/btn mt-6 inline-flex items-center gap-1.5 self-start rounded-full py-2 pr-2 pl-4 text-sm font-bold text-cobalt-700 ring-2 ring-cobalt-700/15 transition-all duration-300 hover:bg-cobalt-700 hover:text-flour-50 hover:ring-cobalt-700"
                     >
                       {s.askLabel}

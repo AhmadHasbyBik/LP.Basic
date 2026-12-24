@@ -178,8 +178,8 @@ export const site = {
       featured?: boolean;
       badge?: string;
     }[],
-    askLabel: "Pesan",
-    askMessage: (item: string) => `Halo Ragi Pagi, saya mau pesan *${item}*. Masih tersedia untuk hari ini?`, // GANTI
+    askLabel: "Tanya menu ini",
+    askMessage: (item: string) => `Halo Ragi Pagi, saya mau tanya soal *${item}*. Masih tersedia untuk hari ini?`, // GANTI
     areaLabel: "Antar ke area:",
     /** Banner pesanan khusus di bawah etalase. */
     banner: {
@@ -283,10 +283,6 @@ export const site = {
       {
         q: "Berapa lama roti bisa disimpan?", // GANTI
         a: "Sourdough tahan 4 hari di suhu ruang dalam kantong kain. Roti lain sebaiknya habis dalam 2 hari, atau simpan di freezer hingga 1 bulan lalu panggang sebentar sebelum dimakan.", // GANTI
-      },
-      {
-        q: "Apakah bisa pesan antar?", // GANTI
-        a: "Bisa. Kurir kami mengantar ke area Jalan Kaliurang dan sekitarnya dengan ongkir mulai Rp8.000. Kami juga tersedia di GoFood, GrabFood, dan ShopeeFood.", // GANTI
       },
       {
         q: "Apakah semua bahannya halal?", // GANTI
