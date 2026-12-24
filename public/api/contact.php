@@ -68,6 +68,7 @@ $cfg = array_merge([
     'subject_prefix'  => '[Website]',
     'allowed_origins' => [],              // mis. ['https://rumahbilas.id']; kosong = cek host otomatis
     'rate_limit'      => ['max' => 5, 'window' => 3600, 'min_interval' => 20],
+    'ip_header'       => '',              // mis. 'HTTP_CF_CONNECTING_IP' bila situs di belakang Cloudflare
     'storage_dir'     => __DIR__ . '/storage',
     'min_fill_ms'     => 3000,
 ], $config);
@@ -141,6 +142,15 @@ if (!is_dir($dir)) {
     @mkdir($dir, 0700, true);
 }
 $ip = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
+// Di belakang Cloudflare/proxy, REMOTE_ADDR adalah IP proxy sehingga semua pengunjung
+// berbagi satu kuota. Header IP asli hanya dipakai bila diaktifkan di config.
+$ipHeader = (string)($cfg['ip_header'] ?? '');
+if ($ipHeader !== '' && !empty($_SERVER[$ipHeader])) {
+    $forwarded = trim(explode(',', (string)$_SERVER[$ipHeader])[0]);
+    if (filter_var($forwarded, FILTER_VALIDATE_IP)) {
+        $ip = $forwarded;
+    }
+}
 $rl = $cfg['rate_limit'];
 $now = time();
 
