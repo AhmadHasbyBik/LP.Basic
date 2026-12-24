@@ -208,8 +208,9 @@ export const site = {
       featured?: boolean;
       badge?: string;
     }[],
-    askLabel: "Pesan",
-    askMessage: (item: string) => `Halo Kopi Lereng, saya mau pesan *${item}*. Bisa diambil atau diantar jam berapa?`, // GANTI
+    askLabel: "Tanya menu ini",
+    featuredLabel: "Signature",
+    askMessage: (item: string) => `Halo Kopi Lereng, saya mau tanya soal *${item}*. Bisa dipesan untuk diambil atau diantar hari ini?`, // GANTI
     areaLabel: "Antar ke area:",
   },
 
@@ -304,10 +305,6 @@ export const site = {
       {
         q: "Berapa lama kopi susu literan bisa disimpan?", // GANTI
         a: "Hingga 3 hari di kulkas (suhu 2–5°C) dalam botol tertutup. Kocok sebentar sebelum dituang, karena gula aren bisa mengendap.", // GANTI
-      },
-      {
-        q: "Bisa minta biji kopi digiling?", // GANTI
-        a: "Bisa, gratis. Beri tahu alat seduh Anda (V60, French press, moka pot, atau mesin espresso) dan kami giling sesuai kehalusan yang pas.", // GANTI
       },
       {
         q: "Pembayarannya bisa lewat apa saja?", // GANTI

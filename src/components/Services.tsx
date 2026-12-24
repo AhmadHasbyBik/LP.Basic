@@ -27,7 +27,7 @@ function Signature({ item }: { item: Item }) {
       </div>
 
       <div className="relative mt-12 flex flex-1 flex-col">
-        <p className="text-[0.6875rem] font-semibold tracking-[0.16em] text-clay-300 uppercase">Signature</p>
+        <p className="text-[0.6875rem] font-semibold tracking-[0.16em] text-clay-300 uppercase">{site.services.featuredLabel}</p>
         <h3 className="mt-2 text-[clamp(1.875rem,1.4rem+1.6vw,2.75rem)] leading-[1.02] tracking-[-0.035em] text-oat-50">{item.name}</h3>
         <p className="mt-4 max-w-[46ch] text-[0.975rem] leading-relaxed text-roast-100">{item.description}</p>
 
@@ -54,11 +54,11 @@ function Signature({ item }: { item: Item }) {
             href={waLink(site.services.askMessage(item.name))}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${site.services.askLabel} ${item.name} lewat WhatsApp`}
+            aria-label={`${site.services.askLabel}: ${item.name} (WhatsApp)`}
             className="group/btn inline-flex items-center gap-2.5 rounded-full bg-clay-500 py-3 pr-4 pl-5 font-semibold text-roast-900 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-clay-400 active:translate-y-0"
           >
             <WhatsAppIcon className="size-5" />
-            {site.services.askLabel} sekarang
+            {site.services.askLabel}
           </a>
         </div>
       </div>
@@ -117,7 +117,7 @@ export function Services() {
                             href={waLink(s.askMessage(item.name))}
                             target="_blank"
                             rel="noopener noreferrer"
-                            aria-label={`${s.askLabel} ${item.name} lewat WhatsApp`}
+                            aria-label={`${s.askLabel}: ${item.name} (WhatsApp)`}
                             className="group/btn inline-flex items-center gap-1.5 rounded-full py-2 pr-2 pl-4 text-sm font-semibold text-clay-700 ring-1 ring-clay-600/30 transition-all duration-300 hover:bg-clay-600 hover:text-oat-50 hover:ring-clay-600"
                           >
                             {s.askLabel}
