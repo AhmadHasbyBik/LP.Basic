@@ -38,4 +38,8 @@ return [
 
     // Maks. 5 pesan per IP per jam, jeda minimal 20 detik antar kiriman
     'rate_limit' => ['max' => 5, 'window' => 3600, 'min_interval' => 20],
+
+    // Isi 'HTTP_CF_CONNECTING_IP' HANYA bila domain memakai proxy Cloudflare (awan oranye),
+    // agar batas kirim dihitung per pengunjung, bukan per IP Cloudflare. Selain itu biarkan kosong.
+    'ip_header' => '',
 ];
