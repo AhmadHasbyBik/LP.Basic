@@ -12,11 +12,15 @@ type Field = "name" | "phone" | "message";
 type Errors = Partial<Record<Field, string>>;
 
 const ENDPOINT = "/api/contact.php";
+/** Sama dengan validasi nama di public/api/contact.php. */
+const NAME_PATTERN = /^[\p{L}\p{M}\p{N} .,'’&()/-]+$/u;
 
 function validate(v: Record<Field, string>): Errors {
   const e: Errors = {};
   if (v.name.trim().length < 2) e.name = "Mohon isi nama Anda (min. 2 huruf).";
   else if (v.name.trim().length > 80) e.name = "Nama terlalu panjang (maks. 80 karakter).";
+  else if (!NAME_PATTERN.test(v.name.trim()) || !/\p{L}/u.test(v.name))
+    e.name = "Nama hanya boleh berisi huruf, angka, dan tanda baca sederhana.";
   const digits = v.phone.replace(/\D/g, "");
   if (!/^(0|62)8\d{7,12}$/.test(digits)) e.phone = "Nomor WhatsApp belum valid. Contoh: 0812 3456 7890.";
   if (v.message.trim().length < 10) e.message = "Ceritakan sedikit kebutuhan Anda (min. 10 karakter).";
