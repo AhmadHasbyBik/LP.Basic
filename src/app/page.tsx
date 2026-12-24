@@ -10,6 +10,18 @@ import { Testimonials } from "@/components/Testimonials";
 import { Why } from "@/components/Why";
 import { site } from "@/content/site";
 
+/** Rentang harga dari layanan termurah ke termahal (bukan item pertama & terakhir). */
+function priceRange() {
+  const prices = site.services.items
+    .map((item) => ({ label: item.price, value: Number(item.price.replace(/\D/g, "")) }))
+    .filter((p) => p.value > 0)
+    .sort((a, b) => a.value - b.value);
+  if (prices.length === 0) return undefined;
+  const low = prices[0].label;
+  const high = prices[prices.length - 1].label;
+  return low === high ? low : `${low} – ${high}`;
+}
+
 /** JSON-LD LocalBusiness (tipe diatur di site.brand.schemaType) untuk Google. */
 function JsonLd() {
   const k = site.contact;
@@ -26,7 +38,7 @@ function JsonLd() {
     email: k.email,
     servesCuisine: ["Kopi", "Pastry"], // GANTI / hapus jika bukan usaha makanan-minuman
     acceptsReservations: true,
-    priceRange: `${site.services.items[0].price} – ${site.services.items[site.services.items.length - 1].price}`,
+    priceRange: priceRange(),
     foundingDate: String(site.brand.foundedYear),
     address: {
       "@type": "PostalAddress",
