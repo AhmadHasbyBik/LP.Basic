@@ -6,7 +6,7 @@ import { site } from "@/content/site";
 import { CoffeeBeanIcon } from "./icons";
 
 const fmt = (n: number, decimals = 0) =>
-  n.toLocaleString("id-ID", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  n.toLocaleString(site.locale.number, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 
 function Counter({ value, decimals = 0 }: { value: number; decimals?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -63,7 +63,7 @@ function Marquee() {
   );
   return (
     <div className="on-dark relative z-10 -mx-4 -rotate-[1.25deg] bg-roast-800 py-5 text-oat-50 shadow-lift md:py-6">
-      <p className="sr-only">Asal biji kopi kami: {site.marquee.join(", ")}.</p>
+      <p className="sr-only">{site.ui.beanOrigins}: {site.marquee.join(", ")}.</p>
       <div className="flex w-max animate-marquee" aria-hidden="true">
         {row(false)}
         {row(true)}
@@ -74,7 +74,7 @@ function Marquee() {
 
 export function Stats() {
   return (
-    <section aria-label="Angka kepercayaan" className="relative overflow-hidden bg-oat-100 pt-8 pb-4 md:pt-10">
+    <section aria-label={site.ui.statsLabel} className="relative overflow-hidden bg-oat-100 pt-8 pb-4 md:pt-10">
       <Marquee />
       <div className="container-x relative">
         <dl className="grid grid-cols-2 lg:grid-cols-4">
@@ -87,7 +87,7 @@ export function Stats() {
             >
               <dt className="order-2 max-w-[18ch] text-sm leading-snug text-oat-600 md:text-base">{s.label}</dt>
               <dd className="order-1 flex items-baseline font-display text-[clamp(2.75rem,2rem+3vw,4.75rem)] leading-none font-bold tracking-[-0.05em] text-roast-900">
-                <Counter value={s.value} decimals={"decimals" in s ? s.decimals : 0} />
+                <Counter value={s.value} decimals={s.decimals} />
                 <span className="ml-1.5 font-serif text-[0.5em] font-normal tracking-normal text-clay-600 italic">{s.suffix.trim()}</span>
               </dd>
             </div>

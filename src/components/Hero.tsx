@@ -1,16 +1,16 @@
 import { ArrowDownRight } from "lucide-react";
 import { site } from "@/content/site";
-import { waLink } from "@/lib/whatsapp";
+import { ctaProps } from "@/lib/contact";
 import { BrewBadge } from "./BrewBadge";
 import { HeroArt } from "./HeroArt";
-import { WhatsAppIcon } from "./icons";
+import { CtaIcon } from "./icons";
 
 type CSSVars = React.CSSProperties & Record<`--${string}`, string | number>;
 
 export function Hero() {
   const h = site.hero;
   return (
-    <section id="beranda" aria-labelledby="hero-title" className="relative overflow-hidden pt-28 pb-20 md:pt-36 md:pb-28 lg:pt-40">
+    <section id={site.ui.ids.hero} aria-labelledby="hero-title" className="relative overflow-hidden pt-28 pb-20 md:pt-36 md:pb-28 lg:pt-40">
       {/* kontur lereng + cahaya hangat di belakang */}
       <div aria-hidden="true" className="contours pointer-events-none absolute inset-0 text-roast-800 opacity-[0.07]" />
       <div
@@ -42,16 +42,14 @@ export function Hero() {
 
           <div className="anim-rise mt-9 flex flex-col gap-3 sm:flex-row sm:items-center" style={{ "--i": 3 } as CSSVars}>
             <a
-              href={waLink(h.primaryCtaMessage)}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...ctaProps(h.primaryCtaMessage)}
               className="group inline-flex items-center justify-center gap-3 rounded-full bg-clay-600 py-4 pr-7 pl-6 text-base font-semibold text-oat-50 shadow-soft transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-clay-700 hover:shadow-lift focus-visible:-translate-y-0.5 active:translate-y-0 active:shadow-soft"
             >
-              <WhatsAppIcon className="size-5 transition-transform duration-300 group-hover:scale-110" />
+              <CtaIcon className="size-5 transition-transform duration-300 group-hover:scale-110" />
               {h.primaryCta}
             </a>
             <a
-              href="#menu"
+              href={`#${site.ui.ids.services}`}
               className="group inline-flex items-center justify-center gap-2 rounded-full border border-roast-800/20 px-6 py-4 text-base font-semibold text-roast-900 transition-all duration-300 ease-out hover:border-roast-800/40 hover:bg-oat-100 active:bg-oat-200"
             >
               {h.secondaryCta}

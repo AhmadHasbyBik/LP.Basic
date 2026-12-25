@@ -1,6 +1,7 @@
-import { ArrowUpRight, Clock, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { site } from "@/content/site";
-import { waLink } from "@/lib/whatsapp";
+import { ctaIsWhatsApp, telLink } from "@/lib/contact";
+import { hasWhatsApp, waLink } from "@/lib/whatsapp";
 import { ContactForm } from "./ContactForm";
 import { Eyebrow } from "./Eyebrow";
 import { WhatsAppIcon, socialIcon } from "./icons";
@@ -9,8 +10,13 @@ import { Reveal } from "./motion";
 export function Contact() {
   const c = site.contactSection;
   const k = site.contact;
+  // Tombol besar: WhatsApp bila itu tombol utama; selain itu telepon (jika ada nomornya).
+  const usePhone = !ctaIsWhatsApp && k.phone !== "";
+  // Rentang jam 12-jam (AM/PM) lebih panjang: jangan terpotong di tengah.
+  const hourCls = site.locale.lang === "id" ? "" : "whitespace-nowrap";
+  const DirectIcon = usePhone ? Phone : WhatsAppIcon;
   return (
-    <section id="kontak" aria-labelledby="kontak-title" className="on-dark section-y relative overflow-hidden bg-roast-800 text-oat-100">
+    <section id={site.ui.ids.contact} aria-labelledby="contact-title" className="on-dark section-y relative overflow-hidden bg-roast-800 text-oat-100">
       <div aria-hidden="true" className="contours pointer-events-none absolute inset-0 text-roast-600 opacity-45" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-64 -bottom-64 size-[48rem] bg-[radial-gradient(closest-side,rgb(184_74_48/0.35),transparent)]" />
 
@@ -21,7 +27,7 @@ export function Contact() {
           </Reveal>
           <Reveal delay={0.07}>
             <h2
-              id="kontak-title"
+              id="contact-title"
               className="mt-6 max-w-[12ch] text-[clamp(2.5rem,1.6rem+4vw,5.25rem)] leading-[0.95] tracking-[-0.045em] text-oat-50"
              
             >
@@ -32,46 +38,48 @@ export function Contact() {
             <p className="measure mt-6 text-lead text-roast-100">{c.intro}</p>
           </Reveal>
 
-          <Reveal delay={0.2}>
-            <a
-              href={waLink(site.hero.primaryCtaMessage)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group mt-9 inline-flex items-center gap-3 rounded-full bg-clay-500 py-4 pr-6 pl-5 font-semibold text-roast-900 shadow-soft transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-clay-400 hover:shadow-lift active:translate-y-0"
-            >
-              <WhatsAppIcon className="size-5" />
-              {k.whatsappDisplay}
-              <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
-            </a>
-          </Reveal>
+          {(usePhone || hasWhatsApp) && (
+            <Reveal delay={0.2}>
+              <a
+                {...(usePhone
+                  ? { href: telLink }
+                  : { href: waLink(site.hero.primaryCtaMessage), target: "_blank", rel: "noopener noreferrer" })}
+                className="group mt-9 inline-flex items-center gap-3 rounded-full bg-clay-500 py-4 pr-6 pl-5 font-semibold text-roast-900 shadow-soft transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-clay-400 hover:shadow-lift active:translate-y-0"
+              >
+                <DirectIcon className="size-5" />
+                {usePhone ? k.phoneDisplay : k.whatsappDisplay}
+                <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+              </a>
+            </Reveal>
+          )}
 
           <Reveal delay={0.26}>
             <dl className="mt-12 grid gap-8 border-t border-oat-50/12 pt-10 sm:grid-cols-2">
               <div>
                 <dt className="flex items-center gap-2 text-sm font-semibold text-clay-300">
-                  <MapPin className="size-4" aria-hidden="true" /> Alamat
+                  <MapPin className="size-4" aria-hidden="true" /> {site.ui.address}
                 </dt>
                 <dd className="mt-2 text-oat-100">
                   <a href={k.address.mapsUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
-                    {k.address.street}, {k.address.locality} {k.address.postalCode}
+                    {site.locale.formatAddress(k.address)}
                   </a>
                 </dd>
               </div>
               <div>
                 <dt className="flex items-center gap-2 text-sm font-semibold text-clay-300">
-                  <Clock className="size-4" aria-hidden="true" /> Jam buka
+                  <Clock className="size-4" aria-hidden="true" /> {site.ui.hours}
                 </dt>
                 <dd className="mt-2 space-y-1 text-oat-100">
                   {k.hours.map((h) => (
                     <p key={h.days} className="flex justify-between gap-4 sm:block">
-                      <span>{h.days}</span> <span className="text-roast-200 tabular-nums sm:ml-1">{h.time}</span>
+                      <span>{h.days}</span> <span className={`text-roast-200 tabular-nums sm:ml-1 ${hourCls}`}>{h.time}</span>
                     </p>
                   ))}
                 </dd>
               </div>
               <div>
                 <dt className="flex items-center gap-2 text-sm font-semibold text-clay-300">
-                  <Mail className="size-4" aria-hidden="true" /> Email
+                  <Mail className="size-4" aria-hidden="true" /> {site.ui.email}
                 </dt>
                 <dd className="mt-2">
                   <a href={`mailto:${k.email}`} className="text-oat-100 underline-offset-4 hover:underline">
@@ -80,7 +88,7 @@ export function Contact() {
                 </dd>
               </div>
               <div>
-                <dt className="text-sm font-semibold text-clay-300">Media sosial</dt>
+                <dt className="text-sm font-semibold text-clay-300">{site.ui.social}</dt>
                 <dd className="mt-3 flex gap-2">
                   {site.social.map((s) => {
                     const Icon = socialIcon[s.icon];
@@ -104,7 +112,7 @@ export function Contact() {
         </div>
 
         <Reveal delay={0.1} className="lg:col-span-6">
-          <div className="relative rounded-[var(--radius-card)] bg-oat-50 p-6 text-oat-800 shadow-lift sm:p-9 lg:p-11">
+          <div id={site.ui.ids.form} className="scroll-mt-28 relative rounded-[var(--radius-card)] bg-oat-50 p-6 text-oat-800 shadow-lift sm:p-9 lg:p-11">
             <div className="absolute -top-5 right-6 inline-flex rotate-2 items-center gap-2 rounded-full bg-clay-500 py-2 pr-4 pl-3 text-sm font-semibold text-roast-900 shadow-card sm:right-9">
               <span className="relative grid size-3 place-items-center">
                 <span className="absolute size-3 animate-ping rounded-full bg-roast-900/30 motion-reduce:hidden" />

@@ -9,7 +9,7 @@ export function BrewBadge() {
   const t = site.hero.trustBadge;
   return (
     <div className="inline-flex flex-col items-stretch overflow-hidden rounded-2xl min-[25rem]:flex-row bg-oat-50 shadow-soft ring-1 ring-roast-800/10">
-      <dl className="flex items-stretch divide-x divide-dashed divide-roast-800/15" aria-label="Resep seduh hari ini">
+      <dl className="flex items-stretch divide-x divide-dashed divide-roast-800/15" aria-label={site.ui.brewSpecLabel}>
         {site.hero.brewSpec.map((b) => (
           <div key={b.label} className="flex flex-col justify-center px-3.5 py-2.5 sm:px-4">
             <dt className="order-2 text-[0.625rem] font-semibold tracking-[0.16em] text-oat-500 uppercase">{b.label}</dt>
@@ -22,7 +22,7 @@ export function BrewBadge() {
         <span>
           <span className="block font-semibold">
             {t.rating}
-            <span className="sr-only"> dari 5,</span>
+            <span className="sr-only"> {site.ui.outOfFive}</span>
           </span>
           <span className="block text-xs text-roast-200">{t.label}</span>
         </span>

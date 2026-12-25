@@ -2,17 +2,20 @@ import {
   Armchair,
   Award,
   Coffee,
-  CupSoda,
   Croissant,
+  CupSoda,
   Flame,
+  MessageSquareText,
   Milk,
   Package,
+  ShoppingBag,
   Sprout,
   Truck,
   Wifi,
   type LucideIcon,
 } from "lucide-react";
 import type { IconName } from "@/content/site";
+import { ctaIsWhatsApp } from "@/lib/contact";
 
 type SvgProps = React.SVGProps<SVGSVGElement>;
 
@@ -50,6 +53,10 @@ export function WhatsAppIcon(props: SvgProps) {
     </svg>
   );
 }
+
+/** Ikon tombol ajakan: WhatsApp, atau ikon netral bila tombol mengarah ke formulir. */
+export const CtaIcon = ctaIsWhatsApp ? WhatsAppIcon : ShoppingBag;
+export const AskIcon = ctaIsWhatsApp ? WhatsAppIcon : MessageSquareText;
 
 export function InstagramIcon(props: SvgProps) {
   return (

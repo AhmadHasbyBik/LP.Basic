@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { site } from "@/content/site";
+import { ctaIsWhatsApp } from "@/lib/contact";
 
 // Dibuat sekali saat `npm run build` → out/opengraph-image.png
 export const dynamic = "force-static";
@@ -45,8 +46,8 @@ export default async function Image() {
             </div>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 22, color: "#4a4037" }}>
-            <span style={{ background: "#b84a30", color: "#faf6ef", padding: "10px 22px", borderRadius: 999 }}>WhatsApp {site.contact.whatsappDisplay}</span>
-            <span>Rating {h.trustBadge.rating} di Google</span>
+            <span style={{ background: "#b84a30", color: "#faf6ef", padding: "10px 22px", borderRadius: 999 }}>{ctaIsWhatsApp ? `WhatsApp ${site.contact.whatsappDisplay}` : site.contact.phoneDisplay}</span>
+            <span>{site.ui.ogRating(h.trustBadge.rating)}</span>
           </div>
         </div>
         <div style={{ display: "flex", flex: 1, padding: "40px 48px 40px 0" }}>

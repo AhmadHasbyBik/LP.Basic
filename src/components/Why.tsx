@@ -6,7 +6,7 @@ import { SectionHeading } from "./SectionHeading";
 export function Why() {
   const w = site.why;
   return (
-    <section id="cerita" aria-labelledby="cerita-title" className="on-dark section-y relative overflow-hidden bg-roast-900 text-oat-100">
+    <section id={site.ui.ids.why} aria-labelledby="why-title" className="on-dark section-y relative overflow-hidden bg-roast-900 text-oat-100">
       <div aria-hidden="true" className="contours pointer-events-none absolute inset-0 text-roast-700 opacity-60" />
       <div
         aria-hidden="true"
@@ -14,7 +14,7 @@ export function Why() {
       />
 
       <div className="container-x relative">
-        <SectionHeading id="cerita-title" n={2} eyebrow={w.eyebrow} title={w.title} intro={w.intro} tone="light" split />
+        <SectionHeading id="why-title" n={2} eyebrow={w.eyebrow} title={w.title} intro={w.intro} tone="light" split />
 
         {/* Alur: kebun → sangrai → seduh → meja */}
         <RevealGroup as="ol" className="relative mt-16 grid gap-12 md:mt-24 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
@@ -34,7 +34,7 @@ export function Why() {
                   <Icon className="size-7" strokeWidth={1.6} aria-hidden="true" />
                 </span>
                 <p className="text-xs font-semibold tracking-[0.16em] text-clay-300 uppercase md:mt-8">
-                  Langkah {String(i + 1).padStart(2, "0")}
+                  {site.ui.step} {String(i + 1).padStart(2, "0")}
                 </p>
                 <h3 className="mt-3 text-h3 text-oat-50">{item.title}</h3>
                 <p className="mt-3 max-w-[36ch] text-roast-200">{item.text}</p>

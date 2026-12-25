@@ -142,7 +142,7 @@ export function HeroArt() {
               </div>
             ))}
             <div className="flex items-center justify-between gap-3">
-              <dt className="text-oat-600">Sangrai</dt>
+              <dt className="text-oat-600">{site.ui.roast}</dt>
               <dd className="flex gap-1">
                 {Array.from({ length: 5 }).map((_, k) => (
                   <span key={k} className={`size-2.5 rounded-full ${k < roastCard.roastLevel ? "bg-clay-500" : "bg-roast-800/12"}`} />

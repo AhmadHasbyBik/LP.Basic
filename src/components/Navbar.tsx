@@ -4,9 +4,9 @@ import { AnimatePresence, m } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
-import { waLink } from "@/lib/whatsapp";
+import { ctaProps } from "@/lib/contact";
 import { Logo } from "./Logo";
-import { WhatsAppIcon } from "./icons";
+import { CtaIcon } from "./icons";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -84,13 +84,13 @@ export function Navbar() {
       }`}
     >
       <a
-        href="#konten"
+        href={`#${site.ui.ids.main}`}
         className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-roast-800 focus:px-4 focus:py-2 focus:text-oat-50"
       >
-        Lewati ke konten
+        {site.ui.skipToContent}
       </a>
-      <nav aria-label="Navigasi utama" className="container-x flex h-[4.5rem] items-center justify-between gap-6 md:h-20">
-        <a href="#" aria-label={`${site.brand.name}, kembali ke atas`} className="rounded-full">
+      <nav aria-label={site.ui.mainNav} className="container-x flex h-[4.5rem] items-center justify-between gap-6 md:h-20">
+        <a href="#" aria-label={`${site.brand.name}, ${site.ui.backToTop}`} className="rounded-full">
           <Logo />
         </a>
 
@@ -114,9 +114,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <a
-            href={waLink(site.hero.primaryCtaMessage)}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...ctaProps(site.hero.primaryCtaMessage)}
             className="group hidden items-center gap-2 rounded-full bg-roast-800 py-2.5 pr-2.5 pl-5 text-[0.9375rem] font-semibold text-oat-50 shadow-soft transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-roast-700 hover:shadow-lift active:translate-y-0 sm:inline-flex"
           >
             {site.navCta}
@@ -133,7 +131,7 @@ export function Navbar() {
             className="grid size-11 place-items-center rounded-full border border-roast-800/15 bg-oat-50/70 text-roast-900 transition-colors hover:bg-oat-100 lg:hidden"
           >
             <Menu className="size-5" aria-hidden="true" />
-            <span className="sr-only">Buka menu</span>
+            <span className="sr-only">{site.ui.openMenu}</span>
           </button>
         </div>
       </nav>
@@ -158,7 +156,7 @@ export function Navbar() {
               ref={panelRef}
               role="dialog"
               aria-modal="true"
-              aria-label="Menu"
+              aria-label={site.ui.mobileMenu}
               className="on-dark fixed inset-y-0 right-0 z-50 flex w-[min(24rem,88vw)] flex-col bg-roast-800 px-6 pt-5 pb-8 text-oat-50 shadow-lift lg:hidden"
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
@@ -173,7 +171,7 @@ export function Navbar() {
                   className="grid size-11 place-items-center rounded-full border border-oat-50/20 transition-colors hover:bg-roast-700"
                 >
                   <X className="size-5" aria-hidden="true" />
-                  <span className="sr-only">Tutup menu</span>
+                  <span className="sr-only">{site.ui.closeMenu}</span>
                 </button>
               </div>
 
@@ -200,13 +198,12 @@ export function Navbar() {
 
               <div className="mt-auto space-y-4">
                 <a
-                  href={waLink(site.hero.primaryCtaMessage)}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...ctaProps(site.hero.primaryCtaMessage)}
+                  onClick={() => setOpen(false)}
                   className="flex items-center justify-center gap-2.5 rounded-full bg-clay-500 px-6 py-4 font-semibold text-roast-900 transition-colors hover:bg-clay-400"
                 >
-                  <WhatsAppIcon className="size-5" />
-                  {site.navCta} via WhatsApp
+                  <CtaIcon className="size-5" />
+                  {site.ui.mobileCta}
                 </a>
                 <p className="text-center text-sm text-roast-200">
                   {site.contact.hours[0].days} · {site.contact.hours[0].time}
