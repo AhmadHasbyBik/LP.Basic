@@ -26,23 +26,23 @@ export default async function Image() {
       <div style={{ width: "100%", height: "100%", display: "flex", background: "#fffbf3", fontFamily: "Figtree" }}>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "60px 0 56px 72px", width: 690 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <div style={{ width: 46, height: 46, borderRadius: 999, background: "#2238a3", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <div style={{ width: 46, height: 46, borderRadius: 999, background: "#9b1b30", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <div style={{ width: 22, height: 22, borderRadius: "9px 9px 3px 3px", background: "#fbe6a6", display: "flex" }} />
             </div>
-            <span style={{ fontFamily: "Young", fontSize: 32, color: "#0c1640" }}>{site.brand.name}</span>
+            <span style={{ fontFamily: "Young", fontSize: 32, color: "#2a070f" }}>{site.brand.name}</span>
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontSize: 20, color: "#2238a3", letterSpacing: 3, textTransform: "uppercase" }}>{h.eyebrow}</span>
-            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", fontFamily: "Young", fontSize: 70, lineHeight: 1.05, color: "#0c1640", letterSpacing: -2, marginTop: 20 }}>
+            <span style={{ fontSize: 20, color: "#9b1b30", letterSpacing: 3, textTransform: "uppercase" }}>{h.eyebrow}</span>
+            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", fontFamily: "Young", fontSize: 70, lineHeight: 1.05, color: "#2a070f", letterSpacing: -2, marginTop: 20 }}>
               <span style={{ marginRight: 18 }}>{h.headlineLead}</span>
-              <span style={{ fontFamily: "Caveat", fontSize: 86, color: "#2238a3", background: "#f8d877", padding: "0 10px", borderRadius: 20, marginRight: 18, letterSpacing: 0 }}>
+              <span style={{ fontFamily: "Caveat", fontSize: 86, color: "#9b1b30", background: "#f8d877", padding: "0 10px", borderRadius: 20, marginRight: 18, letterSpacing: 0 }}>
                 {h.headlineAccent}
               </span>
               <span>{h.headlineTail}</span>
             </div>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 22, color: "#4b4237" }}>
-            <span style={{ background: "#2238a3", color: "#fffbf3", padding: "10px 22px", borderRadius: 999 }}>WhatsApp {site.contact.whatsappDisplay}</span>
+            <span style={{ background: "#9b1b30", color: "#fffbf3", padding: "10px 22px", borderRadius: 999 }}>WhatsApp {site.contact.whatsappDisplay}</span>
             <span>Rating {h.trustBadge.rating} di Google</span>
           </div>
         </div>
@@ -56,7 +56,7 @@ export default async function Image() {
                   style={{
                     flex: 1,
                     display: "flex",
-                    background: i % 2 ? "#fffbf3" : "#2238a3",
+                    background: i % 2 ? "#fffbf3" : "#9b1b30",
                     borderBottomLeftRadius: 999,
                     borderBottomRightRadius: 999,
                   }}
@@ -102,7 +102,7 @@ export default async function Image() {
                 width: 128,
                 height: 128,
                 borderRadius: 999,
-                background: "#d9475b",
+                background: "#d94f84",
                 color: "#fffbf3",
                 display: "flex",
                 flexDirection: "column",

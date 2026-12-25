@@ -25,7 +25,7 @@ export default function NotFound() {
       <div className="container-x relative flex flex-1 flex-col justify-center pb-24">
         <p
           aria-hidden="true"
-          className="font-display text-[clamp(8rem,30vw,22rem)] leading-[0.8] tracking-[-0.04em] text-butter-400 [text-shadow:6px_6px_0_var(--color-cobalt-700)]"
+          className="font-display text-[clamp(8rem,30vw,22rem)] leading-[0.8] tracking-[-0.04em] text-butter-400 [text-shadow:6px_6px_0_var(--color-cherry-700)]"
         >
           404
         </p>
@@ -36,7 +36,7 @@ export default function NotFound() {
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
           <a
             href="/"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-cobalt-800 px-6 py-4 font-semibold text-flour-50 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-cobalt-700 hover:shadow-lift"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-cherry-800 px-6 py-4 font-semibold text-flour-50 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-cherry-700 hover:shadow-lift"
           >
             <ArrowLeft className="size-4" aria-hidden="true" /> Kembali ke beranda
           </a>
@@ -44,9 +44,9 @@ export default function NotFound() {
             href={waLink(site.floatingWhatsApp.message)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-cobalt-800/20 px-6 py-4 font-semibold text-cobalt-900 transition-colors hover:bg-flour-100"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-cherry-800/20 px-6 py-4 font-semibold text-cherry-900 transition-colors hover:bg-flour-100"
           >
-            <WhatsAppIcon className="size-5 text-cobalt-600" /> Chat WhatsApp
+            <WhatsAppIcon className="size-5 text-cherry-600" /> Chat WhatsApp
           </a>
         </div>
       </div>

@@ -2,8 +2,8 @@
 
 /* ==========================================================================
    DESIGN TOKENS — palet terkurasi (bukan warna default Tailwind)
-   Primer  : Cobalt  #2238A3  (biru kantong roti ala boulangerie)
-   Aksen   : Butter  #F4C542  (kuning mentega)  ·  Berry #D9475B (stiker)
+   Primer  : Cherry  #9B1B30  (merah ceri ala patisserie, taplak kotak-kotak)
+   Aksen   : Butter  #F4C542  (kuning mentega)  ·  Berry #D94F84 (stiker raspberry)
    Netral  : Flour   #FFFBF3 → #1C1A17
    Ilustrasi: Crust  (cokelat keemasan kulit roti)
    GANTI warna brand cukup di blok ini.
@@ -16,16 +16,16 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  --color-cobalt-950: #0c1640;
-  --color-cobalt-900: #132063;
-  --color-cobalt-800: #1b2d86;
-  --color-cobalt-700: #2238a3;
-  --color-cobalt-600: #3550c0;
-  --color-cobalt-400: #7f93e0;
-  --color-cobalt-300: #a9b7ef;
-  --color-cobalt-200: #cdd6f7;
-  --color-cobalt-100: #e3e8fb;
-  --color-cobalt-50: #f1f4fd;
+  --color-cherry-950: #2a070f;
+  --color-cherry-900: #4a0c1a;
+  --color-cherry-800: #6e1224;
+  --color-cherry-700: #9b1b30;
+  --color-cherry-600: #c42a3f;
+  --color-cherry-400: #e77b86;
+  --color-cherry-300: #f0a6ad;
+  --color-cherry-200: #f8cdd1;
+  --color-cherry-100: #fce4e6;
+  --color-cherry-50: #fef3f3;
 
   --color-butter-700: #7f5900;
   --color-butter-600: #b88a12;
@@ -36,11 +36,11 @@
   --color-butter-100: #fdf1cf;
   --color-butter-50: #fef9ea;
 
-  --color-berry-700: #8f1f33;
-  --color-berry-600: #b62e45;
-  --color-berry-500: #d9475b;
-  --color-berry-400: #e8707f;
-  --color-berry-100: #fbe3e6;
+  --color-berry-700: #8e1f4f;
+  --color-berry-600: #b8336a;
+  --color-berry-500: #d94f84;
+  --color-berry-400: #ec7fa6;
+  --color-berry-100: #fce4ee;
 
   --color-crust-900: #6b3510;
   --color-crust-700: #8e4e17;
@@ -83,16 +83,16 @@
 
   --radius-card: 1.75rem;
 
-  /* Bayangan lembut berlapis (rona biru tinta) */
+  /* Bayangan lembut berlapis (rona merah anggur) */
   --shadow-soft:
-    0 1px 1px rgb(19 32 99 / 0.04), 0 4px 8px -2px rgb(19 32 99 / 0.06),
-    0 16px 32px -12px rgb(19 32 99 / 0.14);
+    0 1px 1px rgb(74 12 26 / 0.04), 0 4px 8px -2px rgb(74 12 26 / 0.06),
+    0 16px 32px -12px rgb(74 12 26 / 0.14);
   --shadow-lift:
-    0 1px 1px rgb(19 32 99 / 0.05), 0 8px 16px -4px rgb(19 32 99 / 0.08),
-    0 28px 48px -16px rgb(19 32 99 / 0.24);
+    0 1px 1px rgb(74 12 26 / 0.05), 0 8px 16px -4px rgb(74 12 26 / 0.08),
+    0 28px 48px -16px rgb(74 12 26 / 0.24);
   --shadow-card:
-    0 1px 0 rgb(255 255 255 / 0.7) inset, 0 2px 4px rgb(19 32 99 / 0.08),
-    0 14px 28px -12px rgb(19 32 99 / 0.28);
+    0 1px 0 rgb(255 255 255 / 0.7) inset, 0 2px 4px rgb(74 12 26 / 0.08),
+    0 14px 28px -12px rgb(74 12 26 / 0.28);
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -115,7 +115,7 @@
   h1,
   h2,
   h3 {
-    @apply font-display font-normal text-cobalt-950;
+    @apply font-display font-normal text-cherry-950;
     text-wrap: balance;
   }
 
@@ -124,11 +124,11 @@
   }
 
   ::selection {
-    @apply bg-butter-300 text-cobalt-950;
+    @apply bg-butter-300 text-cherry-950;
   }
 
   :focus-visible {
-    outline: 2.5px solid var(--color-cobalt-600);
+    outline: 2.5px solid var(--color-cherry-600);
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -183,7 +183,7 @@
   --r: calc(var(--w) / 2);
   background: repeating-linear-gradient(
     90deg,
-    var(--awning-a, var(--color-cobalt-700)) 0 var(--w),
+    var(--awning-a, var(--color-cherry-700)) 0 var(--w),
     var(--awning-b, var(--color-flour-50)) var(--w) calc(var(--w) * 2)
   );
   -webkit-mask:
@@ -209,7 +209,7 @@
 /* SIGNATURE: pita bergelombang di atas & bawah section (seperti renda kertas) */
 .scalloped {
   --r: 0.875rem;
-  --c: var(--color-cobalt-800);
+  --c: var(--color-cherry-800);
   position: relative;
 }
 .scalloped::before,

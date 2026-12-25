@@ -32,9 +32,9 @@ export function Faq() {
                 href={waLink(site.floatingWhatsApp.message)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group mt-7 inline-flex items-center gap-2.5 rounded-full bg-butter-400 py-3 pr-5 pl-4 font-bold text-cobalt-950 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-butter-300 hover:shadow-lift"
+                className="group mt-7 inline-flex items-center gap-2.5 rounded-full bg-butter-400 py-3 pr-5 pl-4 font-bold text-cherry-950 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-butter-300 hover:shadow-lift"
               >
-                <WhatsAppIcon className="size-5 text-cobalt-700" />
+                <WhatsAppIcon className="size-5 text-cherry-700" />
                 Tanya langsung
               </a>
             </Reveal>
@@ -47,7 +47,7 @@ export function Faq() {
             const btnId = `${uid}-q${i}`;
             const panelId = `${uid}-a${i}`;
             return (
-              <RevealItem key={item.q} className="border-b-2 border-dashed border-cobalt-900/12 first:border-t-2">
+              <RevealItem key={item.q} className="border-b-2 border-dashed border-cherry-900/12 first:border-t-2">
                 <h3 className="font-sans text-inherit">
                   <button
                     id={btnId}
@@ -61,18 +61,18 @@ export function Faq() {
                       <span
                         aria-hidden="true"
                         className={`grid size-9 shrink-0 place-items-center rounded-full font-display text-sm transition-all duration-300 ${
-                          isOpen ? "-rotate-6 bg-butter-400 text-cobalt-950" : "bg-cobalt-50 text-cobalt-700"
+                          isOpen ? "-rotate-6 bg-butter-400 text-cherry-950" : "bg-cherry-50 text-cherry-700"
                         }`}
                       >
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <span className="font-display text-[clamp(1.1875rem,1.05rem+0.5vw,1.5rem)] leading-snug tracking-[-0.01em] text-cobalt-950 transition-colors group-hover:text-cobalt-700">
+                      <span className="font-display text-[clamp(1.1875rem,1.05rem+0.5vw,1.5rem)] leading-snug tracking-[-0.01em] text-cherry-950 transition-colors group-hover:text-cherry-700">
                         {item.q}
                       </span>
                     </span>
                     <span
                       className={`grid size-10 shrink-0 place-items-center rounded-full transition-all duration-300 ease-out ${
-                        isOpen ? "rotate-45 bg-cobalt-700 text-flour-50" : "bg-cobalt-50 text-cobalt-900 group-hover:bg-cobalt-100"
+                        isOpen ? "rotate-45 bg-cherry-700 text-flour-50" : "bg-cherry-50 text-cherry-900 group-hover:bg-cherry-100"
                       }`}
                     >
                       <Plus className="size-5" aria-hidden="true" />

@@ -95,7 +95,7 @@ export function ContactForm() {
   }
 
   const inputCls = (k: Field) =>
-    `mt-2 block w-full rounded-2xl border bg-white px-4 py-3.5 text-base text-flour-900 placeholder:text-flour-500 shadow-[inset_0_1px_2px_rgb(19_32_99/0.06)] transition-[border-color,box-shadow] duration-200 outline-none focus:border-cobalt-600 focus:ring-4 focus:ring-cobalt-600/15 disabled:opacity-60 ${
+    `mt-2 block w-full rounded-2xl border bg-white px-4 py-3.5 text-base text-flour-900 placeholder:text-flour-500 shadow-[inset_0_1px_2px_rgb(74_12_26/0.06)] transition-[border-color,box-shadow] duration-200 outline-none focus:border-cherry-600 focus:ring-4 focus:ring-cherry-600/15 disabled:opacity-60 ${
       errors[k] && touched[k] ? "border-danger focus:border-danger focus:ring-danger/15" : "border-flour-300 hover:border-flour-400"
     }`;
 
@@ -118,7 +118,7 @@ export function ContactForm() {
               initial={{ scale: 0.6, rotate: -20 }}
               animate={{ scale: 1, rotate: 0 }}
               transition={{ type: "spring", stiffness: 260, damping: 16, delay: 0.1 }}
-              className="grid size-16 place-items-center rounded-full bg-cobalt-800 text-butter-300"
+              className="grid size-16 place-items-center rounded-full bg-cherry-800 text-butter-300"
             >
               <CircleCheckBig className="size-8" strokeWidth={1.8} aria-hidden="true" />
             </m.span>
@@ -128,7 +128,7 @@ export function ContactForm() {
               href={waFollowUp()}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-cobalt-800 px-6 py-4 font-semibold text-flour-50 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-cobalt-700 hover:shadow-lift"
+              className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-cherry-800 px-6 py-4 font-semibold text-flour-50 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-cherry-700 hover:shadow-lift"
             >
               <WhatsAppIcon className="size-5 text-butter-300" />
               {f.successCta}
@@ -141,7 +141,7 @@ export function ContactForm() {
                 setErrors({});
                 setStatus("idle");
               }}
-              className="mt-4 text-sm font-medium text-flour-600 underline-offset-4 hover:text-cobalt-900 hover:underline"
+              className="mt-4 text-sm font-medium text-flour-600 underline-offset-4 hover:text-cherry-900 hover:underline"
             >
               Kirim pesan lain
             </button>
@@ -159,7 +159,7 @@ export function ContactForm() {
             className="space-y-5"
           >
             <div>
-              <label htmlFor="cf-name" className="text-sm font-semibold text-cobalt-900">
+              <label htmlFor="cf-name" className="text-sm font-semibold text-cherry-900">
                 {f.nameLabel}
               </label>
               <input
@@ -186,7 +186,7 @@ export function ContactForm() {
             </div>
 
             <div>
-              <label htmlFor="cf-phone" className="text-sm font-semibold text-cobalt-900">
+              <label htmlFor="cf-phone" className="text-sm font-semibold text-cherry-900">
                 {f.phoneLabel}
               </label>
               <input
@@ -215,7 +215,7 @@ export function ContactForm() {
 
             <div>
               <div className="flex items-baseline justify-between">
-                <label htmlFor="cf-message" className="text-sm font-semibold text-cobalt-900">
+                <label htmlFor="cf-message" className="text-sm font-semibold text-cherry-900">
                   {f.messageLabel}
                 </label>
                 <span className="text-xs text-flour-600 tabular-nums" aria-hidden="true">
@@ -270,7 +270,7 @@ export function ContactForm() {
                         href={waFollowUp()}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-2 inline-flex items-center gap-1.5 font-semibold text-cobalt-800 underline underline-offset-4"
+                        className="mt-2 inline-flex items-center gap-1.5 font-semibold text-cherry-800 underline underline-offset-4"
                       >
                         <WhatsAppIcon className="size-4" /> Kirim lewat WhatsApp
                       </a>
@@ -284,7 +284,7 @@ export function ContactForm() {
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-cobalt-700 px-7 py-4 font-semibold text-flour-50 shadow-soft transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-cobalt-800 hover:shadow-lift active:translate-y-0 active:shadow-soft disabled:pointer-events-none disabled:bg-cobalt-600"
+                className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-cherry-700 px-7 py-4 font-semibold text-flour-50 shadow-soft transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-cherry-800 hover:shadow-lift active:translate-y-0 active:shadow-soft disabled:pointer-events-none disabled:bg-cherry-600"
               >
                 {status === "loading" ? (
                   <>

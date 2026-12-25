@@ -50,9 +50,9 @@ export function Stats() {
   return (
     <section
       aria-label="Angka kepercayaan"
-      className="on-dark scalloped relative z-10 bg-cobalt-800 text-flour-50 [--c:var(--color-cobalt-800)]"
+      className="on-dark scalloped relative z-10 bg-cherry-800 text-flour-50 [--c:var(--color-cherry-800)]"
     >
-      <div aria-hidden="true" className="gingham pointer-events-none absolute inset-0 text-cobalt-700 opacity-60 [--check:2.5rem]" />
+      <div aria-hidden="true" className="gingham pointer-events-none absolute inset-0 text-cherry-700 opacity-60 [--check:2.5rem]" />
       <div className="container-x relative">
         <dl className="grid grid-cols-2 lg:grid-cols-4">
           {site.stats.map((s, i) => (
@@ -62,7 +62,7 @@ export function Stats() {
                 i > 0 ? "lg:border-l lg:border-dashed lg:border-flour-50/20 lg:pl-10" : "lg:pl-0"
               } ${i % 2 === 1 ? "border-l border-dashed border-flour-50/20" : ""} ${i < 2 ? "border-b border-dashed border-flour-50/20 lg:border-b-0" : ""}`}
             >
-              <dt className="order-2 max-w-[19ch] text-sm leading-snug text-cobalt-100 md:text-base">{s.label}</dt>
+              <dt className="order-2 max-w-[19ch] text-sm leading-snug text-cherry-100 md:text-base">{s.label}</dt>
               <dd className="order-1 flex items-baseline font-display text-[clamp(2.75rem,2rem+3vw,4.5rem)] leading-none tracking-[-0.03em]">
                 <Counter value={s.value} decimals={"decimals" in s ? s.decimals : 0} />
                 <span className="ml-1.5 font-script text-[0.55em] font-bold tracking-normal text-butter-300">{s.suffix.trim()}</span>

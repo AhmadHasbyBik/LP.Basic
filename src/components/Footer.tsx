@@ -7,14 +7,14 @@ import { socialIcon } from "./icons";
 export function Footer() {
   const k = site.contact;
   return (
-    <footer className="on-dark relative overflow-hidden bg-cobalt-950 text-cobalt-100">
+    <footer className="on-dark relative overflow-hidden bg-cherry-950 text-cherry-100">
       {/* Signature: kanopi toko di atas footer */}
       <div aria-hidden="true" className="awning relative h-14 [--awning-a:var(--color-butter-400)] [--awning-b:var(--color-flour-50)] [--w:3rem] md:h-16 md:[--w:3.5rem]" />
       <div className="container-x relative pt-16 pb-10 md:pt-20">
         <div className="grid gap-12 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-5">
             <Logo tone="light" />
-            <p className="mt-6 max-w-[38ch] text-cobalt-200">{site.brand.summary}</p>
+            <p className="mt-6 max-w-[38ch] text-cherry-200">{site.brand.summary}</p>
           </div>
 
           <nav aria-label="Menu footer" className="md:col-span-2">
@@ -22,7 +22,7 @@ export function Footer() {
             <ul className="mt-5 space-y-3">
               {site.nav.map((n) => (
                 <li key={n.href}>
-                  <a href={n.href} className="text-cobalt-100 transition-colors hover:text-butter-300">
+                  <a href={n.href} className="text-cherry-100 transition-colors hover:text-butter-300">
                     {n.label}
                   </a>
                 </li>
@@ -43,7 +43,7 @@ export function Footer() {
                   {k.email}
                 </a>
               </li>
-              <li className="text-cobalt-200">
+              <li className="text-cherry-200">
                 {k.address.street}, {k.address.locality}
               </li>
             </ul>
@@ -81,7 +81,7 @@ export function Footer() {
           <span className="text-berry-500">.</span>
         </p>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-flour-50/10 pt-8 text-sm text-cobalt-200 md:flex-row md:items-center md:justify-between">
+        <div className="mt-10 flex flex-col gap-3 border-t border-flour-50/10 pt-8 text-sm text-cherry-200 md:flex-row md:items-center md:justify-between">
           <p>
             © <Year /> {site.brand.legalName}. Seluruh hak cipta dilindungi.
           </p>

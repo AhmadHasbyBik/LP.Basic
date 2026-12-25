@@ -37,12 +37,12 @@ export function Why() {
               const Icon = iconMap[item.icon];
               return (
                 <RevealItem as="li" key={item.title} className={i % 2 === 1 ? "sm:translate-y-10" : ""}>
-                  <div className="group h-full rounded-[var(--radius-card)] bg-white p-7 shadow-soft ring-1 ring-cobalt-900/6 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lift">
+                  <div className="group h-full rounded-[var(--radius-card)] bg-white p-7 shadow-soft ring-1 ring-cherry-900/6 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lift">
                     <div className="flex items-start justify-between">
                       <span className="grid size-14 place-items-center rounded-full bg-butter-300 text-crust-900 transition-transform duration-300 ease-out group-hover:-rotate-12">
                         <Icon className="size-6" strokeWidth={1.7} aria-hidden="true" />
                       </span>
-                      <span aria-hidden="true" className="font-script text-3xl leading-none font-bold text-cobalt-200">
+                      <span aria-hidden="true" className="font-script text-3xl leading-none font-bold text-cherry-200">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                     </div>
@@ -58,7 +58,7 @@ export function Why() {
             <span aria-hidden="true" className="absolute -top-10 -left-2 font-display text-[7rem] leading-none text-butter-400">
               “
             </span>
-            <blockquote className="relative font-display text-[clamp(1.5rem,1.2rem+1.3vw,2.25rem)] leading-[1.25] tracking-[-0.015em] text-cobalt-950">
+            <blockquote className="relative font-display text-[clamp(1.5rem,1.2rem+1.3vw,2.25rem)] leading-[1.25] tracking-[-0.015em] text-cherry-950">
               {w.quote.text}
             </blockquote>
             <figcaption className="mt-5 font-script text-2xl font-bold text-berry-600">— {w.quote.author}</figcaption>

@@ -18,12 +18,12 @@ export function Hero() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-80 -left-80 size-[50rem] bg-[radial-gradient(closest-side,rgb(227_232_251/0.9),transparent)]"
+        className="pointer-events-none absolute -bottom-80 -left-80 size-[50rem] bg-[radial-gradient(closest-side,rgb(252_228_230/0.9),transparent)]"
       />
       <div className="container-x relative grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
           <p
-            className="anim-rise inline-flex items-center gap-2.5 rounded-full bg-butter-100 py-1.5 pr-4 pl-2 text-sm font-semibold text-cobalt-900 ring-1 ring-butter-300"
+            className="anim-rise inline-flex items-center gap-2.5 rounded-full bg-butter-100 py-1.5 pr-4 pl-2 text-sm font-semibold text-cherry-900 ring-1 ring-butter-300"
             style={{ "--i": 0 } as CSSVars}
           >
             <span className="relative grid size-5 place-items-center">
@@ -35,7 +35,7 @@ export function Hero() {
 
           <h1 id="hero-title" className="anim-rise isolate mt-7 text-display" style={{ "--i": 1 } as CSSVars}>
             {h.headlineLead}{" "}
-            <em className="relative inline-block font-script text-[1.18em] leading-[0.8] font-bold tracking-normal whitespace-nowrap text-cobalt-700 not-italic">
+            <em className="relative inline-block font-script text-[1.18em] leading-[0.8] font-bold tracking-normal whitespace-nowrap text-cherry-700 not-italic">
               {h.headlineAccent}
               <span aria-hidden="true" className="absolute inset-x-[-0.08em] bottom-[0.06em] -z-10 h-[0.36em] -rotate-1 rounded-full bg-butter-300" />
             </em>{" "}
@@ -51,14 +51,14 @@ export function Hero() {
               href={waLink(h.primaryCtaMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center justify-center gap-3 rounded-full bg-cobalt-700 py-4 pr-7 pl-6 text-base font-bold text-flour-50 shadow-soft transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-cobalt-800 hover:shadow-lift focus-visible:-translate-y-0.5 active:translate-y-0 active:shadow-soft"
+              className="group inline-flex items-center justify-center gap-3 rounded-full bg-cherry-700 py-4 pr-7 pl-6 text-base font-bold text-flour-50 shadow-soft transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-cherry-800 hover:shadow-lift focus-visible:-translate-y-0.5 active:translate-y-0 active:shadow-soft"
             >
               <WhatsAppIcon className="size-5 text-butter-400 transition-transform duration-300 group-hover:scale-110" />
               {h.primaryCta}
             </a>
             <a
               href="#etalase"
-              className="group inline-flex items-center justify-center gap-2 rounded-full border-2 border-cobalt-900/15 px-6 py-[0.875rem] text-base font-bold text-cobalt-900 transition-all duration-300 ease-out hover:border-cobalt-900/30 hover:bg-butter-100 active:bg-butter-200"
+              className="group inline-flex items-center justify-center gap-2 rounded-full border-2 border-cherry-900/15 px-6 py-[0.875rem] text-base font-bold text-cherry-900 transition-all duration-300 ease-out hover:border-cherry-900/30 hover:bg-butter-100 active:bg-butter-200"
             >
               {h.secondaryCta}
               <ArrowDownRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" aria-hidden="true" />

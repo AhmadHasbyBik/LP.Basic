@@ -5,8 +5,8 @@
 export function Eyebrow({ n, label, tone = "dark" }: { n: number; label: string; tone?: "dark" | "light" }) {
   const light = tone === "light";
   return (
-    <p className={`inline-flex items-center gap-3 text-[0.75rem] font-bold tracking-[0.18em] uppercase ${light ? "text-flour-50" : "text-cobalt-700"}`}>
-      <span className="grid size-9 -rotate-6 place-items-center rounded-full bg-butter-400 font-display text-[0.9375rem] tracking-normal text-cobalt-950 shadow-soft ring-2 ring-white/70 ring-inset">
+    <p className={`inline-flex items-center gap-3 text-[0.75rem] font-bold tracking-[0.18em] uppercase ${light ? "text-flour-50" : "text-cherry-700"}`}>
+      <span className="grid size-9 -rotate-6 place-items-center rounded-full bg-butter-400 font-display text-[0.9375rem] tracking-normal text-cherry-950 shadow-soft ring-2 ring-white/70 ring-inset">
         {String(n).padStart(2, "0")}
       </span>
       {label}

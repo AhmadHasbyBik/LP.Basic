@@ -33,7 +33,7 @@ function Breads() {
           <stop offset="100%" stopColor="#97511a" />
         </radialGradient>
         <filter id="bread-shadow" x="-20%" y="-20%" width="140%" height="150%">
-          <feDropShadow dx="0" dy="10" stdDeviation="9" floodColor="#132063" floodOpacity="0.3" />
+          <feDropShadow dx="0" dy="10" stdDeviation="9" floodColor="#4a0c1a" floodOpacity="0.3" />
         </filter>
       </defs>
 
@@ -115,14 +115,14 @@ export function HeroArt() {
               sizes="(min-width: 1024px) 40vw, 90vw"
               className="absolute inset-0 size-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-cobalt-950/50 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-cherry-950/50 via-transparent to-transparent" />
           </>
         ) : (
           <>
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_45%_48%,rgb(255_251_243/0.85),transparent_55%)]" />
             {/* kain gingham */}
-            <div className="gingham absolute inset-x-0 bottom-0 h-[38%] bg-flour-50 text-cobalt-600 [--check:1.625rem]" />
-            <div className="absolute inset-x-0 bottom-[38%] h-1.5 bg-cobalt-700/15" />
+            <div className="gingham absolute inset-x-0 bottom-0 h-[38%] bg-flour-50 text-cherry-600 [--check:1.625rem]" />
+            <div className="absolute inset-x-0 bottom-[38%] h-1.5 bg-cherry-700/15" />
             {/* roti */}
             <div className="absolute inset-x-[4%] bottom-[11%] aspect-[400/340]">
               <Breads />
@@ -135,13 +135,13 @@ export function HeroArt() {
 
       {/* Kartu keluar oven berikutnya */}
       <div className="absolute bottom-0 -left-1 w-[14.5rem] sm:w-[16rem] lg:-left-10">
-        <div className="anim-pop rounded-[1.25rem] bg-flour-50 p-4 text-cobalt-950 shadow-card ring-1 ring-cobalt-900/8 sm:p-5">
+        <div className="anim-pop rounded-[1.25rem] bg-flour-50 p-4 text-cherry-950 shadow-card ring-1 ring-cherry-900/8 sm:p-5">
           <p className="text-[0.625rem] font-bold tracking-[0.16em] text-flour-500 uppercase">{ovenCard.label}</p>
           <p className="mt-1.5 flex items-baseline gap-2">
             <span className="font-display text-[2.25rem] leading-none tracking-[-0.02em]">{ovenCard.time}</span>
             <span className="font-script text-xl leading-none font-bold text-berry-600">{ovenCard.item}</span>
           </p>
-          <div className="mt-3 h-2 overflow-hidden rounded-full bg-cobalt-100">
+          <div className="mt-3 h-2 overflow-hidden rounded-full bg-cherry-100">
             <div className="anim-fill h-full w-[72%] rounded-full bg-[linear-gradient(90deg,var(--color-butter-400),var(--color-crust-500))]" />
           </div>
         </div>

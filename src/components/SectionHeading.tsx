@@ -38,7 +38,7 @@ export function SectionHeading({
       </div>
       {intro && (
         <Reveal delay={0.14} className={split ? "lg:col-span-5 lg:pb-2" : "mt-6"}>
-          <p className={`measure text-lead ${light ? "text-cobalt-100" : "text-flour-700"}`}>{intro}</p>
+          <p className={`measure text-lead ${light ? "text-cherry-100" : "text-flour-700"}`}>{intro}</p>
         </Reveal>
       )}
     </div>

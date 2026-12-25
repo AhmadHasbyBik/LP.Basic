@@ -30,7 +30,7 @@ Landing page satu halaman berbasis **Next.js 16 (App Router, TypeScript, Tailwin
 | | |
 |---|---|
 | **Mood** | Ceria · Hangat · Rumahan |
-| **Palet** | Primer *Cobalt* `#2238A3` (biru kantong roti) · Aksen *Butter* `#F4C542` (kuning mentega) & *Berry* `#D9475B` (stiker) · Netral *Flour* `#FFFBF3 → #1C1A17` · Ilustrasi *Crust* (cokelat keemasan) |
+| **Palet** | Primer *Cherry* `#9B1B30` (merah ceri patisserie) · Aksen *Butter* `#F4C542` (kuning mentega) & *Berry* `#D94F84` (stiker raspberry) · Netral *Flour* `#FFFBF3 → #1C1A17` · Ilustrasi *Crust* (cokelat keemasan) |
 | **Font** | Young Serif (judul, serif retro hangat) + Figtree (teks) + Caveat (tulisan tangan untuk aksen), di-bundle via `next/font` sehingga tidak ada request ke Google saat situs dibuka |
 | **Visual** | Tanpa foto stok: komposisi ilustratif (sourdough, baguette, dan croissant beruap di atas kain gingham, di bawah kanopi toko), tekstur grain seperti taburan tepung |
 | **Signature** | Motif **toko roti**: kanopi bergaris bertepi gelombang (`.awning`); kain kotak-kotak gingham (`.gingham`); pita bertepi renda (`.scalloped`); kartu ulasan bertepi kertas cupcake (`.liner`); stiker harga bulat; papan **jadwal keluar oven** yang otomatis menandai jadwal berikutnya (jam WIB); kartu "keluar oven berikutnya" di hero; wordmark kuning raksasa di footer |
@@ -103,7 +103,7 @@ Logo di navbar/footer ada di [`src/components/Logo.tsx`](src/components/Logo.tsx
 **Foto.** Taruh foto asli di folder `assets/` (JPG/PNG/WebP, sebaiknya ≥ 1600 px). Saat build, `scripts/optimize-images.mjs` (sharp) otomatis membuat versi **WebP 480/800/1200/1600/2000 px** + 1 fallback JPG di `public/images/` (nama file berisi hash, aman di-cache lama), lalu ditampilkan dengan `<picture>` + `srcset`.
 Contoh untuk hero: simpan `assets/hero.jpg`, lalu di `site.ts` isi `hero.photo: "hero"`. Panel hero akan memakai foto dengan treatment warna hangat. Selama `photo` kosong, situs memakai komposisi ilustrasi bawaan.
 
-**Warna.** Semua warna ada di blok `@theme` di [`src/app/globals.css`](src/app/globals.css) (`cobalt`, `butter`, `berry`, `flour`, plus `crust` untuk ilustrasi). Ganti nilai HEX di sana. Jaga kontras teks minimal 4.5:1 (cek di <https://webaim.org/resources/contrastchecker/>).
+**Warna.** Semua warna ada di blok `@theme` di [`src/app/globals.css`](src/app/globals.css) (`cherry`, `butter`, `berry`, `flour`, plus `crust` untuk ilustrasi). Ganti nilai HEX di sana. Jaga kontras teks minimal 4.5:1 (cek di <https://webaim.org/resources/contrastchecker/>).
 
 ---
 

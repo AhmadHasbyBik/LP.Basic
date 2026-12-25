@@ -1,13 +1,13 @@
 import { site } from "@/content/site";
 
 /**
- * Logo: irisan roti hangat (beruap) di dalam lingkaran biru.
+ * Logo: irisan roti hangat (beruap) di dalam lingkaran merah ceri.
  * GANTI: jika klien punya logo, taruh SVG-nya di assets/ lalu ganti komponen ini
  * (dan src/app/icon.svg untuk favicon).
  */
 export function LogoMark({ className = "", tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
-  const bg = tone === "dark" ? "var(--color-cobalt-700)" : "var(--color-flour-50)";
-  const ink = tone === "dark" ? "var(--color-cobalt-700)" : "var(--color-cobalt-900)";
+  const bg = tone === "dark" ? "var(--color-cherry-700)" : "var(--color-flour-50)";
+  const ink = tone === "dark" ? "var(--color-cherry-700)" : "var(--color-cherry-900)";
   return (
     <svg viewBox="0 0 40 40" className={className} aria-hidden="true">
       <circle cx="20" cy="20" r="18" fill={bg} />
@@ -29,7 +29,7 @@ export function Logo({ tone = "dark", className = "" }: { tone?: "dark" | "light
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <LogoMark className="size-9 shrink-0" tone={tone} />
-      <span className={`font-display text-[1.375rem] leading-none tracking-[-0.02em] ${tone === "dark" ? "text-cobalt-950" : "text-flour-50"}`}>
+      <span className={`font-display text-[1.375rem] leading-none tracking-[-0.02em] ${tone === "dark" ? "text-cherry-950" : "text-flour-50"}`}>
         {site.brand.name}
       </span>
     </span>
