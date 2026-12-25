@@ -1,8 +1,10 @@
 import {
   Baby,
   BedDouble,
+  CalendarCheck,
   Footprints,
   Leaf,
+  MessageSquareText,
   ShieldCheck,
   Shirt,
   Sparkles,
@@ -13,6 +15,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { IconName } from "@/content/site";
+import { ctaIsWhatsApp } from "@/lib/contact";
 
 export const iconMap: Record<IconName, LucideIcon> = {
   shirt: Shirt,
@@ -38,6 +41,10 @@ export function WhatsAppIcon(props: SvgProps) {
     </svg>
   );
 }
+
+/** Ikon tombol ajakan: WhatsApp, atau ikon netral bila tombol mengarah ke formulir. */
+export const CtaIcon = ctaIsWhatsApp ? WhatsAppIcon : CalendarCheck;
+export const AskIcon = ctaIsWhatsApp ? WhatsAppIcon : MessageSquareText;
 
 export function InstagramIcon(props: SvgProps) {
   return (

@@ -9,11 +9,13 @@ import { Stats } from "@/components/Stats";
 import { Testimonials } from "@/components/Testimonials";
 import { Why } from "@/components/Why";
 import { site } from "@/content/site";
+import { priceValue } from "@/lib/price";
+import { hasWhatsApp } from "@/lib/whatsapp";
 
 /** Rentang harga dari layanan termurah ke termahal (bukan item pertama & terakhir). */
 function priceRange() {
   const prices = site.services.items
-    .map((item) => ({ label: item.price, value: Number(item.price.replace(/\D/g, "")) }))
+    .map((item) => ({ label: item.price, value: priceValue(item.price) }))
     .filter((p) => p.value > 0)
     .sort((a, b) => a.value - b.value);
   if (prices.length === 0) return undefined;
@@ -28,13 +30,13 @@ function JsonLd() {
   const data = {
     "@context": "https://schema.org",
     "@type": "DryCleaningOrLaundry",
-    "@id": `${site.seo.url}/#bisnis`,
+    "@id": `${site.seo.url}/#${site.ui.ids.business}`,
     name: site.brand.name,
     description: site.seo.description,
     url: site.seo.url,
     image: `${site.seo.url}/opengraph-image`,
     logo: `${site.seo.url}/icon-512.png`,
-    telephone: `+${k.whatsapp}`,
+    telephone: k.phone || `+${k.whatsapp}`,
     email: k.email,
     priceRange: priceRange(),
     foundingDate: String(site.brand.foundedYear),
@@ -44,21 +46,21 @@ function JsonLd() {
       addressLocality: k.address.locality,
       addressRegion: k.address.region,
       postalCode: k.address.postalCode,
-      addressCountry: "ID",
+      addressCountry: site.locale.country,
     },
     openingHours: k.openingHoursSchema,
     areaServed: k.serviceArea.map((a) => ({ "@type": "Place", name: `${a}, ${site.brand.city}` })),
     sameAs: site.social.filter((s) => s.icon !== "maps").map((s) => s.url),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Layanan",
+      name: site.ui.catalogName,
       itemListElement: site.services.items.map((s) => ({
         "@type": "Offer",
         itemOffered: { "@type": "Service", name: s.name, description: s.description },
         priceSpecification: {
           "@type": "UnitPriceSpecification",
-          price: Number(s.price.replace(/\D/g, "")),
-          priceCurrency: "IDR",
+          price: priceValue(s.price),
+          priceCurrency: site.locale.currency,
         },
       })),
     },
@@ -76,7 +78,7 @@ export default function Home() {
     <>
       <JsonLd />
       <Navbar />
-      <main id="konten">
+      <main id={site.ui.ids.main}>
         <Hero />
         <Stats />
         <Services />
@@ -86,7 +88,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
-      <FloatingWhatsApp />
+      {hasWhatsApp && <FloatingWhatsApp />}
     </>
   );
 }

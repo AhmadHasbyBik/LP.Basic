@@ -3,9 +3,9 @@
 import { Plus } from "lucide-react";
 import { useId, useState } from "react";
 import { site } from "@/content/site";
-import { waLink } from "@/lib/whatsapp";
+import { ctaProps } from "@/lib/contact";
 import { Eyebrow } from "./Eyebrow";
-import { WhatsAppIcon } from "./icons";
+import { AskIcon } from "./icons";
 import { Reveal, RevealGroup, RevealItem } from "./motion";
 
 export function Faq() {
@@ -14,7 +14,7 @@ export function Faq() {
   const uid = useId();
 
   return (
-    <section id="faq" aria-labelledby="faq-title" className="section-y bg-linen-50">
+    <section id={site.ui.ids.faq} aria-labelledby="faq-title" className="section-y bg-linen-50">
       <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-4">
           <Reveal>
@@ -28,13 +28,11 @@ export function Faq() {
           <Reveal delay={0.14}>
             <p className="mt-6 max-w-[36ch] text-linen-700">{f.intro}</p>
             <a
-              href={waLink(site.floatingWhatsApp.message)}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...ctaProps(site.floatingWhatsApp.message)}
               className="group mt-7 inline-flex items-center gap-2.5 rounded-full border border-lagoon-800/20 py-3 pr-5 pl-4 font-semibold text-lagoon-900 transition-all duration-300 hover:border-lagoon-800/40 hover:bg-linen-100"
             >
-              <WhatsAppIcon className="size-5 text-lagoon-600" />
-              Tanya langsung
+              <AskIcon className="size-5 text-lagoon-600" />
+              {site.ui.askDirectly}
             </a>
           </Reveal>
         </div>

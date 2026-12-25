@@ -1,6 +1,7 @@
 import { ArrowUpRight, Check } from "lucide-react";
 import { site } from "@/content/site";
-import { waLink } from "@/lib/whatsapp";
+import { ctaProps } from "@/lib/contact";
+import { priceAmount } from "@/lib/price";
 import { iconMap } from "./icons";
 import { Reveal, RevealGroup, RevealItem } from "./motion";
 import { SectionHeading } from "./SectionHeading";
@@ -71,7 +72,7 @@ const skin: Record<Variant, { card: string; icon: string; tag: string; text: str
 function PriceTag({ price, unit, className }: { price: string; unit: string; className: string }) {
   return (
     <p className={`hang-tag inline-flex items-baseline gap-1.5 py-2 pr-4 shadow-tag ${className}`}>
-      <span className="text-[0.6875rem] font-semibold tracking-[0.12em] uppercase opacity-80">mulai</span>
+      <span className="text-[0.6875rem] font-semibold tracking-[0.12em] uppercase opacity-80">{site.ui.from}</span>
       <span className="font-display text-xl leading-none font-semibold tracking-tight">{price}</span>
       <span className="text-sm opacity-80">{unit}</span>
     </p>
@@ -81,10 +82,8 @@ function PriceTag({ price, unit, className }: { price: string; unit: string; cla
 function AskButton({ name, className }: { name: string; className: string }) {
   return (
     <a
-      href={waLink(site.services.askMessage(name))}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`${site.services.askLabel}: ${name} (WhatsApp)`}
+      {...ctaProps(site.services.askMessage(name))}
+      aria-label={`${site.services.askLabel}: ${name}${site.ui.askVia}`}
       className={`group/btn inline-flex items-center gap-2 rounded-full py-2.5 pr-3 pl-5 text-sm font-semibold transition-all duration-300 ease-out active:scale-[0.98] ${className}`}
     >
       {site.services.askLabel}
@@ -96,9 +95,9 @@ function AskButton({ name, className }: { name: string; className: string }) {
 export function Services() {
   const s = site.services;
   return (
-    <section id="layanan" aria-labelledby="layanan-title" className="section-y bg-linen-100">
+    <section id={site.ui.ids.services} aria-labelledby="services-title" className="section-y bg-linen-100">
       <div className="container-x">
-        <SectionHeading id="layanan-title" n={1} eyebrow={s.eyebrow} title={s.title} intro={s.intro} split />
+        <SectionHeading id="services-title" n={1} eyebrow={s.eyebrow} title={s.title} intro={s.intro} split />
 
         <RevealGroup as="ul" className="mt-14 grid gap-4 md:mt-20 md:grid-cols-2 md:gap-5 lg:grid-cols-12">
           {s.items.map((item, i) => {
@@ -133,12 +132,12 @@ export function Services() {
                     {isFeature ? (
                       <p className="text-right font-display leading-none text-linen-50" style={{ fontVariationSettings: '"SOFT" 100, "opsz" 144' }}>
                         <span className="block font-sans text-[0.6875rem] font-semibold tracking-[0.14em] text-aqua-300 uppercase">
-                          mulai
+                          {site.ui.from}
                         </span>
                         <span className="mt-2 inline-flex items-start">
-                          <span className="mt-[0.35em] mr-1 text-xl text-lagoon-200">Rp</span>
+                          <span className="mt-[0.35em] mr-1 text-xl text-lagoon-200">{site.locale.currencySymbol}</span>
                           <span className="text-[clamp(3.5rem,2.6rem+3.6vw,6.5rem)] font-medium tracking-[-0.05em]">
-                            {item.price.replace(/^Rp/, "")}
+                            {priceAmount(item.price)}
                           </span>
                         </span>
                         <span className="block font-sans text-sm text-lagoon-200">{item.unit.replace("/", "per ")}</span>
@@ -196,7 +195,7 @@ export function Services() {
         </RevealGroup>
 
         <Reveal className="mt-10 flex flex-col items-start gap-2 text-sm text-linen-600 md:flex-row md:items-center md:gap-6">
-          <span className="font-semibold text-lagoon-900">Area antar-jemput:</span>
+          <span className="font-semibold text-lagoon-900">{s.areaLabel}</span>
           <span>{site.contact.serviceArea.join(" · ")}</span>
         </Reveal>
       </div>

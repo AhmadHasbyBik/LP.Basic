@@ -7,7 +7,7 @@ import { Reveal, RevealGroup, RevealItem } from "./motion";
 export function Why() {
   const w = site.why;
   return (
-    <section id="keunggulan" aria-labelledby="keunggulan-title" className="section-y relative overflow-hidden bg-linen-50">
+    <section id={site.ui.ids.why} aria-labelledby="why-title" className="section-y relative overflow-hidden bg-linen-50">
       <div className="container-x grid gap-16 lg:grid-cols-12 lg:gap-10">
         {/* Kolom kiri: judul menempel saat discroll */}
         <div className="lg:col-span-5">
@@ -16,7 +16,7 @@ export function Why() {
               <Eyebrow n={2} label={w.eyebrow} />
             </Reveal>
             <Reveal delay={0.07}>
-              <h2 id="keunggulan-title" className="mt-6 text-h2 font-medium">
+              <h2 id="why-title" className="mt-6 text-h2 font-medium">
                 {w.title}
               </h2>
             </Reveal>

@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { site } from "@/content/site";
+import { ctaIsWhatsApp } from "@/lib/contact";
 
 // Dibuat sekali saat `npm run build` → out/opengraph-image.png
 export const dynamic = "force-static";
@@ -18,6 +19,8 @@ export default async function Image() {
     font("plus-jakarta-sans", "plus-jakarta-sans-latin-600-normal.woff"),
   ]);
   const h = site.hero;
+  // Headline Inggris sedikit lebih panjang
+  const headlineSize = site.locale.lang === "id" ? 76 : 70;
 
   const folds = [
     { w: 300, c: "#b9ece3", b: "#88ddd0" },
@@ -39,13 +42,13 @@ export default async function Image() {
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span style={{ fontSize: 20, color: "#0b6b63", letterSpacing: 3, textTransform: "uppercase" }}>{h.eyebrow}</span>
-            <span style={{ fontFamily: "Fraunces", fontSize: 76, lineHeight: 1, color: "#082b38", letterSpacing: -3, marginTop: 20 }}>
+            <span style={{ fontFamily: "Fraunces", fontSize: headlineSize, lineHeight: 1, color: "#082b38", letterSpacing: -3, marginTop: 20 }}>
               {`${h.headlineLead} ${h.headlineAccent} ${h.headlineTail}`}
             </span>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 22, color: "#4b4439" }}>
-            <span style={{ background: "#0c3947", color: "#fbf8f3", padding: "10px 22px", borderRadius: 999 }}>WhatsApp {site.contact.whatsappDisplay}</span>
-            <span>Rating {h.trustBadge.rating} di Google</span>
+            <span style={{ background: "#0c3947", color: "#fbf8f3", padding: "10px 22px", borderRadius: 999 }}>{ctaIsWhatsApp ? `WhatsApp ${site.contact.whatsappDisplay}` : site.contact.phoneDisplay}</span>
+            <span>{site.ui.ogRating(h.trustBadge.rating)}</span>
           </div>
         </div>
         <div style={{ display: "flex", flex: 1, position: "relative", padding: "48px 56px 0 0" }}>
