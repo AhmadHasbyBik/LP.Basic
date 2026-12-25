@@ -1,10 +1,11 @@
 "use client";
 
 import { AnimatePresence, m } from "framer-motion";
-import { CircleAlert, CircleCheckBig, LoaderCircle, RotateCcw, Send } from "lucide-react";
+import { CircleAlert, CircleCheckBig, LoaderCircle, Phone, RotateCcw, Send } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
-import { waLink } from "@/lib/whatsapp";
+import { ctaIsWhatsApp, telLink } from "@/lib/contact";
+import { hasWhatsApp, waLink } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "./icons";
 
 type Status = "idle" | "loading" | "success" | "error";
@@ -12,19 +13,27 @@ type Field = "name" | "phone" | "message";
 type Errors = Partial<Record<Field, string>>;
 
 const ENDPOINT = "/api/contact.php";
+const t = site.ui.form;
 /** Sama dengan validasi nama di public/api/contact.php. */
 const NAME_PATTERN = /^[\p{L}\p{M}\p{N} .,'’&()/-]+$/u;
 
+/** Sama dengan validasi nomor di public/api/contact.php. */
+function isPhone(phone: string): boolean {
+  const digits = phone.replace(/\D/g, "");
+  return site.locale.phoneRule === "id"
+    ? /^(0|62)8\d{7,12}$/.test(digits)
+    : /^\+?[\d ().\/-]+$/.test(phone.trim()) && digits.length >= 7 && digits.length <= 15;
+}
+
 function validate(v: Record<Field, string>): Errors {
   const e: Errors = {};
-  if (v.name.trim().length < 2) e.name = "Mohon isi nama Anda (min. 2 huruf).";
-  else if (v.name.trim().length > 80) e.name = "Nama terlalu panjang (maks. 80 karakter).";
+  if (v.name.trim().length < 2) e.name = t.nameShort;
+  else if (v.name.trim().length > 80) e.name = t.nameLong;
   else if (!NAME_PATTERN.test(v.name.trim()) || !/\p{L}/u.test(v.name))
-    e.name = "Nama hanya boleh berisi huruf, angka, dan tanda baca sederhana.";
-  const digits = v.phone.replace(/\D/g, "");
-  if (!/^(0|62)8\d{7,12}$/.test(digits)) e.phone = "Nomor WhatsApp belum valid. Contoh: 0812 3456 7890.";
-  if (v.message.trim().length < 10) e.message = "Ceritakan sedikit kebutuhan Anda (min. 10 karakter).";
-  else if (v.message.trim().length > 1500) e.message = "Pesan terlalu panjang (maks. 1.500 karakter).";
+    e.name = t.nameInvalid;
+  if (!isPhone(v.phone)) e.phone = t.phoneInvalid;
+  if (v.message.trim().length < 10) e.message = t.messageShort;
+  else if (v.message.trim().length > 1500) e.message = t.messageLong;
   return e;
 }
 
@@ -36,10 +45,30 @@ export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [serverMsg, setServerMsg] = useState("");
   const mountedAt = useRef(0);
+  const prefill = useRef("");
   const statusRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     mountedAt.current = Date.now();
+  }, []);
+
+  // Tombol ajakan yang mengarah ke formulir membawa contoh pesan (lihat ctaProps).
+  // Pesan yang sudah diketik pengunjung tidak pernah ditimpa.
+  useEffect(() => {
+    if (ctaIsWhatsApp) return;
+    const onClick = (e: MouseEvent) => {
+      const link = e.target instanceof Element ? e.target.closest<HTMLElement>("a[data-message]") : null;
+      const message = link?.dataset.message;
+      if (!message) return;
+      setStatus((s) => (s === "success" ? "idle" : s));
+      setValues((v) => {
+        if (v.message.trim() && v.message !== prefill.current) return v;
+        prefill.current = message;
+        return { ...v, message };
+      });
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
   }, []);
 
   useEffect(() => {
@@ -52,14 +81,17 @@ export function ContactForm() {
     if (touched[k]) setErrors(validate(next));
   };
   const onBlur = (k: Field) => () => {
-    setTouched((t) => ({ ...t, [k]: true }));
+    setTouched((prev) => ({ ...prev, [k]: true }));
     setErrors(validate(values));
   };
 
   const waFollowUp = () =>
     waLink(
-      `Halo ${site.brand.name}, saya *${values.name.trim()}* (WA: ${values.phone.trim()}).\n` +
-        `Saya baru saja mengirim pesan lewat website:\n\n_${values.message.trim()}_\n\nTerima kasih!`,
+      t.followUp(site.brand.name, {
+        name: values.name.trim(),
+        phone: values.phone.trim(),
+        message: values.message.trim(),
+      }),
     );
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -124,15 +156,17 @@ export function ContactForm() {
             </m.span>
             <h3 className="mt-7 text-h3">{f.successTitle}</h3>
             <p className="mt-3 max-w-[40ch] text-flour-700">{f.successText}</p>
-            <a
-              href={waFollowUp()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-cherry-800 px-6 py-4 font-semibold text-flour-50 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-cherry-700 hover:shadow-lift"
-            >
-              <WhatsAppIcon className="size-5 text-butter-300" />
-              {f.successCta}
-            </a>
+            {hasWhatsApp && (
+              <a
+                href={waFollowUp()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-cherry-800 px-6 py-4 font-semibold text-flour-50 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-cherry-700 hover:shadow-lift"
+              >
+                <WhatsAppIcon className="size-5 text-butter-300" />
+                {f.successCta}
+              </a>
+            )}
             <button
               type="button"
               onClick={() => {
@@ -143,7 +177,7 @@ export function ContactForm() {
               }}
               className="mt-4 text-sm font-medium text-flour-600 underline-offset-4 hover:text-cherry-900 hover:underline"
             >
-              Kirim pesan lain
+              {t.another}
             </button>
           </m.div>
         ) : (
@@ -196,7 +230,7 @@ export function ContactForm() {
                 inputMode="tel"
                 autoComplete="tel"
                 required
-                maxLength={20}
+                maxLength={site.locale.phoneRule === "id" ? 20 : 30}
                 placeholder={f.phonePlaceholder}
                 value={values.phone}
                 onChange={onChange("phone")}
@@ -246,7 +280,7 @@ export function ContactForm() {
 
             {/* Honeypot: tidak terlihat oleh manusia, sering diisi bot */}
             <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-              <label htmlFor="cf-company">Jangan diisi</label>
+              <label htmlFor="cf-company">{t.honeypot}</label>
               <input id="cf-company" name="company" type="text" tabIndex={-1} autoComplete="off" />
             </div>
 
@@ -266,14 +300,22 @@ export function ContactForm() {
                     <div>
                       <p className="font-semibold">{f.errorTitle}</p>
                       <p className="mt-1 text-flour-800">{serverMsg}</p>
-                      <a
-                        href={waFollowUp()}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-2 inline-flex items-center gap-1.5 font-semibold text-cherry-800 underline underline-offset-4"
-                      >
-                        <WhatsAppIcon className="size-4" /> Kirim lewat WhatsApp
-                      </a>
+                      {hasWhatsApp ? (
+                        <a
+                          href={waFollowUp()}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-2 inline-flex items-center gap-1.5 font-semibold text-cherry-800 underline underline-offset-4"
+                        >
+                          <WhatsAppIcon className="size-4" /> {t.sendViaWhatsApp}
+                        </a>
+                      ) : (
+                        site.contact.phone && (
+                          <a href={telLink} className="mt-2 inline-flex items-center gap-1.5 font-semibold text-cherry-800 underline underline-offset-4">
+                            <Phone className="size-4" aria-hidden="true" /> {t.call} {site.contact.phoneDisplay}
+                          </a>
+                        )
+                      )}
                     </div>
                   </div>
                 </m.div>

@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { site } from "@/content/site";
+import { ctaIsWhatsApp } from "@/lib/contact";
 
 // Dibuat sekali saat `npm run build` → out/opengraph-image.png
 export const dynamic = "force-static";
@@ -19,6 +20,8 @@ export default async function Image() {
     font("caveat", "caveat-latin-700-normal.woff"),
   ]);
   const h = site.hero;
+  // Headline Inggris sedikit lebih panjang
+  const headlineSize = site.locale.lang === "id" ? 70 : 62;
   const stripes = Array.from({ length: 10 });
 
   return new ImageResponse(
@@ -33,17 +36,17 @@ export default async function Image() {
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span style={{ fontSize: 20, color: "#9b1b30", letterSpacing: 3, textTransform: "uppercase" }}>{h.eyebrow}</span>
-            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", fontFamily: "Young", fontSize: 70, lineHeight: 1.05, color: "#2a070f", letterSpacing: -2, marginTop: 20 }}>
+            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", fontFamily: "Young", fontSize: headlineSize, lineHeight: 1.05, color: "#2a070f", letterSpacing: -2, marginTop: 20 }}>
               <span style={{ marginRight: 18 }}>{h.headlineLead}</span>
-              <span style={{ fontFamily: "Caveat", fontSize: 86, color: "#9b1b30", background: "#f8d877", padding: "0 10px", borderRadius: 20, marginRight: 18, letterSpacing: 0 }}>
+              <span style={{ fontFamily: "Caveat", fontSize: headlineSize + 16, color: "#9b1b30", background: "#f8d877", padding: "0 10px", borderRadius: 20, marginRight: 18, letterSpacing: 0 }}>
                 {h.headlineAccent}
               </span>
               <span>{h.headlineTail}</span>
             </div>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 22, color: "#4b4237" }}>
-            <span style={{ background: "#9b1b30", color: "#fffbf3", padding: "10px 22px", borderRadius: 999 }}>WhatsApp {site.contact.whatsappDisplay}</span>
-            <span>Rating {h.trustBadge.rating} di Google</span>
+            <span style={{ background: "#9b1b30", color: "#fffbf3", padding: "10px 22px", borderRadius: 999 }}>{ctaIsWhatsApp ? `WhatsApp ${site.contact.whatsappDisplay}` : site.contact.phoneDisplay}</span>
+            <span>{site.ui.ogRating(h.trustBadge.rating)}</span>
           </div>
         </div>
         <div style={{ display: "flex", flex: 1, padding: "40px 48px 40px 0" }}>

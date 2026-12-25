@@ -25,7 +25,7 @@ export function FloatingWhatsApp() {
           href={waLink(site.floatingWhatsApp.message)}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`${site.floatingWhatsApp.label} dengan ${site.brand.name}`}
+          aria-label={`${site.floatingWhatsApp.label} ${site.ui.whatsappWith} ${site.brand.name}`}
           initial={{ opacity: 0, y: 24, scale: 0.85 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 24, scale: 0.85 }}

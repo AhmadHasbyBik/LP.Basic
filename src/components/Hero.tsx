@@ -1,16 +1,16 @@
 import { ArrowDownRight } from "lucide-react";
 import { site } from "@/content/site";
-import { waLink } from "@/lib/whatsapp";
+import { ctaProps } from "@/lib/contact";
 import { HeroArt } from "./HeroArt";
 import { TrustRow } from "./TrustRow";
-import { WhatsAppIcon } from "./icons";
+import { CtaIcon } from "./icons";
 
 type CSSVars = React.CSSProperties & Record<`--${string}`, string | number>;
 
 export function Hero() {
   const h = site.hero;
   return (
-    <section id="beranda" aria-labelledby="hero-title" className="relative overflow-hidden pt-28 pb-20 md:pt-36 md:pb-28 lg:pt-40">
+    <section id={site.ui.ids.hero} aria-labelledby="hero-title" className="relative overflow-hidden pt-28 pb-20 md:pt-36 md:pb-28 lg:pt-40">
       {/* cahaya mentega hangat di belakang */}
       <div
         aria-hidden="true"
@@ -48,16 +48,14 @@ export function Hero() {
 
           <div className="anim-rise mt-9 flex flex-col gap-3 sm:flex-row sm:items-center" style={{ "--i": 3 } as CSSVars}>
             <a
-              href={waLink(h.primaryCtaMessage)}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...ctaProps(h.primaryCtaMessage)}
               className="group inline-flex items-center justify-center gap-3 rounded-full bg-cherry-700 py-4 pr-7 pl-6 text-base font-bold text-flour-50 shadow-soft transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-cherry-800 hover:shadow-lift focus-visible:-translate-y-0.5 active:translate-y-0 active:shadow-soft"
             >
-              <WhatsAppIcon className="size-5 text-butter-400 transition-transform duration-300 group-hover:scale-110" />
+              <CtaIcon className="size-5 text-butter-400 transition-transform duration-300 group-hover:scale-110" />
               {h.primaryCta}
             </a>
             <a
-              href="#etalase"
+              href={`#${site.ui.ids.services}`}
               className="group inline-flex items-center justify-center gap-2 rounded-full border-2 border-cherry-900/15 px-6 py-[0.875rem] text-base font-bold text-cherry-900 transition-all duration-300 ease-out hover:border-cherry-900/30 hover:bg-butter-100 active:bg-butter-200"
             >
               {h.secondaryCta}

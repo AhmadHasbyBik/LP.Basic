@@ -4,8 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:en": "node scripts/with-lang.mjs en dev",
     "prebuild": "node scripts/optimize-images.mjs && node scripts/brand-assets.mjs",
     "build": "next build",
+    "postbuild": "node scripts/select-lang.mjs",
+    "build:en": "node scripts/with-lang.mjs en build",
     "images": "node scripts/optimize-images.mjs",
     "brand": "node scripts/brand-assets.mjs",
     "preview": "php -S localhost:8080 -t out",

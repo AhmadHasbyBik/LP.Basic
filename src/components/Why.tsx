@@ -7,7 +7,7 @@ import { OvenSchedule } from "./OvenSchedule";
 export function Why() {
   const w = site.why;
   return (
-    <section id="oven" aria-labelledby="oven-title" className="section-y relative overflow-hidden bg-butter-50">
+    <section id={site.ui.ids.why} aria-labelledby="why-title" className="section-y relative overflow-hidden bg-butter-50">
       <div aria-hidden="true" className="pointer-events-none absolute -top-64 -right-64 size-[44rem] rounded-full bg-butter-100" />
       <div className="container-x relative grid gap-16 lg:grid-cols-12 lg:gap-10">
         {/* Kolom kiri: judul + papan jadwal oven, menempel saat discroll */}
@@ -17,7 +17,7 @@ export function Why() {
               <Eyebrow n={2} label={w.eyebrow} />
             </Reveal>
             <Reveal delay={0.07}>
-              <h2 id="oven-title" className="mt-6 text-h2">
+              <h2 id="why-title" className="mt-6 text-h2">
                 {w.title}
               </h2>
             </Reveal>

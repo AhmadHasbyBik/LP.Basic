@@ -37,7 +37,7 @@ export function Testimonials() {
   }, []);
 
   return (
-    <section id="ulasan" aria-labelledby="ulasan-title" className="section-y relative overflow-hidden bg-cherry-50">
+    <section id={site.ui.ids.testimonials} aria-labelledby="reviews-title" className="section-y relative overflow-hidden bg-cherry-50">
       <div className="container-x">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
@@ -45,7 +45,7 @@ export function Testimonials() {
               <Eyebrow n={3} label={t.eyebrow} />
             </Reveal>
             <Reveal delay={0.07}>
-              <h2 id="ulasan-title" className="mt-6 max-w-[15ch] text-h2">
+              <h2 id="reviews-title" className="mt-6 max-w-[15ch] text-h2">
                 {t.title}
               </h2>
             </Reveal>
@@ -74,7 +74,7 @@ export function Testimonials() {
                 className="grid size-11 place-items-center rounded-full border-2 border-cherry-900/15 text-cherry-900 transition-colors hover:bg-white disabled:opacity-40"
               >
                 <ChevronLeft className="size-5" aria-hidden="true" />
-                <span className="sr-only">Ulasan sebelumnya</span>
+                <span className="sr-only">{site.ui.previousReview}</span>
               </button>
               <button
                 type="button"
@@ -83,7 +83,7 @@ export function Testimonials() {
                 className="grid size-11 place-items-center rounded-full bg-cherry-700 text-flour-50 transition-colors hover:bg-cherry-800 disabled:opacity-40"
               >
                 <ChevronRight className="size-5" aria-hidden="true" />
-                <span className="sr-only">Ulasan berikutnya</span>
+                <span className="sr-only">{site.ui.nextReview}</span>
               </button>
             </div>
           </Reveal>
@@ -93,7 +93,7 @@ export function Testimonials() {
           <ul
             ref={trackRef}
             tabIndex={0}
-            aria-label="Daftar ulasan. Geser ke samping untuk melihat lainnya."
+            aria-label={site.ui.reviewList}
             className="no-scrollbar -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto scroll-smooth px-5 pb-6 md:mx-0 md:grid md:scroll-px-0 md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 lg:grid-cols-12"
           >
             {t.items.map((item, i) => {
@@ -112,7 +112,7 @@ export function Testimonials() {
                       )}
                       <div className={`relative flex flex-1 flex-col ${featured ? "pt-7 md:pt-9" : "pt-6"}`}>
                         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-                          <span className={`flex ${featured ? "text-cherry-700" : "text-butter-500"}`} role="img" aria-label={`Rating ${item.rating} dari 5`}>
+                          <span className={`flex ${featured ? "text-cherry-700" : "text-butter-500"}`} role="img" aria-label={site.ui.ratingLabel(item.rating)}>
                             {Array.from({ length: 5 }).map((_, k) => (
                               <Star key={k} className={`size-4 ${k < item.rating ? "fill-current" : "opacity-30"}`} strokeWidth={0} aria-hidden="true" />
                             ))}
@@ -141,7 +141,7 @@ export function Testimonials() {
                               featured ? "bg-cherry-700 text-butter-300" : "bg-butter-300 text-cherry-950"
                             }`}
                           >
-                            {item.name.replace(/^(Ibu|Bapak|Bpk\.?|Pak)\s+/i, "").charAt(0)}
+                            {item.name.replace(t.honorific, "").charAt(0)}
                           </span>
                           <span className="leading-tight">
                             <span className="block font-bold text-cherry-950">{item.name}</span>

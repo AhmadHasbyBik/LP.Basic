@@ -1,7 +1,8 @@
 import { ArrowUpRight, Check, Gift, MapPin } from "lucide-react";
 import { site } from "@/content/site";
-import { waLink } from "@/lib/whatsapp";
-import { WhatsAppIcon, iconMap } from "./icons";
+import { ctaProps } from "@/lib/contact";
+import { priceAmount } from "@/lib/price";
+import { AskIcon, iconMap } from "./icons";
 import { Reveal, RevealGroup, RevealItem } from "./motion";
 import { SectionHeading } from "./SectionHeading";
 
@@ -17,7 +18,7 @@ function PriceSticker({ price, unit, className }: { price: string; unit: string;
   return (
     <p className={`grid size-[5.25rem] rotate-[8deg] place-items-center rounded-full text-center leading-none shadow-card ${className}`}>
       <span>
-        <span className="block font-display text-[1.0625rem] tracking-[-0.02em]">{price.replace(/^Rp/, "")}</span>
+        <span className="block font-display text-[1.0625rem] tracking-[-0.02em]">{site.services.stickerSymbol ? price : priceAmount(price)}</span>
         <span className="mt-1 block font-script text-base font-bold opacity-90">{unit}</span>
       </span>
     </p>
@@ -29,9 +30,9 @@ export function Services() {
   const items = [...s.items].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
 
   return (
-    <section id="etalase" aria-labelledby="etalase-title" className="section-y bg-flour-50">
+    <section id={site.ui.ids.services} aria-labelledby="services-title" className="section-y bg-flour-50">
       <div className="container-x">
-        <SectionHeading id="etalase-title" n={1} eyebrow={s.eyebrow} title={s.title} intro={s.intro} split />
+        <SectionHeading id="services-title" n={1} eyebrow={s.eyebrow} title={s.title} intro={s.intro} split />
 
         <RevealGroup as="ul" className="mt-14 grid gap-5 md:mt-20 md:grid-cols-2 lg:grid-cols-3">
           {items.map((item, i) => {
@@ -70,18 +71,16 @@ export function Services() {
                       )}
                       <div className="mt-auto flex flex-wrap items-end justify-between gap-5 pt-9">
                         <p className="font-display leading-none text-flour-50">
-                          <span className="mr-1 align-top text-lg text-cherry-200">Rp</span>
-                          <span className="text-[clamp(2.75rem,2.2rem+2.2vw,4.25rem)] tracking-[-0.04em]">{item.price.replace(/^Rp/, "")}</span>
+                          <span className="mr-1 align-top text-lg text-cherry-200">{site.locale.currencySymbol}</span>
+                          <span className="text-[clamp(2.75rem,2.2rem+2.2vw,4.25rem)] tracking-[-0.04em]">{priceAmount(item.price)}</span>
                           <span className="ml-1 font-script text-2xl font-bold text-butter-300">{item.unit}</span>
                         </p>
                         <a
-                          href={waLink(s.askMessage(item.name))}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${s.askLabel}: ${item.name} (WhatsApp)`}
+                          {...ctaProps(s.askMessage(item.name))}
+                          aria-label={`${s.askLabel}: ${item.name}${site.ui.askVia}`}
                           className="inline-flex items-center gap-2.5 rounded-full bg-butter-400 py-3 pr-5 pl-4 font-bold text-cherry-950 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-butter-300 active:translate-y-0"
                         >
-                          <WhatsAppIcon className="size-5" />
+                          <AskIcon className="size-5" />
                           {s.askLabel}
                         </a>
                       </div>
@@ -105,10 +104,8 @@ export function Services() {
                     <h3 className="max-w-[calc(100%-5rem)] text-h3">{item.name}</h3>
                     <p className="mt-3 text-[0.975rem] leading-relaxed text-flour-700">{item.description}</p>
                     <a
-                      href={waLink(s.askMessage(item.name))}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${s.askLabel}: ${item.name} (WhatsApp)`}
+                      {...ctaProps(s.askMessage(item.name))}
+                      aria-label={`${s.askLabel}: ${item.name}${site.ui.askVia}`}
                       className="group/btn mt-6 inline-flex items-center gap-1.5 self-start rounded-full py-2 pr-2 pl-4 text-sm font-bold text-cherry-700 ring-2 ring-cherry-700/15 transition-all duration-300 hover:bg-cherry-700 hover:text-flour-50 hover:ring-cherry-700"
                     >
                       {s.askLabel}
@@ -137,12 +134,10 @@ export function Services() {
               </div>
             </div>
             <a
-              href={waLink(s.banner.message)}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...ctaProps(s.banner.message)}
               className="relative inline-flex shrink-0 items-center justify-center gap-2.5 self-start rounded-full bg-cherry-700 px-6 py-3.5 font-bold text-flour-50 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-cherry-800 hover:shadow-lift md:self-auto"
             >
-              <WhatsAppIcon className="size-5 text-butter-400" />
+              <AskIcon className="size-5 text-butter-400" />
               {s.banner.cta}
             </a>
           </div>

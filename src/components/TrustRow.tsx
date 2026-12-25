@@ -14,7 +14,7 @@ export function TrustRow() {
               <Star key={i} className="size-4 fill-current" strokeWidth={0} />
             ))}
           </span>
-          <span className="sr-only">dari 5, </span>
+          <span className="sr-only">{site.ui.outOfFive} </span>
           <span className="mt-1 block text-flour-600">{t.label}</span>
         </span>
       </div>

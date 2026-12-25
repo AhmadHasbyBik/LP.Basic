@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import { site } from "@/content/site";
 
 const fmt = (n: number, decimals = 0) =>
-  n.toLocaleString("id-ID", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  n.toLocaleString(site.locale.number, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 
 function Counter({ value, decimals = 0 }: { value: number; decimals?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -49,7 +49,7 @@ function Counter({ value, decimals = 0 }: { value: number; decimals?: number }) 
 export function Stats() {
   return (
     <section
-      aria-label="Angka kepercayaan"
+      aria-label={site.ui.statsLabel}
       className="on-dark scalloped relative z-10 bg-cherry-800 text-flour-50 [--c:var(--color-cherry-800)]"
     >
       <div aria-hidden="true" className="gingham pointer-events-none absolute inset-0 text-cherry-700 opacity-60 [--check:2.5rem]" />
@@ -64,7 +64,7 @@ export function Stats() {
             >
               <dt className="order-2 max-w-[19ch] text-sm leading-snug text-cherry-100 md:text-base">{s.label}</dt>
               <dd className="order-1 flex items-baseline font-display text-[clamp(2.75rem,2rem+3vw,4.5rem)] leading-none tracking-[-0.03em]">
-                <Counter value={s.value} decimals={"decimals" in s ? s.decimals : 0} />
+                <Counter value={s.value} decimals={s.decimals} />
                 <span className="ml-1.5 font-script text-[0.55em] font-bold tracking-normal text-butter-300">{s.suffix.trim()}</span>
               </dd>
             </div>

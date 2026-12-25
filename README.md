@@ -13,7 +13,7 @@ Landing page satu halaman berbasis **Next.js 16 (App Router, TypeScript, Tailwin
 1. [Arah desain](#1-arah-desain)
 2. [Prasyarat](#2-prasyarat)
 3. [Menjalankan di komputer](#3-menjalankan-di-komputer)
-4. [Mengubah konten (`site.ts`)](#4-mengubah-konten-sitets)
+4. [Mengubah konten dan bahasa](#4-mengubah-konten-dan-bahasa)
 5. [Logo, foto, dan warna](#5-logo-foto-dan-warna)
 6. [Mengisi konfigurasi email (SMTP)](#6-mengisi-konfigurasi-email-smtp)
 7. [Build](#7-build)
@@ -58,11 +58,28 @@ Buka <http://localhost:3000>. Perubahan di kode langsung tampil.
 
 ---
 
-## 4. Mengubah konten (`site.ts`)
+## 4. Mengubah konten dan bahasa
 
-**Semua teks halaman ada di satu file: [`src/content/site.ts`](src/content/site.ts).** Anda tidak perlu menyentuh komponen untuk mengganti isi.
+### Memilih bahasa situs
 
-| Bagian di `site.ts` | Isi |
+Satu situs memakai satu bahasa, dipilih saat build. Bawaannya bahasa Indonesia.
+
+| Bahasa | File teks | Coba di komputer | Build |
+|---|---|---|---|
+| Indonesia (bawaan) | `src/content/site.id.ts` | `npm run dev` | `npm run build` |
+| Inggris (contoh: "Early Crumb", dolar AS) | `src/content/site.en.ts` | `npm run dev:en` | `npm run build:en` |
+
+- Folder `out/` hanya berisi bahasa yang terakhir di-build, termasuk balasan formulir, email masuk, 404, dan `api/config.sample.php`. Langkah upload-nya sama.
+- Format harga, mata uang, zona waktu, dan aturan nomor telepon ada di blok `locale` di tiap file.
+- **WhatsApp opsional di edisi Inggris.** Selama `contact.whatsapp` kosong, semua tombol WhatsApp hilang dan nomor telepon yang tampil. Tombol utama selalu mengarah ke formulir (`contact.primaryAction: "form"`).
+- Teks balasan formulir & email: `public/api/lang/id.php` dan `public/api/lang/en.php`.
+- Di file Inggris, baris yang wajib diganti ditandai `// REPLACE`.
+
+### Mengubah teks
+
+**Semua teks halaman ada di satu file per bahasa: [`src/content/site.id.ts`](src/content/site.id.ts) (Indonesia) atau [`src/content/site.en.ts`](src/content/site.en.ts) (Inggris).** Anda tidak perlu menyentuh komponen untuk mengganti isi.
+
+| Bagian | Isi |
 |---|---|
 | `brand` | Nama usaha, kategori, tagline, ringkasan, kota, tahun berdiri, tipe usaha untuk Google (`schemaType`) |
 | `seo` | **Domain final (`url`)**, judul & deskripsi Google, kata kunci |
@@ -83,10 +100,11 @@ Ikon produk dan keunggulan bisa dipilih dari: `bread`, `croissant`, `wheat`, `ca
 Cari semua yang wajib diganti:
 
 ```bash
-grep -rn "GANTI" src public/api/config.sample.php
+grep -rn "GANTI" src public/api/config.sample.php              # Indonesia
+grep -rnw "REPLACE" src public/api/lang/config.sample.en.php   # Inggris
 ```
 
-Setelah mengubah konten: jalankan `npm run build`, lalu upload ulang (bagian 9).
+Setelah mengubah konten: jalankan `npm run build` (atau `npm run build:en`), lalu upload ulang (bagian 9).
 
 ---
 
@@ -101,7 +119,7 @@ npm run brand     # membuat apple-icon.png, icon-512.png, favicon.ico dari icon.
 Logo di navbar/footer ada di [`src/components/Logo.tsx`](src/components/Logo.tsx).
 
 **Foto.** Taruh foto asli di folder `assets/` (JPG/PNG/WebP, sebaiknya ≥ 1600 px). Saat build, `scripts/optimize-images.mjs` (sharp) otomatis membuat versi **WebP 480/800/1200/1600/2000 px** + 1 fallback JPG di `public/images/` (nama file berisi hash, aman di-cache lama), lalu ditampilkan dengan `<picture>` + `srcset`.
-Contoh untuk hero: simpan `assets/hero.jpg`, lalu di `site.ts` isi `hero.photo: "hero"`. Panel hero akan memakai foto dengan treatment warna hangat. Selama `photo` kosong, situs memakai komposisi ilustrasi bawaan.
+Contoh untuk hero: simpan `assets/hero.jpg`, lalu di file teks (`site.id.ts` / `site.en.ts`) isi `hero.photo: "hero"`. Panel hero akan memakai foto dengan treatment warna hangat. Selama `photo` kosong, situs memakai komposisi ilustrasi bawaan.
 
 **Warna.** Semua warna ada di blok `@theme` di [`src/app/globals.css`](src/app/globals.css) (`cherry`, `butter`, `berry`, `flour`, plus `crust` untuk ilustrasi). Ganti nilai HEX di sana. Jaga kontras teks minimal 4.5:1 (cek di <https://webaim.org/resources/contrastchecker/>).
 
@@ -145,12 +163,12 @@ Salin `public_html/api/config.sample.php` menjadi `public_html/api/config.php` l
 
 ### c. Fitur keamanan formulir (sudah aktif)
 
-- Validasi di browser **dan** di server (nama, nomor WA Indonesia, pesan 10–1.500 karakter)
+- Validasi di browser **dan** di server (nama, nomor telepon, pesan 10–1.500 karakter)
 - **Honeypot** (kolom tersembunyi) + waktu isi minimum 3 detik → bot "dianggap sukses" tanpa email terkirim
 - **Batas kirim per IP**: maks. 5 pesan/jam, jeda 20 detik (berbasis file di `api/storage/`)
 - Cek asal permintaan (*origin*), respons selalu **JSON**
-- Email berisi tombol **"Balas via WhatsApp"** ke nomor pengirim
-- Setelah sukses, pengunjung melihat tombol **"Lanjut chat WhatsApp"** berisi pesan yang sudah terformat
+- Email berisi tombol **"Balas via WhatsApp"** ke nomor pengirim (edisi Inggris: tombol telepon)
+- Setelah sukses, pengunjung melihat tombol **"Lanjut chat WhatsApp"** berisi pesan yang sudah terformat (jika nomor WhatsApp diisi)
 
 Opsi tambahan di config: `allowed_origins`, `rate_limit`, `subject_prefix`, dan `driver => 'log'` (uji coba: pesan hanya disimpan ke `api/storage/mail.log`, tidak dikirim).
 
@@ -212,7 +230,7 @@ Ganti `driver` ke `smtp` + isi data SMTP jika ingin mencoba kirim email sungguha
 
 ## 10. Checklist sebelum live
 
-- [ ] Semua `// GANTI` di `src/content/site.ts` sudah diisi data asli (nama, WA, alamat, harga, testimoni asli, dll.)
+- [ ] Semua `// GANTI` di `src/content/site.id.ts` (atau `// REPLACE` di `site.en.ts`) sudah diisi data asli (nama, WA, alamat, harga, testimoni asli, dll.)
 - [ ] `seo.url` = domain final (penting untuk Open Graph, sitemap, dan JSON-LD)
 - [ ] Logo klien di `src/app/icon.svg` dan `Logo.tsx`, lalu `npm run brand`
 - [ ] `contact-config.php` sudah dibuat di hosting dan formulir sudah dites
@@ -233,6 +251,7 @@ Ganti `driver` ke `smtp` + isi data SMTP jika ingin mencoba kirim email sungguha
 │   ├── api/
 │   │   ├── contact.php        # endpoint formulir (validasi, honeypot, rate limit, JSON)
 │   │   ├── config.sample.php  # contoh konfigurasi SMTP
+│   │   ├── lang/              # teks balasan formulir & email per bahasa
 │   │   ├── .htaccess          # hanya contact.php yang bisa diakses
 │   │   ├── lib/PHPMailer/     # PHPMailer 7.5 (tanpa Composer)
 │   │   └── storage/           # data rate-limit (diblokir dari browser)
@@ -240,12 +259,15 @@ Ganti `driver` ke `smtp` + isi data SMTP jika ingin mencoba kirim email sungguha
 │   ├── favicon.ico, icon-512.png
 ├── scripts/
 │   ├── optimize-images.mjs    # sharp → WebP multi-ukuran + manifest
-│   └── brand-assets.mjs       # ikon dari src/app/icon.svg
+│   ├── brand-assets.mjs       # ikon dari src/app/icon.svg
+│   └── select-lang.mjs, with-lang.mjs  # pilihan bahasa saat build
 ├── src/
 │   ├── app/                   # layout (font, SEO, JSON-LD), page, 404, OG image, robots, sitemap
 │   ├── components/            # setiap section & elemen UI
-│   ├── content/site.ts        # ← SEMUA TEKS HALAMAN
-│   └── lib/whatsapp.ts        # pembuat link wa.me
+│   ├── content/site.id.ts     # ← SEMUA TEKS HALAMAN (Indonesia)
+│   ├── content/site.en.ts     # ← SEMUA TEKS HALAMAN (Inggris)
+│   ├── content/site.ts        # memilih bahasa saat build
+│   └── lib/                   # tautan WhatsApp/formulir, format harga
 ├── contact-config.php         # (lokal saja, di-.gitignore) konfigurasi uji
 └── out/                       # HASIL BUILD → isi folder ini yang di-upload
 ```
