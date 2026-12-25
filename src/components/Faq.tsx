@@ -31,9 +31,9 @@ export function Faq() {
               href={waLink(site.floatingWhatsApp.message)}
               target="_blank"
               rel="noopener noreferrer"
-              className="group mt-7 inline-flex items-center gap-2.5 rounded-full border border-pine-800/20 py-3 pr-5 pl-4 font-semibold text-pine-900 transition-all duration-300 hover:border-pine-800/40 hover:bg-linen-100"
+              className="group mt-7 inline-flex items-center gap-2.5 rounded-full border border-lagoon-800/20 py-3 pr-5 pl-4 font-semibold text-lagoon-900 transition-all duration-300 hover:border-lagoon-800/40 hover:bg-linen-100"
             >
-              <WhatsAppIcon className="size-5 text-pine-600" />
+              <WhatsAppIcon className="size-5 text-lagoon-600" />
               Tanya langsung
             </a>
           </Reveal>
@@ -45,7 +45,7 @@ export function Faq() {
             const btnId = `${uid}-q${i}`;
             const panelId = `${uid}-a${i}`;
             return (
-              <RevealItem key={item.q} className="border-b border-pine-800/12 first:border-t">
+              <RevealItem key={item.q} className="border-b border-lagoon-800/12 first:border-t">
                 <h3 className="font-sans text-inherit">
                   <button
                     id={btnId}
@@ -59,13 +59,13 @@ export function Faq() {
                       <span className="font-display text-sm text-linen-500 tabular-nums" aria-hidden="true">
                         0{i + 1}
                       </span>
-                      <span className="font-display text-[clamp(1.1875rem,1.05rem+0.5vw,1.5rem)] leading-snug font-medium tracking-[-0.015em] text-pine-900 transition-colors group-hover:text-pine-600">
+                      <span className="font-display text-[clamp(1.1875rem,1.05rem+0.5vw,1.5rem)] leading-snug font-medium tracking-[-0.015em] text-lagoon-900 transition-colors group-hover:text-lagoon-600">
                         {item.q}
                       </span>
                     </span>
                     <span
                       className={`grid size-10 shrink-0 place-items-center rounded-full transition-all duration-300 ease-out ${
-                        isOpen ? "rotate-45 bg-pine-800 text-linen-50" : "bg-linen-100 text-pine-900 group-hover:bg-linen-200"
+                        isOpen ? "rotate-45 bg-lagoon-800 text-linen-50" : "bg-linen-100 text-lagoon-900 group-hover:bg-linen-200"
                       }`}
                     >
                       <Plus className="size-5" aria-hidden="true" />

@@ -14,17 +14,17 @@ export function Hero() {
       {/* cahaya hangat lembut di belakang */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-72 -left-72 size-[60rem] bg-[radial-gradient(closest-side,rgb(249_225_180/0.6),transparent)]"
+        className="pointer-events-none absolute -top-72 -left-72 size-[60rem] bg-[radial-gradient(closest-side,rgb(185_236_227/0.6),transparent)]"
       />
       <div className="container-x relative grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
           <p
-            className="anim-rise inline-flex items-center gap-2.5 rounded-full border border-pine-800/12 bg-linen-50/80 py-1.5 pr-4 pl-2 text-sm font-medium text-pine-800"
+            className="anim-rise inline-flex items-center gap-2.5 rounded-full border border-lagoon-800/12 bg-linen-50/80 py-1.5 pr-4 pl-2 text-sm font-medium text-lagoon-800"
             style={{ "--i": 0 } as CSSVars}
           >
             <span className="relative grid size-5 place-items-center">
-              <span className="absolute size-5 animate-ping rounded-full bg-pine-400/40 motion-reduce:hidden" />
-              <span className="size-2 rounded-full bg-pine-600" />
+              <span className="absolute size-5 animate-ping rounded-full bg-lagoon-400/40 motion-reduce:hidden" />
+              <span className="size-2 rounded-full bg-lagoon-600" />
             </span>
             {h.eyebrow}
           </p>
@@ -36,7 +36,7 @@ export function Hero() {
           >
             {h.headlineLead}{" "}
             <em
-              className="relative inline-block font-display-italic font-normal whitespace-nowrap text-pine-600 italic"
+              className="relative inline-block font-display-italic font-normal whitespace-nowrap text-lagoon-600 italic"
               style={{ fontVariationSettings: '"SOFT" 100, "opsz" 144' }}
             >
               {h.headlineAccent}
@@ -44,7 +44,7 @@ export function Hero() {
                 aria-hidden="true"
                 viewBox="0 0 300 16"
                 preserveAspectRatio="none"
-                className="absolute -bottom-[0.06em] left-0 h-[0.16em] w-[92%] text-marigold-500"
+                className="absolute -bottom-[0.06em] left-0 h-[0.16em] w-[92%] text-aqua-500"
               >
                 <path d="M2 11 C 60 3, 120 3, 180 8 S 270 13, 298 5" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
               </svg>
@@ -61,14 +61,14 @@ export function Hero() {
               href={waLink(h.primaryCtaMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-pine-800 py-4 pr-6 pl-5 text-[0.9375rem] font-semibold sm:gap-3 sm:pr-7 sm:pl-6 sm:text-base text-linen-50 shadow-soft transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-pine-700 hover:shadow-lift focus-visible:-translate-y-0.5 active:translate-y-0 active:shadow-soft"
+              className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-lagoon-800 py-4 pr-6 pl-5 text-[0.9375rem] font-semibold sm:gap-3 sm:pr-7 sm:pl-6 sm:text-base text-linen-50 shadow-soft transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-lagoon-700 hover:shadow-lift focus-visible:-translate-y-0.5 active:translate-y-0 active:shadow-soft"
             >
-              <WhatsAppIcon className="size-5 text-marigold-400 transition-transform duration-300 group-hover:scale-110" />
+              <WhatsAppIcon className="size-5 text-aqua-400 transition-transform duration-300 group-hover:scale-110" />
               {h.primaryCta}
             </a>
             <a
               href="#layanan"
-              className="group inline-flex items-center justify-center gap-2 rounded-full border border-pine-800/20 px-6 py-4 text-base font-semibold text-pine-900 transition-all duration-300 ease-out hover:border-pine-800/40 hover:bg-linen-100 active:bg-linen-200"
+              className="group inline-flex items-center justify-center gap-2 rounded-full border border-lagoon-800/20 px-6 py-4 text-base font-semibold text-lagoon-900 transition-all duration-300 ease-out hover:border-lagoon-800/40 hover:bg-linen-100 active:bg-linen-200"
             >
               {h.secondaryCta}
               <ArrowDownRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" aria-hidden="true" />

@@ -48,7 +48,7 @@ function Counter({ value, decimals = 0 }: { value: number; decimals?: number }) 
 
 export function Stats() {
   return (
-    <section aria-label="Angka kepercayaan" className="on-dark perforated relative bg-pine-800 text-linen-50">
+    <section aria-label="Angka kepercayaan" className="on-dark perforated relative bg-lagoon-800 text-linen-50">
       <div aria-hidden="true" className="crease-dark absolute inset-0 overflow-hidden" />
       <div className="container-x relative">
         <dl className="grid grid-cols-2 lg:grid-cols-4">
@@ -59,10 +59,10 @@ export function Stats() {
                 i > 0 ? "lg:border-l lg:border-linen-50/12 lg:pl-10" : "lg:pl-0"
               } ${i % 2 === 1 ? "border-l border-linen-50/12" : ""} ${i < 2 ? "border-b border-linen-50/12 lg:border-b-0" : ""}`}
             >
-              <dt className="order-2 max-w-[18ch] text-sm leading-snug text-pine-200 md:text-base">{s.label}</dt>
+              <dt className="order-2 max-w-[18ch] text-sm leading-snug text-lagoon-200 md:text-base">{s.label}</dt>
               <dd className="order-1 flex items-baseline font-display text-[clamp(2.75rem,2rem+3vw,4.75rem)] leading-none font-medium tracking-[-0.04em]">
                 <Counter value={s.value} decimals={"decimals" in s ? s.decimals : 0} />
-                <span className="ml-1 text-[0.45em] tracking-normal text-marigold-400">{s.suffix.trim()}</span>
+                <span className="ml-1 text-[0.45em] tracking-normal text-aqua-400">{s.suffix.trim()}</span>
               </dd>
             </div>
           ))}

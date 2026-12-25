@@ -36,7 +36,7 @@ export function Testimonials() {
   }, []);
 
   return (
-    <section id="testimoni" aria-labelledby="testimoni-title" className="section-y relative overflow-hidden bg-marigold-50">
+    <section id="testimoni" aria-labelledby="testimoni-title" className="section-y relative overflow-hidden bg-aqua-50">
       <div className="container-x">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
@@ -52,11 +52,11 @@ export function Testimonials() {
 
           <Reveal delay={0.14} className="flex items-end justify-between gap-6 lg:col-span-5 lg:justify-end">
             <div className="flex items-center gap-4">
-              <span className="font-display text-[4.5rem] leading-none font-medium tracking-[-0.05em] text-pine-900">
+              <span className="font-display text-[4.5rem] leading-none font-medium tracking-[-0.05em] text-lagoon-900">
                 {site.hero.trustBadge.rating}
               </span>
               <div>
-                <span className="flex text-marigold-600" aria-hidden="true">
+                <span className="flex text-aqua-600" aria-hidden="true">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star key={i} className="size-4 fill-current" strokeWidth={0} />
                   ))}
@@ -70,7 +70,7 @@ export function Testimonials() {
                 type="button"
                 onClick={() => go(-1)}
                 disabled={index === 0}
-                className="grid size-11 place-items-center rounded-full border border-pine-800/20 text-pine-900 transition-colors hover:bg-linen-50 disabled:opacity-40"
+                className="grid size-11 place-items-center rounded-full border border-lagoon-800/20 text-lagoon-900 transition-colors hover:bg-linen-50 disabled:opacity-40"
               >
                 <ChevronLeft className="size-5" aria-hidden="true" />
                 <span className="sr-only">Testimoni sebelumnya</span>
@@ -79,7 +79,7 @@ export function Testimonials() {
                 type="button"
                 onClick={() => go(1)}
                 disabled={index >= t.items.length - 1}
-                className="grid size-11 place-items-center rounded-full bg-pine-800 text-linen-50 transition-colors hover:bg-pine-700 disabled:opacity-40"
+                className="grid size-11 place-items-center rounded-full bg-lagoon-800 text-linen-50 transition-colors hover:bg-lagoon-700 disabled:opacity-40"
               >
                 <ChevronRight className="size-5" aria-hidden="true" />
                 <span className="sr-only">Testimoni berikutnya</span>
@@ -105,26 +105,26 @@ export function Testimonials() {
                 >
                   <figure
                     className={`flex h-full flex-col rounded-[var(--radius-card)] p-7 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lift md:p-8 ${
-                      featured ? "on-dark relative overflow-hidden bg-pine-800 text-linen-50" : "dog-ear bg-linen-50 ring-1 ring-pine-800/8 ring-inset"
+                      featured ? "on-dark relative overflow-hidden bg-lagoon-800 text-linen-50" : "dog-ear bg-linen-50 ring-1 ring-lagoon-800/8 ring-inset"
                     }`}
                   >
                     {featured && (
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute right-6 -bottom-24 font-display text-[14rem] leading-none text-pine-700 select-none"
+                        className="pointer-events-none absolute right-6 -bottom-24 font-display text-[14rem] leading-none text-lagoon-700 select-none"
                       >
                         ”
                       </span>
                     )}
                     <div className={`relative flex flex-wrap items-center justify-between gap-x-3 gap-y-2 ${featured ? "" : "pr-6"}`}>
-                      <span className="flex text-marigold-500" role="img" aria-label={`Rating ${item.rating} dari 5`}>
+                      <span className="flex text-aqua-500" role="img" aria-label={`Rating ${item.rating} dari 5`}>
                         {Array.from({ length: 5 }).map((_, k) => (
                           <Star key={k} className={`size-4 ${k < item.rating ? "fill-current" : "opacity-30"}`} strokeWidth={0} aria-hidden="true" />
                         ))}
                       </span>
                       <span
                         className={`rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap ${
-                          featured ? "bg-pine-700 text-pine-100" : "bg-linen-100 text-linen-700"
+                          featured ? "bg-lagoon-700 text-lagoon-100" : "bg-linen-100 text-linen-700"
                         }`}
                       >
                         {item.service}
@@ -146,14 +146,14 @@ export function Testimonials() {
                       <span
                         aria-hidden="true"
                         className={`grid size-11 place-items-center rounded-full font-display text-base font-semibold ${
-                          featured ? "bg-marigold-500 text-pine-900" : "bg-pine-100 text-pine-800"
+                          featured ? "bg-aqua-500 text-lagoon-900" : "bg-lagoon-100 text-lagoon-800"
                         }`}
                       >
                         {item.name.replace(/^(Ibu|Bpk\.?|Pak)\s+/i, "").charAt(0)}
                       </span>
                       <span className="leading-tight">
-                        <span className={`block font-semibold ${featured ? "text-linen-50" : "text-pine-900"}`}>{item.name}</span>
-                        <span className={`text-sm ${featured ? "text-pine-200" : "text-linen-600"}`}>{item.city}</span>
+                        <span className={`block font-semibold ${featured ? "text-linen-50" : "text-lagoon-900"}`}>{item.name}</span>
+                        <span className={`text-sm ${featured ? "text-lagoon-200" : "text-linen-600"}`}>{item.city}</span>
                       </span>
                     </figcaption>
                   </figure>
@@ -167,7 +167,7 @@ export function Testimonials() {
           {t.items.map((_, i) => (
             <span
               key={i}
-              className={`h-1.5 rounded-full transition-all duration-300 ${i === index ? "w-6 bg-pine-800" : "w-1.5 bg-pine-800/25"}`}
+              className={`h-1.5 rounded-full transition-all duration-300 ${i === index ? "w-6 bg-lagoon-800" : "w-1.5 bg-lagoon-800/25"}`}
             />
           ))}
         </div>

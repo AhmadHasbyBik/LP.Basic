@@ -5,7 +5,7 @@ import { site } from "@/content/site";
 function Symbols() {
   const p = { fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   return (
-    <span className="flex items-center gap-2 text-pine-800" aria-hidden="true">
+    <span className="flex items-center gap-2 text-lagoon-800" aria-hidden="true">
       {/* cuci 30° */}
       <svg viewBox="0 0 24 24" className="size-[22px]">
         <path {...p} d="M3 8.5 5 19h14l2-10.5" />
@@ -40,14 +40,14 @@ function Symbols() {
 export function CareLabel() {
   const t = site.hero.trustBadge;
   return (
-    <div className="relative inline-flex items-center gap-4 rounded-2xl bg-linen-50 px-4 py-3 shadow-soft ring-1 ring-pine-800/10">
-      <span aria-hidden="true" className="pointer-events-none absolute inset-[5px] rounded-[0.8rem] border border-dashed border-pine-800/25" />
+    <div className="relative inline-flex items-center gap-4 rounded-2xl bg-linen-50 px-4 py-3 shadow-soft ring-1 ring-lagoon-800/10">
+      <span aria-hidden="true" className="pointer-events-none absolute inset-[5px] rounded-[0.8rem] border border-dashed border-lagoon-800/25" />
       <Symbols />
-      <span aria-hidden="true" className="h-9 w-px bg-pine-800/15" />
+      <span aria-hidden="true" className="h-9 w-px bg-lagoon-800/15" />
       <span className="text-sm leading-tight">
         <span className="flex items-center gap-1.5">
-          <Star className="size-4 fill-marigold-600 text-marigold-600" strokeWidth={0} aria-hidden="true" />
-          <span className="font-semibold text-pine-900">{t.rating}</span>
+          <Star className="size-4 fill-aqua-600 text-aqua-600" strokeWidth={0} aria-hidden="true" />
+          <span className="font-semibold text-lagoon-900">{t.rating}</span>
           <span className="sr-only">dari 5,</span>
         </span>
         <span className="text-linen-600">{t.label}</span>
