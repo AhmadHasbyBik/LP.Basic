@@ -7,13 +7,13 @@ export function Eyebrow({ n, label, tone = "dark" }: { n: number; label: string;
   return (
     <p
       className={`hang-tag inline-flex items-center gap-2.5 py-1.5 pr-4 text-[0.75rem] font-semibold tracking-[0.14em] uppercase ${
-        light ? "bg-pine-700 text-linen-50" : "bg-linen-50 text-pine-800 shadow-tag"
+        light ? "bg-lagoon-700 text-linen-50" : "bg-linen-50 text-lagoon-800 shadow-tag"
       }`}
     >
-      <span className={`font-display text-[0.8125rem] tracking-normal normal-case ${light ? "text-marigold-300" : "text-marigold-700"}`}>
+      <span className={`font-display text-[0.8125rem] tracking-normal normal-case ${light ? "text-aqua-300" : "text-aqua-700"}`}>
         № {String(n).padStart(2, "0")}
       </span>
-      <span aria-hidden="true" className={`h-3 w-px ${light ? "bg-linen-50/30" : "bg-pine-800/20"}`} />
+      <span aria-hidden="true" className={`h-3 w-px ${light ? "bg-linen-50/30" : "bg-lagoon-800/20"}`} />
       {label}
     </p>
   );

@@ -2,8 +2,8 @@
 
 /* ==========================================================================
    DESIGN TOKENS — palet terkurasi (bukan warna default Tailwind)
-   Primer  : Pine      #143A36
-   Aksen   : Marigold  #E9A23B
+   Primer  : Lagoon    #0C3947  (biru laguna: bersih & segar)
+   Aksen   : Aqua      #23AB9B  (busa sabun)
    Netral  : Linen     #FBF8F3 → #1C1A16
    GANTI warna brand cukup di blok ini.
    ========================================================================== */
@@ -15,25 +15,25 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  --color-pine-950: #0a211e;
-  --color-pine-900: #0f2d29;
-  --color-pine-800: #143a36;
-  --color-pine-700: #1d4c46;
-  --color-pine-600: #2b6a61;
-  --color-pine-400: #6fa395;
-  --color-pine-300: #9cc2b6;
-  --color-pine-200: #c3dcd3;
-  --color-pine-100: #dde9e4;
-  --color-pine-50: #eef5f2;
+  --color-lagoon-950: #051f29;
+  --color-lagoon-900: #082b38;
+  --color-lagoon-800: #0c3947;
+  --color-lagoon-700: #114b5c;
+  --color-lagoon-600: #18697d;
+  --color-lagoon-400: #5aa3b5;
+  --color-lagoon-300: #8cc3d1;
+  --color-lagoon-200: #bcdde6;
+  --color-lagoon-100: #dbedf2;
+  --color-lagoon-50: #edf6f9;
 
-  --color-marigold-700: #8f560b;
-  --color-marigold-600: #c27f1c;
-  --color-marigold-500: #e9a23b;
-  --color-marigold-400: #f0b65e;
-  --color-marigold-300: #f6cf8a;
-  --color-marigold-200: #f9e1b4;
-  --color-marigold-100: #fcefd6;
-  --color-marigold-50: #fdf6e9;
+  --color-aqua-700: #0b6b63;
+  --color-aqua-600: #12897e;
+  --color-aqua-500: #23ab9b;
+  --color-aqua-400: #52c8b8;
+  --color-aqua-300: #88ddd0;
+  --color-aqua-200: #b9ece3;
+  --color-aqua-100: #dbf6f1;
+  --color-aqua-50: #eefbf8;
 
   --color-linen-50: #fbf8f3;
   --color-linen-100: #f5efe5;
@@ -73,14 +73,14 @@
 
   /* Bayangan lembut berlapis */
   --shadow-soft:
-    0 1px 1px rgb(20 58 54 / 0.04), 0 4px 8px -2px rgb(20 58 54 / 0.06),
-    0 16px 32px -12px rgb(20 58 54 / 0.12);
+    0 1px 1px rgb(12 57 71 / 0.04), 0 4px 8px -2px rgb(12 57 71 / 0.06),
+    0 16px 32px -12px rgb(12 57 71 / 0.12);
   --shadow-lift:
-    0 1px 1px rgb(20 58 54 / 0.05), 0 8px 16px -4px rgb(20 58 54 / 0.08),
-    0 28px 48px -16px rgb(20 58 54 / 0.2);
+    0 1px 1px rgb(12 57 71 / 0.05), 0 8px 16px -4px rgb(12 57 71 / 0.08),
+    0 28px 48px -16px rgb(12 57 71 / 0.2);
   --shadow-tag:
-    0 1px 0 rgb(255 255 255 / 0.6) inset, 0 2px 4px rgb(20 58 54 / 0.08),
-    0 12px 24px -10px rgb(20 58 54 / 0.25);
+    0 1px 0 rgb(255 255 255 / 0.6) inset, 0 2px 4px rgb(12 57 71 / 0.08),
+    0 12px 24px -10px rgb(12 57 71 / 0.25);
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -106,7 +106,7 @@
   h1,
   h2,
   h3 {
-    @apply font-display text-pine-900;
+    @apply font-display text-lagoon-900;
     font-variation-settings: "SOFT" 60, "opsz" 96;
     text-wrap: balance;
   }
@@ -116,17 +116,17 @@
   }
 
   ::selection {
-    @apply bg-marigold-300 text-pine-900;
+    @apply bg-aqua-300 text-lagoon-900;
   }
 
   :focus-visible {
-    outline: 2.5px solid var(--color-marigold-600);
+    outline: 2.5px solid var(--color-aqua-600);
     outline-offset: 3px;
     border-radius: 6px;
   }
 
   .on-dark :focus-visible {
-    outline-color: var(--color-marigold-400);
+    outline-color: var(--color-aqua-400);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -160,8 +160,8 @@
 /* SIGNATURE: garis lipatan tipis (crease) */
 .crease {
   background-image:
-    linear-gradient(to right, rgb(20 58 54 / 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(20 58 54 / 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgb(12 57 71 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(12 57 71 / 0.07) 1px, transparent 1px);
   background-size: calc(100% / 6) 100%, 100% 33.333%;
   background-position: -1px 0, 0 -1px;
 }
@@ -232,7 +232,7 @@
   height: 2.25rem;
   border-bottom-left-radius: 0.625rem;
   background: linear-gradient(225deg, transparent 50%, var(--color-linen-200) 50%);
-  box-shadow: -3px 3px 6px -2px rgb(20 58 54 / 0.18);
+  box-shadow: -3px 3px 6px -2px rgb(12 57 71 / 0.18);
 }
 
 /* Kontainer & ritme 8px */

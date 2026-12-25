@@ -29,7 +29,7 @@ Landing page satu halaman berbasis **Next.js 16 (App Router, TypeScript, Tailwin
 | | |
 |---|---|
 | **Mood** | Hangat · Bersih · Tenang |
-| **Palet** | Primer *Pine* `#143A36` · Aksen *Marigold* `#E9A23B` · Netral *Linen* `#FBF8F3 → #1C1A16` |
+| **Palet** | Primer *Lagoon* `#0C3947` (biru laguna) · Aksen *Aqua* `#23AB9B` (busa sabun) · Netral *Linen* `#FBF8F3 → #1C1A16` |
 | **Font** | Fraunces (judul, serif display) + Plus Jakarta Sans (teks), di-bundle via `next/font` sehingga tidak ada request ke Google saat situs dibuka |
 | **Visual** | Tanpa foto stok: komposisi ilustratif (jendela mesin cuci, tumpukan kain terlipat), tekstur grain halus, garis lipatan tipis |
 | **Signature** | Motif **label cucian**: hang-tag berlubang untuk harga, badge, dan eyebrow bernomor; label perawatan baju; tepi perforasi seperti nota; sudut kartu terlipat; wordmark raksasa di footer |
@@ -101,7 +101,7 @@ Logo di navbar/footer ada di [`src/components/Logo.tsx`](src/components/Logo.tsx
 **Foto.** Taruh foto asli di folder `assets/` (JPG/PNG/WebP, sebaiknya ≥ 1600 px). Saat build, `scripts/optimize-images.mjs` (sharp) otomatis membuat versi **WebP 480/800/1200/1600/2000 px** + 1 fallback JPG di `public/images/` (nama file berisi hash, aman di-cache lama), lalu ditampilkan dengan `<picture>` + `srcset`.
 Contoh untuk hero: simpan `assets/hero.jpg`, lalu di `site.ts` isi `hero.photo: "hero"`. Panel lengkung hero akan memakai foto dengan treatment warna hangat. Selama `photo` kosong, situs memakai komposisi ilustrasi bawaan.
 
-**Warna.** Semua warna ada di blok `@theme` di [`src/app/globals.css`](src/app/globals.css) (`pine`, `marigold`, `linen`). Ganti nilai HEX di sana. Jaga kontras teks minimal 4.5:1 (cek di <https://webaim.org/resources/contrastchecker/>).
+**Warna.** Semua warna ada di blok `@theme` di [`src/app/globals.css`](src/app/globals.css) (`lagoon`, `aqua`, `linen`). Ganti nilai HEX di sana. Jaga kontras teks minimal 4.5:1 (cek di <https://webaim.org/resources/contrastchecker/>).
 
 ---
 

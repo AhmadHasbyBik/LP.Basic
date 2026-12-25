@@ -25,11 +25,11 @@ export function Why() {
             </Reveal>
 
             <Reveal delay={0.2} as="figure" className="relative mt-12 max-w-md">
-              <div className="relative rounded-[var(--radius-card)] bg-marigold-100 p-7 pt-9 ring-1 ring-marigold-300/60">
-                <span className="absolute -top-5 left-7 grid size-10 place-items-center rounded-full bg-pine-800 text-marigold-400 shadow-soft">
+              <div className="relative rounded-[var(--radius-card)] bg-aqua-100 p-7 pt-9 ring-1 ring-aqua-300/60">
+                <span className="absolute -top-5 left-7 grid size-10 place-items-center rounded-full bg-lagoon-800 text-aqua-400 shadow-soft">
                   <Quote className="size-4 fill-current" strokeWidth={0} aria-hidden="true" />
                 </span>
-                <blockquote className="font-display text-[1.375rem] leading-snug tracking-[-0.015em] text-pine-900" style={{ fontVariationSettings: '"SOFT" 100, "opsz" 36' }}>
+                <blockquote className="font-display text-[1.375rem] leading-snug tracking-[-0.015em] text-lagoon-900" style={{ fontVariationSettings: '"SOFT" 100, "opsz" 36' }}>
                   “{w.quote.text}”
                 </blockquote>
                 <figcaption className="mt-5 text-sm font-medium text-linen-700">— {w.quote.author}</figcaption>
@@ -44,15 +44,15 @@ export function Why() {
             const Icon = iconMap[item.icon];
             return (
               <RevealItem as="li" key={item.title} className={`relative ${i % 2 === 1 ? "sm:translate-y-24" : ""}`}>
-                <div className="group border-t border-pine-800/15 pt-6">
+                <div className="group border-t border-lagoon-800/15 pt-6">
                   <div className="flex items-start justify-between">
                     <span
                       aria-hidden="true"
-                      className="text-outline font-display text-[5.5rem] leading-[0.8] font-medium tracking-[-0.05em] text-pine-800/45 transition-colors duration-300 group-hover:text-marigold-600"
+                      className="text-outline font-display text-[5.5rem] leading-[0.8] font-medium tracking-[-0.05em] text-lagoon-800/45 transition-colors duration-300 group-hover:text-aqua-600"
                     >
                       0{i + 1}
                     </span>
-                    <span className="grid size-12 place-items-center rounded-full bg-pine-800 text-marigold-400 transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:rotate-6">
+                    <span className="grid size-12 place-items-center rounded-full bg-lagoon-800 text-aqua-400 transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:rotate-6">
                       <Icon className="size-5" strokeWidth={1.8} aria-hidden="true" />
                     </span>
                   </div>

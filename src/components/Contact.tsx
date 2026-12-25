@@ -10,9 +10,9 @@ export function Contact() {
   const c = site.contactSection;
   const k = site.contact;
   return (
-    <section id="kontak" aria-labelledby="kontak-title" className="on-dark section-y relative overflow-hidden bg-pine-800 text-linen-100">
+    <section id="kontak" aria-labelledby="kontak-title" className="on-dark section-y relative overflow-hidden bg-lagoon-800 text-linen-100">
       <div aria-hidden="true" className="crease-dark absolute inset-0" />
-      <div aria-hidden="true" className="pointer-events-none absolute -right-64 -bottom-64 size-[48rem] bg-[radial-gradient(closest-side,rgb(29_76_70/0.8),transparent)]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-64 -bottom-64 size-[48rem] bg-[radial-gradient(closest-side,rgb(17_75_92/0.8),transparent)]" />
 
       <div className="container-x relative grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-6 lg:pr-8">
@@ -29,7 +29,7 @@ export function Contact() {
             </h2>
           </Reveal>
           <Reveal delay={0.14}>
-            <p className="measure mt-6 text-lead text-pine-100">{c.intro}</p>
+            <p className="measure mt-6 text-lead text-lagoon-100">{c.intro}</p>
           </Reveal>
 
           <Reveal delay={0.2}>
@@ -37,7 +37,7 @@ export function Contact() {
               href={waLink(site.hero.primaryCtaMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="group mt-9 inline-flex items-center gap-3 rounded-full bg-marigold-500 py-4 pr-6 pl-5 font-semibold text-pine-900 shadow-soft transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-marigold-400 hover:shadow-lift active:translate-y-0"
+              className="group mt-9 inline-flex items-center gap-3 rounded-full bg-aqua-500 py-4 pr-6 pl-5 font-semibold text-lagoon-900 shadow-soft transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-aqua-400 hover:shadow-lift active:translate-y-0"
             >
               <WhatsAppIcon className="size-5" />
               {k.whatsappDisplay}
@@ -48,7 +48,7 @@ export function Contact() {
           <Reveal delay={0.26}>
             <dl className="mt-12 grid gap-8 border-t border-linen-50/12 pt-10 sm:grid-cols-2">
               <div>
-                <dt className="flex items-center gap-2 text-sm font-semibold text-marigold-300">
+                <dt className="flex items-center gap-2 text-sm font-semibold text-aqua-300">
                   <MapPin className="size-4" aria-hidden="true" /> Alamat
                 </dt>
                 <dd className="mt-2 text-linen-100">
@@ -58,19 +58,19 @@ export function Contact() {
                 </dd>
               </div>
               <div>
-                <dt className="flex items-center gap-2 text-sm font-semibold text-marigold-300">
+                <dt className="flex items-center gap-2 text-sm font-semibold text-aqua-300">
                   <Clock className="size-4" aria-hidden="true" /> Jam buka
                 </dt>
                 <dd className="mt-2 space-y-1 text-linen-100">
                   {k.hours.map((h) => (
                     <p key={h.days} className="flex justify-between gap-4 sm:block">
-                      <span>{h.days}</span> <span className="text-pine-200 tabular-nums sm:ml-1">{h.time}</span>
+                      <span>{h.days}</span> <span className="text-lagoon-200 tabular-nums sm:ml-1">{h.time}</span>
                     </p>
                   ))}
                 </dd>
               </div>
               <div>
-                <dt className="flex items-center gap-2 text-sm font-semibold text-marigold-300">
+                <dt className="flex items-center gap-2 text-sm font-semibold text-aqua-300">
                   <Mail className="size-4" aria-hidden="true" /> Email
                 </dt>
                 <dd className="mt-2">
@@ -80,7 +80,7 @@ export function Contact() {
                 </dd>
               </div>
               <div>
-                <dt className="text-sm font-semibold text-marigold-300">Media sosial</dt>
+                <dt className="text-sm font-semibold text-aqua-300">Media sosial</dt>
                 <dd className="mt-3 flex gap-2">
                   {site.social.map((s) => {
                     const Icon = socialIcon[s.icon];
@@ -91,7 +91,7 @@ export function Contact() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${s.label} ${s.handle}`}
-                        className="grid size-11 place-items-center rounded-full border border-linen-50/20 text-linen-50 transition-all duration-300 hover:-translate-y-0.5 hover:border-marigold-400 hover:bg-marigold-500 hover:text-pine-900"
+                        className="grid size-11 place-items-center rounded-full border border-linen-50/20 text-linen-50 transition-all duration-300 hover:-translate-y-0.5 hover:border-aqua-400 hover:bg-aqua-500 hover:text-lagoon-900"
                       >
                         <Icon className="size-5" />
                       </a>
@@ -105,7 +105,7 @@ export function Contact() {
 
         <Reveal delay={0.1} className="lg:col-span-6">
           <div className="relative rounded-[2rem] bg-linen-50 p-6 text-linen-800 shadow-lift sm:p-9 lg:p-11">
-            <div className="hang-tag absolute -top-5 right-6 inline-flex items-center gap-2 bg-marigold-500 py-2 pr-4 text-sm font-semibold text-pine-900 shadow-tag sm:right-9">
+            <div className="hang-tag absolute -top-5 right-6 inline-flex items-center gap-2 bg-aqua-500 py-2 pr-4 text-sm font-semibold text-lagoon-900 shadow-tag sm:right-9">
               {c.formBadge}
             </div>
             <h3 className="text-h3 font-medium">{c.formTitle}</h3>
