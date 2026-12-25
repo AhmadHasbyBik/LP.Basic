@@ -48,7 +48,7 @@ export function CareLabel() {
         <span className="flex items-center gap-1.5">
           <Star className="size-4 fill-aqua-600 text-aqua-600" strokeWidth={0} aria-hidden="true" />
           <span className="font-semibold text-lagoon-900">{t.rating}</span>
-          <span className="sr-only">dari 5,</span>
+          <span className="sr-only">{site.ui.outOfFive}</span>
         </span>
         <span className="text-linen-600">{t.label}</span>
       </span>

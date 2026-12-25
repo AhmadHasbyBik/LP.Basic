@@ -36,7 +36,7 @@ export function Testimonials() {
   }, []);
 
   return (
-    <section id="testimoni" aria-labelledby="testimoni-title" className="section-y relative overflow-hidden bg-aqua-50">
+    <section id={site.ui.ids.testimonials} aria-labelledby="reviews-title" className="section-y relative overflow-hidden bg-aqua-50">
       <div className="container-x">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
@@ -44,7 +44,7 @@ export function Testimonials() {
               <Eyebrow n={3} label={t.eyebrow} />
             </Reveal>
             <Reveal delay={0.07}>
-              <h2 id="testimoni-title" className="mt-6 max-w-[14ch] text-h2 font-medium">
+              <h2 id="reviews-title" className="mt-6 max-w-[14ch] text-h2 font-medium">
                 {t.title}
               </h2>
             </Reveal>
@@ -73,7 +73,7 @@ export function Testimonials() {
                 className="grid size-11 place-items-center rounded-full border border-lagoon-800/20 text-lagoon-900 transition-colors hover:bg-linen-50 disabled:opacity-40"
               >
                 <ChevronLeft className="size-5" aria-hidden="true" />
-                <span className="sr-only">Testimoni sebelumnya</span>
+                <span className="sr-only">{site.ui.previousReview}</span>
               </button>
               <button
                 type="button"
@@ -82,7 +82,7 @@ export function Testimonials() {
                 className="grid size-11 place-items-center rounded-full bg-lagoon-800 text-linen-50 transition-colors hover:bg-lagoon-700 disabled:opacity-40"
               >
                 <ChevronRight className="size-5" aria-hidden="true" />
-                <span className="sr-only">Testimoni berikutnya</span>
+                <span className="sr-only">{site.ui.nextReview}</span>
               </button>
             </div>
           </Reveal>
@@ -92,7 +92,7 @@ export function Testimonials() {
           <ul
             ref={trackRef}
             tabIndex={0}
-            aria-label="Daftar testimoni. Geser ke samping untuk melihat lainnya."
+            aria-label={site.ui.reviewList}
             className="no-scrollbar -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto scroll-smooth px-5 pb-4 md:scroll-px-0 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-12"
           >
             {t.items.map((item, i) => {
@@ -117,7 +117,7 @@ export function Testimonials() {
                       </span>
                     )}
                     <div className={`relative flex flex-wrap items-center justify-between gap-x-3 gap-y-2 ${featured ? "" : "pr-6"}`}>
-                      <span className="flex text-aqua-500" role="img" aria-label={`Rating ${item.rating} dari 5`}>
+                      <span className="flex text-aqua-500" role="img" aria-label={site.ui.ratingLabel(item.rating)}>
                         {Array.from({ length: 5 }).map((_, k) => (
                           <Star key={k} className={`size-4 ${k < item.rating ? "fill-current" : "opacity-30"}`} strokeWidth={0} aria-hidden="true" />
                         ))}
@@ -149,7 +149,7 @@ export function Testimonials() {
                           featured ? "bg-aqua-500 text-lagoon-900" : "bg-lagoon-100 text-lagoon-800"
                         }`}
                       >
-                        {item.name.replace(/^(Ibu|Bpk\.?|Pak)\s+/i, "").charAt(0)}
+                        {item.name.replace(t.honorific, "").charAt(0)}
                       </span>
                       <span className="leading-tight">
                         <span className={`block font-semibold ${featured ? "text-linen-50" : "text-lagoon-900"}`}>{item.name}</span>

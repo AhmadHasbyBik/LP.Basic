@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    locale: "id_ID",
+    locale: site.locale.openGraph,
     url: "/",
     siteName: site.brand.name,
     title: site.seo.title,
@@ -62,7 +62,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${fraunces.variable} ${frauncesItalic.variable} ${jakarta.variable}`}>
+    <html lang={site.locale.lang} className={`${fraunces.variable} ${frauncesItalic.variable} ${jakarta.variable}`}>
       <body className="grain">
         <noscript>
           {/* Tanpa JavaScript: tampilkan semua konten yang biasanya muncul dengan animasi */}
